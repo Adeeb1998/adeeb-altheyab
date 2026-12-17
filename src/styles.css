@@ -348,7 +348,7 @@ figcaption{margin-top:.6rem;font-size:.8rem;color:var(--muted)}
 .fill .w{opacity:.16;transition:opacity .5s var(--ease),color .5s}
 .fill .w.on{opacity:1}
 
-.hero__glow{position:absolute;inset:0;pointer-events:none;background:radial-gradient(34rem 34rem at var(--x,70%) var(--y,40%),rgba(208,177,130,.16),transparent 62%)}
+.hero__glow{position:absolute;inset:0;pointer-events:none;background:radial-gradient(14rem 14rem at var(--x,70%) var(--y,40%),rgba(208,177,130,.2),transparent 70%)}
 .hero::before{animation:breathe 11s ease-in-out infinite alternate}
 @keyframes breathe{from{opacity:.75;scale:1}to{opacity:1;scale:1.08}}
 .hero::after{content:"";position:absolute;inset:auto 0 0 0;height:45%;background:radial-gradient(60% 100% at 50% 100%,rgba(163,124,72,.22),transparent 70%);pointer-events:none;animation:breathe 8s ease-in-out infinite alternate-reverse}
