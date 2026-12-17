@@ -1,7 +1,7 @@
 {
   "_help": "الإعدادات العامة للموقع. draft=true يُظهر العناصر الناقصة كـ(قريباً) ويمنع أرشفة Google. اجعلها false عند النشر النهائي.",
-  "draft": true,
-  "url": "https://example.com",
+  "draft": false,
+  "url": "https://adeeb1998.github.io/adeeb-altheyab",
   "customDomain": "",
   "googleSiteVerification": "",
   "contact": {

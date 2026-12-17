@@ -12,6 +12,7 @@ const site = json('./content/site.json');
 const langs = { ar: json('./content/ar.json'), en: json('./content/en.json') };
 const SITE_URL = site.url.replace(/\/$/, '');
 const pathOf = { ar: '/', en: '/en/' };
+const BASE_PATH = new URL(SITE_URL + '/').pathname;
 
 const css = read('./src/styles.css');
 const js = read('./src/main.js');
@@ -290,7 +291,7 @@ ${site.googleSiteVerification ? `<meta name="google-site-verification" content="
 
 function notFound() {
   const a = langs.ar, e = langs.en;
-  return `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>404 — ${a.ui.name}</title><meta name="robots" content="noindex"><link rel="stylesheet" href="/assets/styles.${hash(css)}.css"></head><body class="nf"><main><p class="nf__code">404</p><h1>${a.ui.notFoundTitle}</h1><p lang="en" dir="ltr">${e.ui.notFoundTitle}</p><p><a class="btn btn--light" href="/">${a.ui.notFoundCta}</a> <a class="btn btn--ghost" href="/en/" lang="en">${e.ui.notFoundCta}</a></p></main></body></html>`;
+  return `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>404 — ${a.ui.name}</title><meta name="robots" content="noindex"><link rel="stylesheet" href="${BASE_PATH}assets/styles.${hash(css)}.css"></head><body class="nf"><main><p class="nf__code">404</p><h1>${a.ui.notFoundTitle}</h1><p lang="en" dir="ltr">${e.ui.notFoundTitle}</p><p><a class="btn btn--light" href="${BASE_PATH}">${a.ui.notFoundCta}</a> <a class="btn btn--ghost" href="${BASE_PATH}en/" lang="en">${e.ui.notFoundCta}</a></p></main></body></html>`;
 }
 
 // ---------- write ----------
