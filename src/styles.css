@@ -446,9 +446,12 @@ figcaption{margin-top:.6rem;font-size:.8rem;color:var(--muted)}
 
 /* ---------- Motto ---------- */
 .motto{background:var(--ink);color:var(--paper);padding-block:clamp(3.5rem,9vw,7rem) clamp(2rem,5vw,4rem);overflow:hidden;border-bottom:1px solid var(--line-d)}
-.motto__track{display:flex;width:max-content;direction:ltr;animation:mq 38s linear infinite}
+.motto__track{display:flex;align-items:center;width:max-content;direction:ltr;animation:mq 70s linear infinite}
+.motto:hover .motto__track{animation-play-state:paused}
 .motto__track span{font-family:"Fraunces",Georgia,serif;font-style:italic;font-weight:300;font-size:clamp(4rem,15vw,13rem);line-height:1;letter-spacing:-.03em;padding-inline-end:.35em;white-space:nowrap;color:transparent;-webkit-text-stroke:1px var(--bronze-l)}
-.motto__track span:nth-child(odd){color:var(--bronze-l);-webkit-text-stroke:0}
+.motto__track .motto__phrase{font-family:"Fraunces","Amiri",Georgia,serif;color:var(--paper);-webkit-text-stroke:0;font-size:clamp(2.6rem,9vw,8rem);align-self:center}
+[lang="ar"] .motto__phrase{font-style:normal;font-weight:700;letter-spacing:0;line-height:1.5}
+.motto__track .motto__main:nth-of-type(4n+1){color:var(--bronze-l);-webkit-text-stroke:0}
 .motto__sub{margin-top:clamp(1.5rem,3vw,2.5rem);color:var(--muted-d);text-align:center}
 .footer__grid>p:nth-child(2){font-family:"Fraunces",Georgia,serif;font-style:italic;color:var(--bronze-l);font-size:1.05rem}
 .motto{direction:ltr}
@@ -521,9 +524,9 @@ figcaption{margin-top:.6rem;font-size:.8rem;color:var(--muted)}
 /* ---------- Cursor companion ---------- */
 .cursor{position:fixed;top:0;left:0;z-index:150;pointer-events:none;opacity:0;transition:opacity .3s}
 .cursor.is-on{opacity:1}
-.cursor span{position:absolute;display:grid;place-items:center;width:2.2rem;height:2.2rem;margin:-1.1rem;border-radius:50%;border:1px solid var(--bronze-l);color:var(--ink);font-size:.78rem;font-weight:500;white-space:nowrap;overflow:hidden;color:transparent;transition:width .45s var(--ease),height .45s var(--ease),margin .45s var(--ease),background .35s,color .2s,border-color .3s}
-.cursor.is-link span{width:3.4rem;height:3.4rem;margin:-1.7rem;background:rgba(208,177,130,.14)}
-.cursor.has-label span{width:5.2rem;height:5.2rem;margin:-2.6rem;background:var(--bronze-l);color:var(--ink)}
+.cursor span{position:absolute;display:grid;place-items:center;width:1.1rem;height:1.1rem;margin:-.55rem;border-radius:50%;border:1px solid var(--bronze-l);color:var(--ink);font-size:.78rem;font-weight:500;white-space:nowrap;overflow:hidden;color:transparent;transition:width .45s var(--ease),height .45s var(--ease),margin .45s var(--ease),background .35s,color .2s,border-color .3s}
+.cursor.is-link span{width:2rem;height:2rem;margin:-1rem;background:rgba(208,177,130,.14)}
+.cursor.has-label span{width:3.8rem;height:3.8rem;margin:-1.9rem;font-size:.68rem;background:var(--bronze-l);color:var(--ink)}
 @media not ((hover:hover) and (pointer:fine)){.cursor{display:none}}
 
 /* ---------- Journey: horizontal mode ---------- */
@@ -546,3 +549,52 @@ figcaption{margin-top:.6rem;font-size:.8rem;color:var(--muted)}
 [dir="rtl"] .is-h .journey__bar i{transform-origin:right}
 .is-h .journey__bar span{position:relative;margin-inline-start:auto;display:inline-flex;align-items:center;gap:.5rem;padding-inline-start:1rem;background:var(--paper-2);font-size:.8rem;color:var(--muted)}
 .journey .section-head{margin-bottom:clamp(1.5rem,3vw,3rem)}
+
+/* ---------- Story of hope ---------- */
+.story{background:#0a100e;color:var(--paper)}
+.story.is-live{height:420vh}
+.story__sticky{position:sticky;top:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(.8rem,2vh,1.6rem);padding:clamp(4.5rem,9vh,6rem) var(--pad) clamp(2rem,5vh,3.5rem);overflow:hidden}
+.story__kicker{color:var(--bronze-l);margin:0}
+.story__scene{width:min(100%,58rem);max-height:56vh;height:auto;overflow:visible}
+.story__scene path,.story__scene circle{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.story__ground{stroke:rgba(245,241,233,.35);stroke-width:1.5}
+.story__a path,.story__a circle{stroke:var(--paper);stroke-width:5}
+.story__b path,.story__b circle{stroke:var(--bronze-l);stroke-width:5}
+.story__tangle{stroke:rgba(245,241,233,.75);stroke-width:2.2;stroke-dasharray:1 1}
+.story__thread{stroke:var(--bronze-l);stroke-width:2.4;stroke-dasharray:1 1}
+.story__arch{stroke:rgba(245,241,233,.5);stroke-width:1.5;stroke-dasharray:1 1}
+.story__scene .story__sun{fill:var(--bronze-l);stroke:none}
+.story__rays path{stroke:var(--bronze-l);stroke-width:4}
+.story__rain path{stroke:rgba(245,241,233,.28);stroke-width:1.5}
+.story__text{text-align:center;min-height:7.5rem}
+.story__captions{display:grid}
+.story__captions li{grid-area:1/1;font-family:var(--display);font-weight:var(--w-display);font-size:clamp(1.3rem,3vw,2.3rem);line-height:1.35;max-width:26ch;margin-inline:auto;opacity:0;translate:0 .6rem;transition:opacity .6s var(--ease),translate .7s var(--ease);text-wrap:balance}
+[lang="ar"] .story__captions li{line-height:1.7}
+.story__captions li.is-on{opacity:1;translate:0 0}
+.story__motto{margin-top:.6rem;font-family:"Fraunces",Georgia,serif;font-style:italic;font-size:1.15rem;color:var(--bronze-l)}
+.story__dots{display:flex;gap:.5rem;direction:ltr}
+.story__dots i{width:1.6rem;height:2px;background:rgba(245,241,233,.22);transition:background .4s}
+.story__dots i.is-on{background:var(--bronze-l)}
+[dir="rtl"] .story__dots{flex-direction:row-reverse}
+
+.story__scene .story__tangle,.story__scene .story__thread,.story__scene .story__arch{stroke-linecap:butt}
+.cursor{transform:translate(-200px,-200px)}
+
+/* ---------- Journey shortcuts ---------- */
+.journey__jump{display:none}
+.is-h .journey__bar span{display:none}
+.is-h .journey__jump{position:relative;display:flex;gap:.5rem;margin-inline-start:auto;padding-inline-start:1.2rem;background:var(--paper-2)}
+.journey__jump button{padding:.4rem 1rem;border:1px solid var(--line);border-radius:99px;font-size:.85rem;color:var(--muted);background:var(--paper-2);transition:background .35s,color .35s,border-color .35s}
+.journey__jump button:hover{border-color:var(--bronze);color:var(--fg)}
+.journey__jump button.is-on{background:var(--fg);color:var(--paper);border-color:var(--fg)}
+.journey__jump .journey__skip{display:inline-flex;align-items:center;gap:.5rem;background:var(--bronze);border-color:var(--bronze);color:var(--white)}
+[data-theme="dark"] .journey__jump .journey__skip{color:var(--ink)}
+.journey__jump .journey__skip:hover{color:var(--white);filter:brightness(1.08)}
+
+/* ---------- Map: compact two-column layout ---------- */
+@media (min-width:60rem){
+  .map{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);column-gap:clamp(2rem,4vw,4rem);align-items:center}
+  .map__head{grid-column:1/-1}
+  .map__ui{grid-template-columns:1fr;border-top:0;padding-top:0;gap:1.6rem}
+  .map__stage{margin-block:.5rem 0}
+}

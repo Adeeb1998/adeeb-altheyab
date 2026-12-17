@@ -202,22 +202,66 @@
 
   // ---- Scroll-driven: progress bar, header, timeline lines, chapter label
   const bar = $('.progress i'), header = $('[data-header]'), chapter = $('[data-chapter]');
+  // ---- Story of hope: an illustrated scene scrubbed by scroll
+  const story = $('[data-story]');
+  let storyDraw = null;
+  if (story && !reduce) {
+    story.classList.add('is-live');
+    const part = (k) => $(`[data-s="${k}"]`, story);
+    const P = { glow: part('glow'), rain: part('rain'), arch: part('arch'), sun: part('sun'), rays: part('rays'), thread: part('thread'), tangle: part('tangle'), a: part('a'), torso: part('a-torso'), b: part('b'), motto: part('motto') };
+    const caps = $$('.story__captions li', story), dots = $$('.story__dots i', story);
+    const seg = (p, a, b) => Math.max(0, Math.min(1, (p - a) / (b - a)));
+    const ease = (v) => v * v * (3 - 2 * v);
+    let lastCap = -1;
+    storyDraw = (vh) => {
+      const r = story.getBoundingClientRect();
+      if (r.bottom < -vh || r.top > vh * 2) return;
+      const p = Math.max(0, Math.min(1, -r.top / Math.max(1, story.offsetHeight - vh)));
+      const drawn = seg(p, 0.01, 0.17), undone = seg(p, 0.44, 0.68);
+      P.tangle.setAttribute('stroke-dashoffset', Math.min(1, 1 - drawn + undone).toFixed(3));
+      P.rain.setAttribute('opacity', (seg(p, 0, 0.08) * (1 - seg(p, 0.6, 0.84))).toFixed(3));
+      P.b.setAttribute('transform', `translate(${((1 - ease(seg(p, 0.2, 0.38))) * 230).toFixed(1)} 0)`);
+      P.b.setAttribute('opacity', seg(p, 0.2, 0.3).toFixed(3));
+      P.thread.setAttribute('stroke-dashoffset', (1 - ease(seg(p, 0.44, 0.7))).toFixed(3));
+      P.thread.setAttribute('opacity', (1 - seg(p, 0.84, 0.96)).toFixed(3));
+      P.torso.setAttribute('transform', `rotate(${(24 * (1 - ease(seg(p, 0.5, 0.86)))).toFixed(2)} 470 455)`);
+      P.a.setAttribute('opacity', (0.5 + 0.5 * seg(p, 0.45, 0.85)).toFixed(3));
+      P.sun.setAttribute('transform', `translate(0 ${((1 - ease(seg(p, 0.64, 0.9))) * 84).toFixed(1)})`);
+      P.rays.setAttribute('opacity', seg(p, 0.8, 0.94).toFixed(3));
+      P.glow.setAttribute('opacity', ease(seg(p, 0.6, 0.95)).toFixed(3));
+      P.arch.setAttribute('stroke-dashoffset', (1 - ease(seg(p, 0.8, 1))).toFixed(3));
+      P.motto.style.opacity = seg(p, 0.9, 0.99).toFixed(3);
+      const cap = p < 0.2 ? 0 : p < 0.44 ? 1 : p < 0.7 ? 2 : 3;
+      if (cap !== lastCap) { lastCap = cap; caps.forEach((c, i) => c.classList.toggle('is-on', i === cap)); dots.forEach((d, i) => d.classList.toggle('is-on', i <= cap)); }
+    };
+  }
+
   // ---- Journey: on wide screens the three acts travel sideways as you scroll
   const jPin = $('[data-journey]'), jTrack = jPin && $('.journey__track', jPin), jBar = jPin && $('.journey__bar i', jPin);
   const jWide = matchMedia('(min-width: 68rem) and (min-height: 40rem)');
   let jMax = 0, jOn = false;
+  const J_RATE = 0.5;
   const jMeasure = () => {
     if (!jPin) return;
     jOn = jWide.matches && !reduce;
     jPin.classList.toggle('is-h', jOn);
     if (!jOn) { jPin.style.height = ''; jTrack.style.transform = ''; return; }
     jMax = Math.max(0, jTrack.scrollWidth - document.documentElement.clientWidth);
-    jPin.style.height = `${jMax + innerHeight}px`;
+    jPin.style.height = `${Math.round(jMax * J_RATE) + innerHeight}px`;
   };
   jMeasure();
   addEventListener('resize', jMeasure);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(jMeasure);
   const jItems = jPin ? $$('.ms', jPin) : [];
+  const jActs = jPin ? $$('.act', jPin) : [], jBtns = jPin ? $$('[data-jump]', jPin) : [];
+  jBtns.forEach((btn) => btn.addEventListener('click', () => {
+    const top = jPin.getBoundingClientRect().top + scrollY;
+    if (btn.dataset.jump === 'end') { scrollTo({ top: top + jPin.offsetHeight - 80, behavior: 'smooth' }); return; }
+    const act = jActs[+btn.dataset.jump], first = jActs[0];
+    const ar = act.getBoundingClientRect(), fr = first.getBoundingClientRect();
+    const offset = root.dir === 'rtl' ? fr.right - ar.right : ar.left - fr.left;
+    scrollTo({ top: top + Math.min(jMax, offset) * J_RATE + 2, behavior: 'smooth' });
+  }));
 
   const acts = $$('[data-act]').map((a) => ({ list: $('.act__list', a), fill: $('.act__line i', a), items: $$('.ms', a) }));
   const sections = $$('[data-section]');
@@ -233,11 +277,15 @@
     if (y < lastY - 4 || y < vh) header.classList.remove('is-hidden');
     lastY = y;
 
+    if (storyDraw) storyDraw(vh);
     if (jOn) {
       const jr = jPin.getBoundingClientRect(), jp = Math.max(0, Math.min(1, -jr.top / Math.max(1, jPin.offsetHeight - vh)));
       jTrack.style.transform = `translate3d(${((root.dir === 'rtl' ? 1 : -1) * jp * jMax).toFixed(1)}px,0,0)`;
       jBar.style.transform = `scaleX(${jp})`;
       const mid = innerWidth * 0.62;
+      let actNow = 0;
+      jActs.forEach((act, i) => { const b = act.getBoundingClientRect(); if (root.dir === 'rtl' ? b.right > innerWidth * 0.45 : b.left < innerWidth * 0.55) actNow = i; });
+      jBtns.forEach((btn) => btn.classList.toggle('is-on', +btn.dataset.jump === actNow));
       jItems.forEach((m) => { const b = m.getBoundingClientRect(); m.classList.toggle('is-passed', root.dir === 'rtl' ? b.right > innerWidth - mid : b.left < mid); });
     }
     for (const a of jOn ? [] : acts) {

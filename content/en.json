@@ -38,7 +38,8 @@
       "move": "Move",
       "open": "Open"
     },
-    "journeyHint": "Keep scrolling"
+    "journeyHint": "Keep scrolling",
+    "journeySkip": "Skip the journey"
   },
   "nav": {
     "home": "Home",
@@ -460,7 +461,13 @@
       }
     ],
     "motto": "Stay Positive.",
-    "mottoSub": "The words I start with, and the ones I come back to."
+    "mottoSub": "The words I start with, and the ones I come back to.",
+    "phrases": [
+      "Every day is a new start.",
+      "One step is enough to begin.",
+      "You are stronger than you think.",
+      "Hope is a choice."
+    ]
   },
   "contact": {
     "kicker": "Contact",
@@ -536,5 +543,16 @@
         ]
       }
     ]
+  },
+  "story": {
+    "kicker": "Why I do what I do",
+    "label": "An illustrated story: a weary person with tangled thoughts, someone sits and listens, the threads come loose and their world lights up.",
+    "captions": [
+      "Life wore him down. His thoughts tangled until he no longer knew where to go.",
+      "Then someone sat down beside him, and listened.",
+      "Together they loosened the threads, one at a time.",
+      "And his world lit up again."
+    ],
+    "motto": "Stay Positive."
   }
 }

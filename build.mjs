@@ -33,6 +33,28 @@ function mapBlock(m, base) {
     </div></div>`;
 }
 
+function storyBlock(s) {
+  return `<section class="story" data-story aria-label="${attr(s.kicker)}">
+    <div class="story__sticky">
+      <p class="kicker story__kicker">${s.kicker}</p>
+      <svg class="story__scene" viewBox="250 20 690 480" role="img" aria-label="${attr(s.label)}">
+        <defs><radialGradient id="story-glow" cx="595" cy="470" r="470" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#d0b182" stop-opacity=".55"/><stop offset=".45" stop-color="#a37c48" stop-opacity=".18"/><stop offset="1" stop-color="#a37c48" stop-opacity="0"/></radialGradient><clipPath id="story-sky"><rect x="0" y="0" width="1200" height="470"/></clipPath></defs>
+        <rect data-s="glow" x="-400" y="-400" width="2000" height="1400" fill="url(#story-glow)"/>
+        <g data-s="rain" class="story__rain" opacity="0"><path d="M343 280v18"/><path d="M674 243v14"/><path d="M719 77v18"/><path d="M869 362v10"/><path d="M493 178v14"/><path d="M634 84v10"/><path d="M608 210v18"/><path d="M305 249v10"/><path d="M410 108v14"/><path d="M542 91v10"/><path d="M301 70v18"/><path d="M766 289v10"/><path d="M471 326v18"/><path d="M482 269v10"/><path d="M811 137v10"/><path d="M424 254v18"/><path d="M682 99v18"/><path d="M694 255v18"/><path d="M507 40v10"/><path d="M566 343v18"/><path d="M601 50v14"/><path d="M505 135v14"/><path d="M693 348v18"/><path d="M880 91v10"/><path d="M333 114v14"/><path d="M508 266v10"/><path d="M554 44v10"/><path d="M626 191v10"/><path d="M685 77v10"/><path d="M366 86v18"/><path d="M503 338v14"/><path d="M538 47v10"/><path d="M667 230v18"/><path d="M754 105v18"/></g>
+        <path data-s="arch" class="story__arch" d="M335 470V300a260 260 0 0 1 520 0v170" pathLength="1"/>
+        <g clip-path="url(#story-sky)"><g data-s="sun"><g data-s="rays" class="story__rays"><path d="M595 396v-30"/><path d="M552 412l-20-20"/><path d="M638 412l20-20"/></g><circle cx="595" cy="470" r="50" class="story__sun"/></g></g>
+        <path class="story__ground" d="M290 470h610"/>
+        <path data-s="thread" class="story__thread" d="M436 240C500 110 650 190 597 414" pathLength="1" stroke-dashoffset="1"/>
+        <g transform="translate(-34 0)"><path data-s="tangle" class="story__tangle" d="M464.1 227.5C475.8 225.8 521.2 218.3 522.6 218.8C524.0 219.3 489.3 229.2 471.0 230.0C452.6 230.9 427.9 219.3 430.9 223.1C433.9 226.9 488.4 252.8 486.1 249.0C483.9 245.1 433.0 203.6 419.7 203.9C406.3 204.2 404.4 255.3 419.2 250.5C434.1 245.7 471.9 177.0 494.0 179.9C516.1 182.7 530.8 254.2 529.8 264.8C528.8 275.3 509.5 250.1 489.1 232.6C468.6 215.2 430.6 187.6 427.5 177.4C424.4 167.1 472.7 177.3 473.5 181.5C474.3 185.7 443.9 190.8 431.6 198.3C419.2 205.7 405.5 207.6 411.7 218.7C417.9 229.7 450.5 250.3 462.6 253.5C474.8 256.7 470.9 238.2 472.4 234.9C473.8 231.6 471.5 243.6 470.0 236.9C468.4 230.3 452.4 195.5 464.7 201.6C477.1 207.7 522.2 259.7 531.7 267.6C541.2 275.5 529.1 255.2 512.2 241.1C495.3 227.0 460.8 208.9 447.1 197.1C433.4 185.4 432.7 179.3 443.8 182.5C455.0 185.6 489.2 207.0 503.0 212.8C516.8 218.7 508.2 203.3 513.0 211.6C517.7 219.8 547.8 257.2 526.8 254.0C505.8 250.7 431.8 207.0 408.1 195.3" pathLength="1" stroke-dashoffset="1"/></g>
+        <g transform="translate(-34 0)"><g data-s="a" class="story__a"><path d="M470 455L532 414L560 468"/><g data-s="a-torso"><path d="M470 455V352"/><path d="M470 374L506 408L530 416"/><circle cx="470" cy="324" r="24"/></g></g></g>
+        <g transform="translate(34 0)"><g data-s="b" class="story__b"><path d="M720 455L660 414L632 468"/><path d="M720 455V352"/><path d="M720 374L676 384L640 378"/><circle cx="720" cy="324" r="24"/></g></g>
+      </svg>
+      <div class="story__text"><ol class="story__captions">${s.captions.map((c, i) => `<li${i === s.captions.length - 1 ? ' class="is-on"' : ''}>${c}</li>`).join('')}</ol><p class="story__motto" data-s="motto" dir="ltr">${s.motto}</p></div>
+      <div class="story__dots" aria-hidden="true">${s.captions.map((c, i) => `<i${i === s.captions.length - 1 ? ' class="is-on"' : ''}></i>`).join('')}</div>
+    </div>
+  </section>`;
+}
+
 const css = read('./src/styles.css');
 const js = read('./src/main.js');
 const hash = (s) => createHash('sha1').update(s).digest('hex').slice(0, 8);
@@ -183,7 +205,7 @@ ${site.googleSiteVerification ? `<meta name="google-site-verification" content="
 </head>
 <body>
 <a class="skip" href="#about">${t.ui.skip}</a>
-<div class="intro" aria-hidden="true"><svg viewBox="0 0 48 48"><path class="intro__arch" d="M10 43V22a14 14 0 0 1 28 0v21" pathLength="1"/><g class="intro__rays"><path d="M24 23.5v-3.2"/><path d="M18.2 27l-2.2-2.2"/><path d="M29.8 27l2.2-2.2"/></g><path class="intro__sun" d="M18.6 34a5.4 5.4 0 0 1 10.8 0z"/><path class="intro__line" d="M15 34h18" pathLength="1"/></svg><p>${t.philosophy.motto}</p></div>
+<div class="intro" aria-hidden="true"><svg viewBox="0 0 48 48"><path class="intro__arch" d="M10 43V22a14 14 0 0 1 28 0v21" pathLength="1"/><g class="intro__rays"><path d="M24 23.5v-3.2"/><path d="M18.2 27l-2.2-2.2"/><path d="M29.8 27l2.2-2.2"/></g><path class="intro__sun" d="M18.6 34a5.4 5.4 0 0 1 10.8 0z"/><path class="intro__line" d="M15 34h18" pathLength="1"/></svg><p dir="ltr">${t.philosophy.motto}</p></div>
 <div class="cursor" aria-hidden="true"><span></span></div>
 <div class="progress" aria-hidden="true"><i></i></div>
 
@@ -239,6 +261,8 @@ ${site.googleSiteVerification ? `<meta name="google-site-verification" content="
     </div>
   </section>
 
+  ${storyBlock(t.story)}
+
   <section class="journey" id="journey" data-section="${t.nav.journey}">
     <div class="wrap">
       <header class="section-head">
@@ -249,7 +273,7 @@ ${site.googleSiteVerification ? `<meta name="google-site-verification" content="
     <div class="journey__pin wrap" data-journey>
       <div class="journey__sticky">
         <div class="journey__track">${acts}</div>
-        <div class="journey__bar" aria-hidden="true"><i></i><span>${t.ui.journeyHint}${arrow}</span></div>
+        <div class="journey__bar"><i aria-hidden="true"></i><div class="journey__jump">${t.journey.acts.map((x, i) => `<button type="button" data-jump="${i}">${x.label}</button>`).join('')}<button type="button" class="journey__skip" data-jump="end">${t.ui.journeySkip}${arrow}</button></div></div>
       </div>
     </div>
   </section>
@@ -303,7 +327,8 @@ ${site.googleSiteVerification ? `<meta name="google-site-verification" content="
   </section>
 
   <section class="motto" aria-label="${attr(t.philosophy.motto)}">
-    <div class="motto__track" aria-hidden="true"><span>${t.philosophy.motto}</span><span>${t.philosophy.motto}</span><span>${t.philosophy.motto}</span><span>${t.philosophy.motto}</span></div>
+    <div class="motto__track" aria-hidden="true">${[0, 1].map(() => t.philosophy.phrases.map((ph) => `<span class="motto__main" dir="ltr">${t.philosophy.motto}</span><span class="motto__phrase" dir="${t.dir}">${ph}</span>`).join('')).join('')}</div>
+    <ul class="sr-only">${t.philosophy.phrases.map((ph) => `<li>${ph}</li>`).join('')}</ul>
     <p class="motto__sub wrap" data-reveal>${t.philosophy.mottoSub}</p>
   </section>
 
@@ -327,7 +352,7 @@ ${site.googleSiteVerification ? `<meta name="google-site-verification" content="
 <footer class="footer">
   <div class="wrap footer__grid">
     <p class="footer__name">${t.ui.name}</p>
-    <p>${t.footer.tagline}</p>
+    <p dir="ltr">${t.footer.tagline}</p>
     <p>© <span dir="ltr">${new Date().getFullYear()}</span> ${t.ui.name}. ${t.footer.rights}</p>
     <a href="#home">${t.ui.backToTop} ↑</a>
   </div>
