@@ -136,6 +136,7 @@ a:hover>.arrow,button:hover .arrow{transform:translateX(4px)}
   .hero__grid{grid-template-columns:1fr}
   .portrait{order:-1;max-width:8.5rem;justify-self:start}
   .portrait__note{display:none}
+  .portrait::after{display:none}
 }
 .marquee{position:relative;border-top:1px solid var(--line-d);padding:1.1rem 0;overflow:hidden;white-space:nowrap}
 .marquee__track{display:inline-flex;animation:mq 48s linear infinite;will-change:transform}
