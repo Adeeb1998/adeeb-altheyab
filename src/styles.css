@@ -332,3 +332,8 @@ figcaption{margin-top:.6rem;font-size:.8rem;color:var(--muted)}
   .gallery::-webkit-scrollbar{display:none}
   .gallery li{flex:0 0 62%;scroll-snap-align:center;min-width:0}
 }
+
+.ms__date{display:inline-block;margin-inline:.9rem;font-size:.8rem;color:var(--muted);font-feature-settings:"tnum"}
+.ms__tag[data-figure]+.ms__date{margin:0}
+.channel--cv:last-of-type{border-bottom:1px solid var(--line-d)}
+.channel__value--text{font-family:var(--body);font-size:1.02rem}

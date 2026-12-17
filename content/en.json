@@ -3,8 +3,8 @@
   "dir": "ltr",
   "meta": {
     "title": "Adeeb Altheyab — Helping People Become Their Best Selves",
-    "description": "Adeeb Altheyab is a licensed psychologist, international education advisor and global partnerships specialist. One purpose runs through all of it: helping people become their best selves.",
-    "jobTitle": "Psychologist, International Education Advisor & Partnerships Specialist",
+    "description": "Adeeb Altheyab is an SCFHS-classified Assistant Specialist in Psychology, international academic consultant, and partnerships and business development professional. He established 50+ partnerships and contributed to guiding 10,000+ students.",
+    "jobTitle": "Assistant Specialist in Psychology, International Academic Consultant & Partnerships Specialist",
     "knowsAbout": [
       "Clinical Psychology",
       "International Education",
@@ -48,12 +48,12 @@
   "hero": {
     "eyebrow": "Adeeb Altheyab",
     "headline": "Helping people become their <em>best selves.</em>",
-    "sub": "Licensed psychologist and international education advisor. I have contributed to guiding 10,000+ students, establishing 50+ partnerships with universities and institutions on four continents, and supporting 150+ patients in clinical settings.",
+    "sub": "SCFHS-classified Assistant Specialist in Psychology and international academic consultant. I established 50+ partnerships with universities and institutions on four continents, and contributed to guiding 10,000+ students and supporting 150+ patients in clinical settings.",
     "cta": "Read my story",
     "cta2": "Get in touch",
     "roles": [
-      "Licensed Psychologist",
-      "International Education Advisor",
+      "Assistant Specialist in Psychology",
+      "International Academic Consultant",
       "Global Partnerships & Contracts",
       "Business Development",
       "Problem Solving",
@@ -65,7 +65,7 @@
     "title": "Five fields, <em>one job.</em>",
     "paragraphs": [
       "I have worked in a psychology clinic, customer service, hospitality, education advising and international partnerships. The common thread: I work out what the person in front of me needs, then help them get there.",
-      "I combined international education advising with building partnerships and contracts, while practising psychology part-time at an American clinic."
+      "From 2023 to 2025 I combined my role as international academic consultant and partnerships lead at Qobolak with part-time psychology practice at Barrington Behavioral Health."
     ],
     "pillars": [
       {
@@ -78,7 +78,7 @@
       },
       {
         "title": "Socially",
-        "text": "50+ partnerships with universities and institutions in Saudi Arabia, the Gulf, the US, Europe, Australia and Asia."
+        "text": "Established 50+ partnerships with universities and institutions in Saudi Arabia, the Gulf, the US, Europe, Australia and Asia."
       },
       {
         "title": "Personally",
@@ -100,30 +100,35 @@
         "milestones": [
           {
             "tag": "Education",
-            "title": "Clinical psychology, with honours",
-            "body": "I studied clinical psychology and graduated with honours.",
+            "date": "2022",
+            "title": "BSc Psychology (Clinical), with honours",
+            "place": "Imam Mohammad Ibn Saud Islamic University",
+            "body": "I graduated with a GPA of 4.70 out of 5, with honours.",
             "gain": "A scientific grounding in behaviour and motivation."
           },
           {
             "tag": "Training",
-            "title": "Eradah Complex for Mental Health and Addiction",
-            "place": "Formerly known as Al-Amal Hospital",
-            "body": "I trained at the complex as part of my clinical specialisation.",
-            "gain": "Direct exposure to mental health and addiction cases in a treatment setting."
+            "date": "2022 – 2023",
+            "title": "Eradah Complex for Mental Health",
+            "place": "Clinical Psychology Trainee · Outpatient clinics & addiction services",
+            "body": "I trained at the complex (formerly Al-Amal Hospital) under a senior psychologist: taking part in psychological assessment, case discussions, treatment planning, documentation and follow-up.",
+            "gain": "Hands-on experience of assessment and of working inside a clinical team."
           },
           {
             "tag": "Customer service",
+            "date": "2023",
             "title": "Saudi Electricity Company",
-            "place": "Customer Service Specialist",
-            "body": "I worked as a customer service specialist.",
+            "place": "Customer Service Representative",
+            "body": "I handled customer complaints and requests and followed each case through to resolution in Salesforce.",
             "gain": "Handling complaints and solving problems under pressure."
           },
           {
             "tag": "Hospitality",
-            "title": "From reception to assistant manager",
-            "place": "Hospitality sector",
-            "body": "I started at the front desk and became an assistant manager.",
-            "gain": "Guest service and attention to detail, then management responsibility."
+            "date": "2023",
+            "title": "Reception and assistant to the manager",
+            "place": "Hotel sector",
+            "body": "I worked as receptionist and assistant to the manager: guests and corporate visitors, reservations, invoices and administrative support.",
+            "gain": "Guest service, attention to detail and administrative work."
           }
         ]
       },
@@ -133,16 +138,19 @@
         "milestones": [
           {
             "tag": "The shift",
-            "title": "International education consulting",
-            "body": "I moved into student advising: I identify the right major with each student, then apply on their behalf to universities in most countries of the world.",
+            "date": "2023 – 2025",
+            "title": "International Academic Consultant",
+            "place": "Qobolak",
+            "body": "I started as Assistant Academic Consultant and was promoted to International Academic Consultant: identifying the right major and destination with each student, then handling applications, admissions and scholarships with universities worldwide.",
             "gain": "Matching a student's interests and abilities to the right major, university and country."
           },
           {
             "tag": "In parallel",
-            "title": "Psychologist at an American clinic",
-            "place": "Part-time",
-            "body": "I kept practising psychology alongside my advising work.",
-            "gain": "An unbroken clinical practice."
+            "date": "2023 – 2025",
+            "title": "Assistant Psychologist",
+            "place": "Barrington Behavioral Health · Part-time",
+            "body": "I provided psychological support to children, adolescents, adults and families under the supervision of a consultant and a senior specialist: assessment, input to treatment plans and case follow-up.",
+            "gain": "Continuous clinical practice alongside my advising work."
           },
           {
             "tag": "Travel",
@@ -151,27 +159,28 @@
             "gain": "First-hand knowledge of the universities and personal contacts within them."
           },
           {
-            "tag": "Scholarship",
-            "title": "I lived the international student experience",
-            "place": "École Ducasse – Paris Campus",
-            "body": "I went to Paris on a scholarship, studied culinary arts at École Ducasse and earned its certificate. Cooking was never my career goal. I took it on to live what a student abroad lives: being far from home, culture shock, and starting from zero.",
-            "gain": "I advise students going abroad from an experience I lived, not one I heard about."
-          },
-          {
             "tag": "50+",
             "title": "Partnerships on four continents",
-            "body": "I contributed to establishing more than 50 partnerships with universities and institutions in Saudi Arabia, the Gulf, the United States, Europe, Australia, China and Malaysia.",
-            "gain": "Negotiation, agreements and contracts."
+            "body": "I established more than 50 partnerships with universities and institutions in Saudi Arabia, the Gulf, the United States, Europe, Australia, China and Malaysia: sourcing partners, negotiating commercial terms and commissions, and coordinating agreements through to signature.",
+            "gain": "Commercial negotiation and partner relationship management in Salesforce."
           },
           {
             "tag": "10,000+",
             "title": "Students supported",
-            "body": "I contributed to choosing the right major for them and applying to universities worldwide."
+            "body": "I contributed to choosing the right major and destination for them, and to their applications, admissions and scholarships."
           },
           {
             "tag": "150+",
             "title": "Patients supported",
-            "body": "I contributed to supporting them through my psychological work."
+            "body": "I contributed to supporting them in clinical settings, under professional supervision."
+          },
+          {
+            "tag": "Scholarship",
+            "date": "2026",
+            "title": "I lived the international student experience",
+            "place": "Diploma in Culinary Arts · École Ducasse, France",
+            "body": "I went to France on a scholarship, earned the Diploma in Culinary Arts at École Ducasse and completed an internship at the restaurant La Table de Colette. Cooking was never my career goal. I took it on to live what a student abroad lives: being far from home, culture shock, and starting from zero.",
+            "gain": "I advise students going abroad from an experience I lived, not one I heard about."
           }
         ]
       },
@@ -211,16 +220,16 @@
       {
         "value": 150,
         "label": "Patients supported",
-        "nature": "Psychological work inside clinics, under their professional standards.",
+        "nature": "Psychological support sessions in clinical settings, under the supervision of a consultant and a senior specialist.",
         "valueText": "Sessions where a patient is heard and their privacy is protected.",
         "note": "No cases or details are shared here. The figure counts people I contributed to supporting. It is not a claim about treatment outcomes."
       },
       {
         "value": 50,
         "label": "Partnerships on four continents",
-        "nature": "Establishing partnerships with universities and institutions in Saudi Arabia (public and private), Qatar, Bahrain, Kuwait, the UAE, the United States, Europe, Australia, China and Malaysia, from first contact to a signed agreement or contract.",
+        "nature": "Establishing partnerships with universities and institutions in Saudi Arabia (public and private), Qatar, Bahrain, Kuwait, the UAE, the United States, Europe, Australia, China and Malaysia: sourcing partners, negotiating commercial terms and commissions, and coordinating agreements through to signature.",
         "valueText": "Study options for students in more than ten countries, and direct channels of cooperation between institutions.",
-        "note": "Achieved together with the organisations and colleagues I worked with."
+        "note": "Carried out in my role at Qobolak, in coordination with management and the legal team."
       },
       {
         "value": 10000,
@@ -237,21 +246,22 @@
       "title": "Psychology",
       "lead": "The scientific and professional basis for everything I do.",
       "points": [
-        "Studied clinical psychology and graduated with honours",
-        "Clinical training at Eradah Complex for Mental Health and Addiction",
-        "Part-time psychologist at an American clinic",
+        "BSc Psychology (Clinical), GPA 4.70/5.00, with honours",
+        "SCFHS professional classification: Assistant Specialist in Psychology",
+        "Trainee at Eradah Complex for Mental Health: outpatient clinics and addiction services (2022 – 2023)",
+        "Part-time Assistant Psychologist at Barrington Behavioral Health (2023 – 2025)",
+        "CBT courses from the Beck Institute",
         "Contributed to supporting 150+ patients"
       ],
-      "note": "This website is a professional profile. It does not offer therapy, diagnosis or medical advice."
+      "note": "I work under professional supervision and within my professional classification. This website is a professional profile. It does not offer therapy, diagnosis or medical advice."
     },
     {
       "id": "education",
       "title": "International Education",
       "lead": "I identify the right major with each student, then apply for them to universities worldwide.",
       "points": [
-        "Choosing the major that fits the student's interests and abilities",
-        "Applications to universities in most countries of the world",
-        "Career path planning after graduation",
+        "Choosing the major and study destination that fit each student",
+        "Applications, admissions and scholarships with universities in most countries of the world",
         "Personal experience of studying abroad, homesickness and culture shock",
         "Campus visits in the UK, the Netherlands, Belgium and France",
         "Contributed to guiding 10,000+ students"
@@ -268,8 +278,9 @@
       "title": "Global Partnerships",
       "lead": "50+ partnerships with universities and institutions on four continents, from first contact to signed contract.",
       "points": [
-        "Contributed to establishing 50+ international and local partnerships",
-        "Negotiation, agreements and contracts",
+        "50+ international and local partnerships established",
+        "Negotiating commercial terms and commission structures",
+        "Coordinating agreements from preparation to signature",
         "Partnerships with Saudi public and private universities"
       ],
       "reachTitle": "Partnership reach",
@@ -327,6 +338,8 @@
       "points": [
         "Analysing the client's need before proposing a solution",
         "Turning relationships and partnerships into business opportunities",
+        "Delivering against daily, monthly and annual targets",
+        "Relationship management and reporting in Salesforce CRM",
         "Front-line client experience in utilities, hospitality and education"
       ]
     },
@@ -350,7 +363,7 @@
       },
       {
         "title": "Studying abroad",
-        "text": "I studied culinary arts at École Ducasse in Paris and earned its certificate, to experience living abroad and culture shock the way a student does."
+        "text": "I earned the Diploma in Culinary Arts at École Ducasse in France, to experience living abroad and culture shock the way a student does."
       },
       {
         "title": "Learning",
@@ -417,7 +430,11 @@
       "x": "X"
     },
     "cv": "Download CV",
-    "disclaimer": "For professional enquiries only. This site does not provide clinical services."
+    "disclaimer": "For professional enquiries only. This site does not provide clinical services.",
+    "cvs": {
+      "business": "CV: Business & Partnerships",
+      "psychology": "CV: Psychology"
+    }
   },
   "footer": {
     "tagline": "Helping people become their best selves.",

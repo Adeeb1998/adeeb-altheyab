@@ -58,10 +58,9 @@ function page(lang) {
       ...(portrait ? { image: `${SITE_URL}/assets/${portrait}` } : {}), ...(sameAs.length ? { sameAs } : {}),
     },
   };
-  const cvHref = cvFile ? `${base}cv/${cvFile}` : null;
-  const cvBtn = (cls) => cvHref
-    ? `<a class="${cls}" href="${cvHref}" download>${t.contact.cv}${arrow}</a>`
-    : site.draft ? `<span class="${cls} is-pending" aria-disabled="true">${t.contact.cv} · ${t.ui.soon}</span>` : '';
+  const cvFiles = { business: 'Adeeb-Altheyab-CV-Business.pdf', psychology: 'Adeeb-Altheyab-CV-Psychology.pdf' };
+  const cvBtn = () => Object.entries(cvFiles).filter(([, f]) => has('./public/cv/' + f))
+    .map(([k, f]) => `<a class="channel channel--cv" href="${base}cv/${f}" download><span class="channel__label">PDF</span><span class="channel__value channel__value--text">${t.contact.cvs[k]}</span>${arrow}</a>`).join('');
 
   const navItems = SECTION_IDS.map((id, i) => `<li><a href="#${id}"><span class="num">${pad(i + 1)}</span><span>${t.nav[id]}</span></a></li>`).join('');
 
@@ -83,7 +82,7 @@ function page(lang) {
           ${a.milestones.map((m) => `
           <li class="ms" data-reveal>
             <span class="ms__dot" aria-hidden="true"></span>
-            <span class="ms__tag" ${/^\+?[\d,]+\+?$/.test(m.tag) ? 'data-figure dir="ltr"' : ''}>${m.tag}</span>
+            <span class="ms__tag" ${/^\+?[\d,]+\+?$/.test(m.tag) ? 'data-figure dir="ltr"' : ''}>${m.tag}</span>${m.date ? `<span class="ms__date" dir="ltr">${m.date}</span>` : ''}
             <h4 class="ms__title">${m.title}</h4>
             ${m.place ? `<p class="ms__place">${m.place}</p>` : ''}
             <p class="ms__body">${m.body}</p>
@@ -270,7 +269,7 @@ ${site.googleSiteVerification ? `<meta name="google-site-verification" content="
       </div>
       <div class="contact__channels" data-reveal>
         ${channels(t)}
-        ${cvBtn('btn btn--light contact__cv')}
+        ${cvBtn()}
         <p class="contact__disclaimer">${t.contact.disclaimer}</p>
       </div>
     </div>
@@ -321,6 +320,5 @@ const warn = [];
 if (site.draft) warn.push('draft=true → الموقع محجوب عن محركات البحث (noindex)');
 if (SITE_URL.includes('example.com')) warn.push('url ما زال example.com — حدّثه في content/site.json');
 if (!portrait) warn.push('لا توجد صورة: ضع public/assets/portrait.jpg (نسبة 3:4)');
-if (!cvFile) warn.push('لا توجد سيرة ذاتية: ضع ملف PDF داخل public/cv/');
 for (const [k, v] of Object.entries(site.contact)) if (!v) warn.push(`contact.${k} فارغ`);
 console.log('✓ built dist/' + (warn.length ? '\n! ' + warn.join('\n! ') : ''));
