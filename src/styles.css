@@ -446,10 +446,10 @@ figcaption{margin-top:.6rem;font-size:.8rem;color:var(--muted)}
 
 /* ---------- Motto ---------- */
 .motto{background:var(--ink);color:var(--paper);padding-block:clamp(3.5rem,9vw,7rem) clamp(2rem,5vw,4rem);overflow:hidden;border-bottom:1px solid var(--line-d)}
-.motto__track{display:flex;align-items:center;width:max-content;direction:ltr;animation:mq 70s linear infinite}
+.motto__track{display:flex;align-items:center;width:max-content;direction:ltr;animation:mq 60s linear infinite}
 
-.motto__track span{font-family:"Fraunces",Georgia,serif;font-style:italic;font-weight:300;font-size:clamp(4rem,15vw,13rem);line-height:1;letter-spacing:-.03em;padding-inline-end:.35em;white-space:nowrap;color:transparent;-webkit-text-stroke:1px var(--bronze-l)}
-.motto__track .motto__phrase{font-family:"Fraunces","Amiri",Georgia,serif;color:var(--paper);-webkit-text-stroke:0;font-size:clamp(2.6rem,9vw,8rem);align-self:center}
+.motto__track span{font-family:"Fraunces",Georgia,serif;font-style:italic;font-weight:300;font-size:clamp(2.4rem,7vw,5.6rem);line-height:1.1;letter-spacing:-.03em;padding-inline-end:.35em;white-space:nowrap;color:transparent;-webkit-text-stroke:1px var(--bronze-l)}
+.motto__track .motto__phrase{font-family:"Fraunces","Amiri",Georgia,serif;color:var(--paper);-webkit-text-stroke:0;align-self:center}
 [lang="ar"] .motto__phrase{font-style:normal;font-weight:700;letter-spacing:0;line-height:1.5}
 .motto__track .motto__main:nth-of-type(4n+1){color:var(--bronze-l);-webkit-text-stroke:0}
 .motto__sub{margin-top:clamp(1.5rem,3vw,2.5rem);color:var(--muted-d);text-align:center}
@@ -526,7 +526,7 @@ figcaption{margin-top:.6rem;font-size:.8rem;color:var(--muted)}
 .cursor.is-on{opacity:1}
 .cursor span{position:absolute;display:grid;place-items:center;width:1.1rem;height:1.1rem;margin:-.55rem;border-radius:50%;border:1px solid var(--bronze-l);color:var(--ink);font-size:.78rem;font-weight:500;white-space:nowrap;overflow:hidden;color:transparent;transition:width .45s var(--ease),height .45s var(--ease),margin .45s var(--ease),background .35s,color .2s,border-color .3s}
 .cursor.is-link span{width:2rem;height:2rem;margin:-1rem;background:rgba(208,177,130,.14)}
-.cursor.has-label span{width:3.8rem;height:3.8rem;margin:-1.9rem;font-size:.68rem;background:var(--bronze-l);color:var(--ink)}
+.cursor.has-label span{width:3.6rem;height:3.6rem;margin:.9rem 0 0 .9rem;font-size:.68rem;background:var(--bronze-l);color:var(--ink)}
 @media not ((hover:hover) and (pointer:fine)){.cursor{display:none}}
 
 /* ---------- Journey: horizontal mode ---------- */
@@ -637,3 +637,63 @@ figcaption{margin-top:.6rem;font-size:.8rem;color:var(--muted)}
 .story__controls .story__play{background:var(--bronze-l);border-color:var(--bronze-l);color:var(--ink)}
 .story__controls .story__play:hover{background:var(--paper);color:var(--ink)}
 .story__controls .story__play.is-playing{background:none;color:var(--bronze-l)}
+
+/* ---------- Round 7 ---------- */
+/* About photo: dark until hovered */
+@media (hover:hover) and (pointer:fine){
+  .about__photo{cursor:pointer}
+  .about__photo img{filter:brightness(.28) saturate(.4);transition:filter 1.1s var(--ease),clip-path 1.4s var(--ease) var(--d,0s)!important}
+  .about__photo:hover img,.about__photo:focus-visible img{filter:none}
+}
+/* Pillars: expandable */
+.pillars li{padding:0}
+.pillar{display:flex;flex-direction:column;justify-content:flex-start;width:100%;height:100%;padding:clamp(1.5rem,3vw,2.5rem);text-align:start}
+.pillar__top{display:flex;justify-content:space-between;align-items:center}
+.pillar__plus{position:relative;width:1.6rem;height:1.6rem;border:1px solid var(--line);border-radius:50%;transition:rotate .5s var(--ease),background .4s,border-color .4s}
+.pillar__plus::before,.pillar__plus::after{content:"";position:absolute;inset:50% 28% auto;height:1px;background:currentColor}
+.pillar__plus::after{rotate:90deg}
+.pillar[aria-expanded="true"] .pillar__plus{rotate:45deg;background:var(--bronze);border-color:var(--bronze);color:var(--white)}
+.pillar__more{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s var(--ease)}
+.pillar__more>span{overflow:hidden;color:var(--fg);font-size:.95em}
+.pillar[aria-expanded="true"] .pillar__more{grid-template-rows:1fr}
+.pillar[aria-expanded="true"] .pillar__more>span{padding-top:1rem;margin-top:1rem;border-top:1px solid var(--bronze)}
+.pillars li:has(.pillar[aria-expanded="true"]){background:var(--white)}
+/* Lamp illustration */
+.philosophy__row{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(1.5rem,5vw,5rem);align-items:center;margin-top:clamp(2rem,4vw,3.5rem)}
+.philosophy__row .philosophy__mission{margin-top:0}
+.lamp{width:100%;max-width:30rem;height:auto;overflow:visible;--lit:1}
+.lamp path,.lamp circle:not(.lamp__glow),.lamp rect{fill:none;stroke:var(--fg);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.lamp .lamp__ground{stroke:var(--line);stroke-width:1.5}
+.lamp .lamp__glow{stroke:none;transform-box:fill-box;transform-origin:center;scale:calc(.25 + var(--lit)*.85);opacity:calc(.15 + var(--lit)*.85)}
+.lamp__lantern path,.lamp__lantern rect{stroke:var(--bronze);stroke-width:3}
+.lamp .lamp__flame{fill:var(--bronze);stroke:none;transform-box:fill-box;transform-origin:center bottom;animation:flicker 1.8s ease-in-out infinite}
+.lamp__torso{transform-origin:118px 252px;rotate:calc((1 - var(--lit))*16deg)}
+.lamp__sit{opacity:calc(.4 + var(--lit)*.6)}
+@keyframes flicker{0%,100%{scale:1}40%{scale:1.18 .9}70%{scale:.9 1.12}}
+@media (max-width:52rem){.philosophy__row{grid-template-columns:1fr}.lamp{max-width:22rem;margin-inline:auto}}
+/* AI particles */
+.particles{display:block;width:min(100%,24rem);height:auto;aspect-ratio:1;margin-top:1.5rem;cursor:pointer}
+@media (max-width:52rem){.particles{flex-basis:100%;width:min(100%,18rem);margin-inline:auto}}
+/* Motto: two rows */
+.motto{padding-block:clamp(3rem,8vw,6rem) clamp(2rem,5vw,4rem)}
+.motto__rows{rotate:-2.2deg;margin-inline:-3vw}
+.motto__track--back{animation-direction:reverse;animation-duration:48s;margin-top:clamp(.6rem,1.5vw,1.2rem);padding-block:clamp(.6rem,1.4vw,1rem);border-block:1px solid var(--line-d)}
+.motto__track .motto__main{color:transparent;-webkit-text-stroke:1px var(--bronze-l)}
+.motto__track .motto__main.is-solid{color:var(--bronze-l);-webkit-text-stroke:0}
+.motto__sun{flex:none;width:clamp(1.8rem,4vw,3.4rem);height:auto;color:var(--bronze-l);margin-inline-end:.35em;align-self:center}
+.motto__track--back .motto__phrase{font-size:clamp(1.05rem,2vw,1.6rem);color:var(--paper);padding:0;line-height:1.6}
+.motto__track--back i{flex:none;width:.5rem;height:.5rem;border-radius:50%;background:var(--bronze-l);margin-inline:clamp(1.2rem,3vw,3rem)}
+/* Contact: sunrise */
+.contact{position:relative;overflow:hidden}
+.contact .wrap{position:relative}
+.contact__sun{position:absolute;inset:auto 0 0 0;height:70%;pointer-events:none;opacity:1!important;transform:none!important}
+.contact__sun i{position:absolute;left:50%;bottom:0;width:min(70rem,120vw);aspect-ratio:2/1;translate:-50% 60%;border-radius:50% 50% 0 0/100% 100% 0 0;background:radial-gradient(ellipse at 50% 100%,rgba(208,177,130,.55),rgba(163,124,72,.18) 45%,transparent 70%);transition:translate 2.4s var(--ease),opacity 2s}
+.js .contact__sun:not(.is-in) i{translate:-50% 100%;opacity:0}
+.contact__sun.is-in i{translate:-50% 28%;animation:breathe 9s ease-in-out 2.4s infinite alternate}
+.contact__primary{margin-top:2rem;background:var(--bronze-l);color:var(--ink);padding:1.15rem 2.2rem;font-size:1.05rem}
+.contact__primary:hover{background:var(--paper)}
+.contact .tags{margin-top:1.6rem}
+
+.pillars{align-items:stretch}
+.pillar h3{margin-top:2.5rem}
+@media (max-width:34rem){.pillar h3{margin-top:1.2rem}}

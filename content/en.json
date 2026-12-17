@@ -36,10 +36,15 @@
       "contact": "Contact",
       "download": "Download",
       "move": "Move",
-      "open": "Open"
+      "open": "Open",
+      "light": "Light up",
+      "more": "More",
+      "scatter": "Scatter"
     },
     "journeyHint": "Keep scrolling",
-    "journeySkip": "Skip the journey"
+    "journeySkip": "Skip the journey",
+    "more": "Tap for more",
+    "light": "Light up"
   },
   "nav": {
     "home": "Home",
@@ -81,19 +86,23 @@
     "pillars": [
       {
         "title": "Psychologically",
-        "text": "Contributed to supporting 150+ patients in psychological care."
+        "text": "Contributed to supporting 150+ patients in psychological care.",
+        "more": "I worked with children, adolescents, adults and families under professional supervision: psychological assessment, input to treatment plans, and in-person and remote sessions, drawing on CBT."
       },
       {
         "title": "Professionally",
-        "text": "Guided 10,000+ students to the right major and applied for them to universities worldwide."
+        "text": "Guided 10,000+ students to the right major and applied for them to universities worldwide.",
+        "more": "I start with the student's interests and abilities, then we choose the major, country and university, and I follow applications, admissions and scholarships until they arrive."
       },
       {
         "title": "Socially",
-        "text": "Established 50+ partnerships with universities and institutions in 12 countries on four continents."
+        "text": "Established 50+ partnerships with universities and institutions in 12 countries on four continents.",
+        "more": "I sourced the partners, negotiated terms and commissions, coordinated agreements through to signature, then managed the relationship afterwards in Salesforce."
       },
       {
         "title": "Personally",
-        "text": "I lived study abroad and life away from home myself in Paris, and I keep learning."
+        "text": "I lived study abroad and life away from home myself in Paris, and I keep learning.",
+        "more": "I earned the Diploma in Culinary Arts at École Ducasse in France to live the international student experience. I'm now learning AI and preparing for the PMP certification."
       }
     ],
     "photo": {
@@ -479,12 +488,13 @@
       "One step is enough to begin.",
       "You are stronger than you think.",
       "Hope is a choice."
-    ]
+    ],
+    "lampLabel": "Illustration: a person sitting on the ground, and another who sees him and holds out a lamp."
   },
   "contact": {
     "kicker": "Contact",
-    "title": "Let's start <em>a conversation.</em>",
-    "lead": "For hiring, partnerships, education advising or professional collaboration.",
+    "title": "Every new start <em>begins with a message.</em>",
+    "lead": "A role, a partnership, or a question about your studies: write to me and I'll reply personally.",
     "audiences": [
       "Organisations & executives",
       "International partners",
@@ -502,7 +512,9 @@
     "cvs": {
       "business": "CV: Business & Partnerships",
       "psychology": "CV: Psychology"
-    }
+    },
+    "primary": "Message me on WhatsApp",
+    "primaryMsg": "Hello Adeeb, I found you through your website."
   },
   "footer": {
     "tagline": "Stay Positive.",

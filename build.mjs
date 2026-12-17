@@ -34,7 +34,7 @@ function mapBlock(m, base) {
 }
 
 function storyBlock(s) {
-  return `<section class="story" data-story aria-label="${attr(s.kicker)}">
+  return `<section class="story" id="story" data-story aria-label="${attr(s.kicker)}">
     <div class="story__sticky">
       <p class="kicker story__kicker">${s.kicker}</p>
       <svg class="story__scene" viewBox="250 20 690 480" role="img" aria-label="${attr(s.label)}">
@@ -158,6 +158,7 @@ function page(lang) {
         <header class="disc__head">
           <span class="disc__num" data-reveal>${pad(i + 1)}</span>
           <h2 class="disc__title" data-reveal>${d.title}</h2>
+          ${d.id === 'ai' ? `<canvas class="particles" data-particles data-cursor="${attr(t.ui.cursor.scatter)}" width="440" height="440" aria-hidden="true"></canvas>` : ''}
           ${d.photo ? `<figure class="disc__photo" data-reveal><img src="${base}photos/${d.photo.src}.webp" alt="${attr(d.photo.caption)}" width="${d.photo.w}" height="${d.photo.h}" loading="lazy" decoding="async"><figcaption>${d.photo.caption}</figcaption></figure>` : ''}
         </header>
         <div class="disc__body">
@@ -240,7 +241,7 @@ ${site.googleSiteVerification ? `<meta name="google-site-verification" content="
         <h1 class="hero__headline hero__in" style="--d:.25s">${t.hero.headline}</h1>
         <p class="hero__sub hero__in" style="--d:.45s">${t.hero.sub}</p>
         <div class="hero__cta hero__in" style="--d:.6s">
-          <a class="btn btn--light" href="#journey">${t.hero.cta}${arrow}</a>
+          <a class="btn btn--light" href="#story">${t.hero.cta}${arrow}</a>
           <a class="btn btn--ghost" data-cursor="${attr(t.ui.cursor.contact)}" href="#contact">${t.hero.cta2}</a>
         </div>
       </div>
@@ -255,14 +256,14 @@ ${site.googleSiteVerification ? `<meta name="google-site-verification" content="
       <header>
         <p class="kicker" data-reveal>${t.about.kicker}</p>
         <h2 class="h2" data-reveal>${t.about.title}</h2>
-        ${t.about.photo ? `<figure class="about__photo" data-reveal><img src="${base}photos/${t.about.photo.src}.webp" alt="${attr(t.about.photo.alt)}" width="933" height="1400" loading="lazy" decoding="async"></figure>` : ''}
+        ${t.about.photo ? `<figure class="about__photo" data-reveal data-cursor="${attr(t.ui.cursor.light)}" tabindex="0"><img src="${base}photos/${t.about.photo.src}.webp" alt="${attr(t.about.photo.alt)}" width="933" height="1400" loading="lazy" decoding="async"></figure>` : ''}
       </header>
       <div class="about__body">
         ${t.about.paragraphs.map((p, i) => `<p ${i === 0 ? 'class="lead"' : ''} data-reveal>${p}</p>`).join('')}
       </div>
     </div>
     <div class="wrap">
-      <ul class="pillars">${t.about.pillars.map((p, i) => `<li data-reveal style="--d:${i * 0.08}s"><span class="num">${pad(i + 1)}</span><h3>${p.title}</h3><p>${p.text}</p></li>`).join('')}</ul>
+      <ul class="pillars">${t.about.pillars.map((p, i) => `<li data-reveal style="--d:${i * 0.08}s"><button type="button" class="pillar" aria-expanded="false" aria-controls="pillar-${i}" data-cursor="${attr(t.ui.cursor.more)}"><span class="pillar__top"><span class="num">${pad(i + 1)}</span><span class="pillar__plus" aria-hidden="true"></span></span><h3>${p.title}</h3><p>${p.text}</p><span class="pillar__more" id="pillar-${i}"><span>${p.more}</span></span></button></li>`).join('')}</ul>
     </div>
   </section>
 
@@ -336,24 +337,39 @@ ${site.googleSiteVerification ? `<meta name="google-site-verification" content="
     <div class="wrap">
       <p class="kicker" data-reveal>${t.philosophy.kicker}</p>
       <h2 class="philosophy__statement" data-fill>${t.philosophy.statement}</h2>
-      <p class="philosophy__mission" data-reveal>${t.philosophy.mission}</p>
+      <div class="philosophy__row">
+        <svg class="lamp" data-lamp viewBox="0 0 420 290" role="img" aria-label="${attr(t.philosophy.lampLabel)}">
+          <defs><radialGradient id="lamp-glow-${lang}"><stop offset="0" stop-color="#d0b182" stop-opacity=".75"/><stop offset=".5" stop-color="#d0b182" stop-opacity=".22"/><stop offset="1" stop-color="#d0b182" stop-opacity="0"/></radialGradient></defs>
+          <circle class="lamp__glow" cx="222" cy="176" r="150" fill="url(#lamp-glow-${lang})"/>
+          <path class="lamp__ground" d="M30 262h360"/>
+          <g class="lamp__sit"><path d="M118 252L166 218L190 260"/><g class="lamp__torso"><path d="M118 252L116 178"/><path d="M116 196L146 222L166 222"/><circle cx="118" cy="154" r="17"/></g></g>
+          <g class="lamp__stand"><path d="M300 260L296 176L318 260"/><path d="M296 176L290 104"/><circle cx="288" cy="78" r="17"/><path d="M291 116L256 132L224 136"/><path d="M293 118L310 150L306 176"/></g>
+          <g class="lamp__lantern"><path d="M224 136v12"/><path d="M214 152a10 6 0 0 1 20 0"/><rect x="210" y="152" width="28" height="40" rx="6"/><path d="M208 194h32"/><circle class="lamp__flame" cx="224" cy="174" r="6"/></g>
+        </svg>
+        <p class="philosophy__mission" data-reveal>${t.philosophy.mission}</p>
+      </div>
       <h3 class="kicker philosophy__sub" data-reveal>${t.philosophy.principlesTitle}</h3>
       <ol class="principles">${t.philosophy.principles.map((p, i) => `<li data-reveal style="--d:${i * 0.06}s"><span class="num">${pad(i + 1)}</span><h4>${p.title}</h4><p>${p.text}</p></li>`).join('')}</ol>
     </div>
   </section>
 
   <section class="motto" aria-label="${attr(t.philosophy.motto)}">
-    <div class="motto__track" aria-hidden="true">${[0, 1].map(() => t.philosophy.phrases.map((ph) => `<span class="motto__main" dir="ltr">${t.philosophy.motto}</span><span class="motto__phrase" dir="${t.dir}">${ph}</span>`).join('')).join('')}</div>
+    <div class="motto__rows" aria-hidden="true">
+      <div class="motto__track">${Array.from({ length: 8 }, (_, i) => `<span class="motto__main${i % 2 ? ' is-solid' : ''}" dir="ltr">${t.philosophy.motto}</span><svg class="motto__sun" viewBox="0 0 48 48" aria-hidden="true"><g stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"><path d="M24 23.5v-5"/><path d="M17 27l-3.4-3.4"/><path d="M31 27l3.4-3.4"/><path d="M12 35h24"/></g><path d="M17 35a7 7 0 0 1 14 0z" fill="currentColor"/></svg>`).join('')}</div>
+      <div class="motto__track motto__track--back">${[0, 1, 2, 3].map(() => t.philosophy.phrases.map((ph) => `<span class="motto__phrase" dir="${t.dir}">${ph}</span><i></i>`).join('')).join('')}</div>
+    </div>
     <ul class="sr-only">${t.philosophy.phrases.map((ph) => `<li>${ph}</li>`).join('')}</ul>
     <p class="motto__sub wrap" data-reveal>${t.philosophy.mottoSub}</p>
   </section>
 
   <section class="contact" id="contact" data-section="${t.nav.contact}">
+    <div class="contact__sun" aria-hidden="true" data-reveal><i></i></div>
     <div class="wrap contact__grid">
       <div>
         <p class="kicker" data-reveal>${t.contact.kicker}</p>
         <h2 class="h2 contact__title" data-reveal>${t.contact.title}</h2>
         <p class="contact__lead" data-reveal>${t.contact.lead}</p>
+        <a class="btn contact__primary" data-reveal data-cursor="${attr(t.ui.cursor.contact)}" href="${wa(t.contact.primaryMsg)}" target="_blank" rel="noopener">${t.contact.primary}${arrow}</a>
         <ul class="tags" data-reveal>${t.contact.audiences.map((a) => `<li>${a}</li>`).join('')}</ul>
       </div>
       <div class="contact__channels" data-reveal>

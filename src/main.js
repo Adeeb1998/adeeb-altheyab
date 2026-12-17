@@ -187,6 +187,61 @@
     }, { threshold: 0.35 }).observe(map);
   }
 
+  // ---- Pillars: tap to open a fuller explanation
+  $$('.pillar').forEach((b) => b.addEventListener('click', () => b.setAttribute('aria-expanded', b.getAttribute('aria-expanded') !== 'true')));
+
+  // ---- AI section: scattered points that assemble into the logo
+  const pc = $('[data-particles]');
+  if (pc && pc.getContext) {
+    const ctx = pc.getContext('2d'), N = fine ? 300 : 190, NS = 'http://www.w3.org/2000/svg';
+    const shapes = [['M10 43V22a14 14 0 0 1 28 0v21', 0.54, 0], ['M14 34h20', 0.13, 0], ['M18.6 34a5.4 5.4 0 0 1 10.8 0', 0.13, 1], ['M24 23.5v-4', 0.06, 1], ['M18.2 27l-2.6-2.6', 0.07, 1], ['M29.8 27l2.6-2.6', 0.07, 1]];
+    const tmp = document.createElementNS(NS, 'svg'); tmp.style.cssText = 'position:absolute;width:0;height:0;overflow:hidden'; document.body.append(tmp);
+    const dots = [];
+    shapes.forEach(([d, share, gold]) => {
+      const path = document.createElementNS(NS, 'path'); path.setAttribute('d', d); tmp.append(path);
+      const len = path.getTotalLength(), n = Math.max(2, Math.round(N * share));
+      for (let k = 0; k < n; k++) { const pt = path.getPointAtLength(len * k / (n - 1)); dots.push({ tx: (pt.x - 24) / 40, ty: (pt.y - 27) / 40, gold, x: Math.random() - 0.5, y: Math.random() - 0.5, vx: (Math.random() - 0.5) * 0.004, vy: (Math.random() - 0.5) * 0.004 }); }
+    });
+    tmp.remove();
+    let size = 440, formed = reduce, visible = false, raf = 0, mx = 9, my = 9;
+    const fit = () => { const w = pc.clientWidth || 300, dpr = Math.min(2, devicePixelRatio || 1); size = w * dpr; pc.width = pc.height = size; };
+    const paper = () => getComputedStyle(pc).color;
+    const draw = () => {
+      raf = 0;
+      ctx.clearRect(0, 0, size, size);
+      const S = size * 0.92, c = size / 2, ink = 'rgba(245,241,233,', gold = 'rgba(208,177,130,';
+      for (const d of dots) {
+        if (formed) { d.vx += (d.tx - d.x) * 0.012; d.vy += (d.ty - d.y) * 0.012; d.vx *= 0.86; d.vy *= 0.86; }
+        else { d.vx += (Math.random() - 0.5) * 0.0006; d.vy += (Math.random() - 0.5) * 0.0006; d.vx *= 0.985; d.vy *= 0.985; if (Math.abs(d.x) > 0.5) d.vx -= Math.sign(d.x) * 0.0015; if (Math.abs(d.y) > 0.5) d.vy -= Math.sign(d.y) * 0.0015; }
+        const dx = d.x - mx, dy = d.y - my, q = dx * dx + dy * dy;
+        if (q < 0.02) { const f = (0.02 - q) * 0.9; d.vx += dx * f; d.vy += dy * f; }
+        d.x += d.vx; d.y += d.vy;
+      }
+      if (!formed) {
+        ctx.lineWidth = Math.max(1, size / 700);
+        for (let i = 0; i < dots.length; i++) for (let j = i + 1; j < dots.length; j++) {
+          const a = dots[i], b = dots[j], q = (a.x - b.x) ** 2 + (a.y - b.y) ** 2;
+          if (q < 0.006) { ctx.strokeStyle = ink + (0.22 * (1 - q / 0.006)).toFixed(3) + ')'; ctx.beginPath(); ctx.moveTo(c + a.x * S, c + a.y * S); ctx.lineTo(c + b.x * S, c + b.y * S); ctx.stroke(); }
+        }
+      }
+      const rad = Math.max(1.3, size / 230);
+      for (const d of dots) { ctx.fillStyle = (d.gold ? gold : ink) + (d.gold ? '1)' : '.9)'); ctx.beginPath(); ctx.arc(c + d.x * S, c + d.y * S, d.gold ? rad * 1.25 : rad, 0, 6.3); ctx.fill(); }
+      if (visible && !reduce) raf = requestAnimationFrame(draw);
+    };
+    fit(); addEventListener('resize', () => { fit(); if (!raf) draw(); });
+    if (reduce) { dots.forEach((d) => { d.x = d.tx; d.y = d.ty; }); draw(); }
+    const at = (e) => { const r = pc.getBoundingClientRect(); mx = ((e.clientX - r.left) / r.width - 0.5) / 0.92; my = ((e.clientY - r.top) / r.height - 0.5) / 0.92; };
+    pc.addEventListener('pointermove', at);
+    pc.addEventListener('pointerleave', () => { mx = my = 9; });
+    pc.addEventListener('click', () => { formed = !formed; if (!formed) dots.forEach((d) => { d.vx += (Math.random() - 0.5) * 0.06; d.vy += (Math.random() - 0.5) * 0.06; }); });
+    let formTimer = 0;
+    new IntersectionObserver(([en]) => {
+      visible = en.isIntersecting; clearTimeout(formTimer);
+      if (visible) { if (!raf) raf = requestAnimationFrame(draw); formTimer = setTimeout(() => { formed = true; }, 1100); }
+      else if (!reduce) formed = false;
+    }, { threshold: 0.3 }).observe(pc);
+  }
+
   // ---- Generic tab groups (How I can help)
   $$('[data-tabs]').forEach((box) => {
     const ts = $$('[role="tab"]', box);
@@ -203,9 +258,9 @@
   });
 
   // ---- Motto band: speeds up under the pointer and while you scroll
-  const band = $('.motto'), bandAnim = band && $('.motto__track', band).getAnimations ? $('.motto__track', band).getAnimations()[0] : null;
+  const band = $('.motto'), bandAnims = band ? $$('.motto__track', band).map((el) => el.getAnimations ? el.getAnimations()[0] : null).filter(Boolean) : [], bandAnim = bandAnims[0] || null;
   let bandHover = false, bandBoost = 0, bandTimer = 0;
-  const bandRate = () => { if (bandAnim) bandAnim.playbackRate = (bandHover ? 6 : 1) + bandBoost; };
+  const bandRate = () => bandAnims.forEach((an) => { an.playbackRate = (bandHover ? 6 : 1) + bandBoost; });
   if (band && bandAnim) {
     band.addEventListener('pointerenter', () => { bandHover = true; bandRate(); });
     band.addEventListener('pointerleave', () => { bandHover = false; bandRate(); });
@@ -303,7 +358,7 @@
 
   const acts = $$('[data-act]').map((a) => ({ list: $('.act__list', a), fill: $('.act__line i', a), items: $$('.ms', a) }));
   const sections = $$('[data-section]');
-  const navLinks = $$('[data-nav]'), heroGrid = $('.hero__grid');
+  const navLinks = $$('[data-nav]'), heroGrid = $('.hero__grid'), lampEl = $('[data-lamp]');
   let lastY = scrollY, ticking = false, lastBandY = scrollY;
 
   const update = () => {
@@ -340,6 +395,7 @@
       const r = fillEl.getBoundingClientRect();
       const lit = Math.max(0, Math.min(1, (vh * 0.88 - r.top) / (vh * 0.55 + r.height))) * fillWords.length;
       fillWords.forEach((w, i) => w.classList.toggle('on', i < lit));
+      if (lampEl) lampEl.style.setProperty('--lit', (lit / fillWords.length).toFixed(3));
     }
 
     let current = sections[0];
