@@ -3,11 +3,82 @@
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
+  const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  // ---- Split headings into words so they can rise in one by one
+  const split = (el) => {
+    const walk = (node) => [...node.childNodes].forEach((n) => {
+      if (n.nodeType === 3) {
+        const frag = document.createDocumentFragment();
+        n.textContent.split(/(\s+)/).forEach((part) => {
+          if (!part) return;
+          if (/^\s+$/.test(part)) { frag.append(' '); return; }
+          const w = document.createElement('span'); w.className = 'w'; w.textContent = part; frag.append(w);
+        });
+        n.replaceWith(frag);
+      } else if (n.nodeType === 1) walk(n);
+    });
+    walk(el);
+    const words = $$('.w', el);
+    words.forEach((w, i) => w.style.setProperty('--i', i));
+    return words;
+  };
+  if (!reduce) $$('.hero__headline, .h2, .disc__title, .act__label').forEach((el) => { split(el); el.classList.add('split'); });
+  const fillEl = $('[data-fill]');
+  const fillWords = fillEl ? (reduce ? [] : split(fillEl)) : [];
+  if (fillWords.length) fillEl.classList.add('fill');
+
+  // ---- Hero: light that follows the pointer, portrait drifting against it
+  const hero = $('.hero');
+  if (hero && fine && !reduce) {
+    const glow = document.createElement('div'); glow.className = 'hero__glow'; glow.setAttribute('aria-hidden', 'true'); hero.prepend(glow);
+    const portraitEl = $('.portrait', hero);
+    let tx = 0.7, ty = 0.4, x = tx, y = ty, raf = 0;
+    const step = () => {
+      x += (tx - x) * 0.08; y += (ty - y) * 0.08;
+      glow.style.setProperty('--x', (x * 100).toFixed(2) + '%'); glow.style.setProperty('--y', (y * 100).toFixed(2) + '%');
+      if (portraitEl) portraitEl.style.setProperty('--shift', `${((0.5 - x) * 22).toFixed(1)}px ${((0.5 - y) * 16).toFixed(1)}px`);
+      raf = Math.abs(tx - x) + Math.abs(ty - y) > 0.001 ? requestAnimationFrame(step) : 0;
+    };
+    hero.addEventListener('pointermove', (e) => {
+      const r = hero.getBoundingClientRect(); tx = (e.clientX - r.left) / r.width; ty = (e.clientY - r.top) / r.height;
+      if (!raf) raf = requestAnimationFrame(step);
+    });
+    step();
+  }
+
+  // ---- Portrait lens: black and white until the pointer brings the colour back
+  const lens = $('[data-lens]');
+  if (lens && $('.portrait__color', lens) && fine && !reduce && CSS.supports('mask-image', 'none')) {
+    lens.classList.add('has-lens');
+    const at = (e) => { const r = lens.getBoundingClientRect(); lens.style.setProperty('--lx', `${e.clientX - r.left}px`); lens.style.setProperty('--ly', `${e.clientY - r.top}px`); };
+    lens.addEventListener('pointerenter', (e) => { at(e); lens.classList.add('is-lit'); });
+    lens.addEventListener('pointermove', at);
+    lens.addEventListener('pointerleave', () => lens.classList.remove('is-lit', 'is-full'));
+    lens.addEventListener('click', () => lens.classList.toggle('is-full'));
+    setTimeout(() => { lens.classList.add('is-lit'); setTimeout(() => { if (!lens.matches(':hover')) lens.classList.remove('is-lit'); }, 1400); }, 1900);
+  }
+
+  // ---- Magnetic buttons and tilting cards (mouse only)
+  if (fine && !reduce) {
+    $$('.btn, .header__cta').forEach((b) => {
+      b.addEventListener('pointermove', (e) => { const r = b.getBoundingClientRect(); b.style.translate = `${((e.clientX - r.left) / r.width - 0.5) * 14}px ${((e.clientY - r.top) / r.height - 0.5) * 10}px`; });
+      b.addEventListener('pointerleave', () => { b.style.translate = ''; });
+    });
+    $$('.pillars li, .beyond__grid li, .reach__grid > li').forEach((c) => {
+      c.addEventListener('pointermove', (e) => {
+        const r = c.getBoundingClientRect(), px = (e.clientX - r.left) / r.width - 0.5, py = (e.clientY - r.top) / r.height - 0.5;
+        c.style.transform = `perspective(900px) rotateX(${(-py * 5).toFixed(2)}deg) rotateY(${(px * 5).toFixed(2)}deg)`; c.classList.add('is-tilting'); c.style.setProperty('--mx', `${(px + 0.5) * 100}%`); c.style.setProperty('--my', `${(py + 0.5) * 100}%`);
+      });
+      c.addEventListener('pointerleave', () => { c.style.transform = ''; c.classList.remove('is-tilting'); });
+    });
+  }
+
   // ---- Reveal on scroll
   const io = new IntersectionObserver((entries) => {
     for (const e of entries) if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
   }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
-  $$('[data-reveal]').forEach((el) => io.observe(el));
+  $$('[data-reveal], .act__label').forEach((el) => io.observe(el));
   requestAnimationFrame(() => document.documentElement.classList.add('is-ready'));
 
   // ---- Animated counters
@@ -69,6 +140,7 @@
   const bar = $('.progress i'), header = $('[data-header]'), chapter = $('[data-chapter]');
   const acts = $$('[data-act]').map((a) => ({ list: $('.act__list', a), fill: $('.act__line i', a), items: $$('.ms', a) }));
   const sections = $$('[data-section]');
+  const navLinks = $$('[data-nav]'), heroGrid = $('.hero__grid');
   let lastY = scrollY, ticking = false;
 
   const update = () => {
@@ -88,11 +160,19 @@
       a.items.forEach((m) => m.classList.toggle('is-passed', m.getBoundingClientRect().top + 14 < edge));
     }
 
+    if (heroGrid && !reduce && y < vh * 1.2) { heroGrid.style.transform = `translateY(${(y * 0.18).toFixed(1)}px)`; heroGrid.style.opacity = Math.max(0, 1 - y / (vh * 0.85)).toFixed(3); }
+    if (fillWords.length) {
+      const r = fillEl.getBoundingClientRect();
+      const lit = Math.max(0, Math.min(1, (vh * 0.88 - r.top) / (vh * 0.55 + r.height))) * fillWords.length;
+      fillWords.forEach((w, i) => w.classList.toggle('on', i < lit));
+    }
+
     let current = sections[0];
     for (const s of sections) if (s.getBoundingClientRect().top <= vh * 0.5) current = s;
     const idx = String(sections.indexOf(current) + 1).padStart(2, '0');
     const text = `${idx} — ${current.dataset.section}`;
     if (chapter.textContent !== text) chapter.textContent = text;
+    navLinks.forEach((a) => a.classList.toggle('is-active', a.dataset.nav === current.id));
     chapter.classList.toggle('is-visible', y > vh * 0.6 && y + vh < document.documentElement.scrollHeight - 160);
   };
   const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };

@@ -24,8 +24,9 @@ const cvFile = has('./public/cv') ? readdirSync(new URL('./public/cv', import.me
 const strip = (s) => s.replace(/<[^>]+>/g, '');
 const attr = (s) => strip(String(s)).replace(/&/g, '&amp;').replace(/"/g, '&quot;');
 const pad = (n) => String(n).padStart(2, '0');
-const SECTION_IDS = ['home', 'about', 'journey', 'impact', 'psychology', 'education', 'partnerships', 'business', 'ai', 'beyond', 'philosophy', 'contact'];
+const SECTION_IDS = ['home', 'about', 'journey', 'impact', 'help', 'psychology', 'education', 'partnerships', 'business', 'ai', 'beyond', 'philosophy', 'contact'];
 
+const logo = `<svg class="logo" viewBox="0 0 48 48" width="44" height="44" aria-hidden="true"><path d="M10 43V22a14 14 0 0 1 28 0v21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><g class="logo__rays" stroke-width="1.7" stroke-linecap="round"><path d="M24 23.5v-3.2"/><path d="M18.2 27l-2.2-2.2"/><path d="M29.8 27l2.2-2.2"/></g><path class="logo__sun" d="M18.6 34a5.4 5.4 0 0 1 10.8 0z"/><path d="M15 34h18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>`;
 const arrow = `<svg class="arrow" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>`;
 
 function channels(t) {
@@ -166,8 +167,10 @@ ${site.googleSiteVerification ? `<meta name="google-site-verification" content="
 <div class="progress" aria-hidden="true"><i></i></div>
 
 <header class="header" data-header>
-  <a class="brand" href="#home" aria-label="${attr(t.ui.name)}"><span class="brand__mark">${t.ui.monogram}</span><span class="brand__name">${t.ui.name}</span></a>
+  <a class="brand" href="#home" aria-label="${attr(t.ui.name)}">${logo}<span class="brand__name">${t.ui.name}</span></a>
+  <nav class="header__nav" aria-label="${attr(t.ui.menu)}">${['about', 'journey', 'impact', 'help', 'philosophy'].map((id) => `<a href="#${id}" data-nav="${id}">${t.nav[id]}</a>`).join('')}</nav>
   <div class="header__actions">
+    <a class="header__cta" href="#contact">${t.nav.contact}</a>
     <a class="lang" href="${lang === 'ar' ? 'en/' : '../'}" hreflang="${other}" lang="${other}">${t.ui.switchLabel}</a>
     <button class="menu-btn" data-menu-toggle aria-expanded="false" aria-controls="menu"><span data-menu-label data-open="${attr(t.ui.menu)}" data-close="${attr(t.ui.close)}">${t.ui.menu}</span><i aria-hidden="true"></i></button>
   </div>
@@ -192,7 +195,7 @@ ${site.googleSiteVerification ? `<meta name="google-site-verification" content="
           <a class="btn btn--ghost" href="#contact">${t.hero.cta2}</a>
         </div>
       </div>
-      <figure class="portrait hero__in" style="--d:.35s">${portraitHtml}</figure>
+      <figure class="portrait hero__in" style="--d:.35s" data-lens>${portraitHtml}${portrait ? `<img class="portrait__color" src="${base}assets/${portrait}" alt="" width="900" height="1200" aria-hidden="true">` : ''}</figure>
     </div>
     <div class="marquee" aria-hidden="true"><div class="marquee__track">${roles}${roles}${roles}${roles}</div></div>
     <ul class="sr-only">${t.hero.roles.map((r) => `<li>${r}</li>`).join('')}</ul>
@@ -233,6 +236,19 @@ ${site.googleSiteVerification ? `<meta name="google-site-verification" content="
       </header>
       <div class="stats" role="tablist" aria-label="${attr(t.nav.impact)}">${impactTabs}</div>
       <div class="stat-panels" data-reveal>${impactPanels}</div>
+      <h3 class="kicker achievements__title" data-reveal>${t.impact.achievementsTitle}</h3>
+      <ol class="achievements">${t.impact.achievements.map((x, i) => `<li data-reveal style="--d:${(i % 3) * 0.08}s"><span class="num">${pad(i + 1)}</span><h4>${x.title}</h4><p>${x.text}</p></li>`).join('')}</ol>
+    </div>
+  </section>
+
+  <section class="help" id="help" data-section="${t.nav.help}">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="kicker" data-reveal>${t.help.kicker}</p>
+        <h2 class="h2" data-reveal>${t.help.title}</h2>
+        <p class="section-intro" data-reveal>${t.help.intro}</p>
+      </header>
+      <ul class="help__grid">${t.help.items.map((x, i) => `<li data-reveal style="--d:${i * 0.08}s"><p class="help__who">${x.who}</p><h3>${x.title}</h3><ul>${x.points.map((pt) => `<li>${pt}</li>`).join('')}</ul><a class="help__cta" href="#contact">${t.help.cta}${arrow}</a></li>`).join('')}</ul>
     </div>
   </section>
 
@@ -252,11 +268,16 @@ ${site.googleSiteVerification ? `<meta name="google-site-verification" content="
   <section class="philosophy" id="philosophy" data-section="${t.nav.philosophy}">
     <div class="wrap">
       <p class="kicker" data-reveal>${t.philosophy.kicker}</p>
-      <h2 class="philosophy__statement" data-reveal>${t.philosophy.statement}</h2>
+      <h2 class="philosophy__statement" data-fill>${t.philosophy.statement}</h2>
       <p class="philosophy__mission" data-reveal>${t.philosophy.mission}</p>
       <h3 class="kicker philosophy__sub" data-reveal>${t.philosophy.principlesTitle}</h3>
       <ol class="principles">${t.philosophy.principles.map((p, i) => `<li data-reveal style="--d:${i * 0.06}s"><span class="num">${pad(i + 1)}</span><h4>${p.title}</h4><p>${p.text}</p></li>`).join('')}</ol>
     </div>
+  </section>
+
+  <section class="motto" aria-label="${attr(t.philosophy.motto)}">
+    <div class="motto__track" aria-hidden="true"><span>${t.philosophy.motto}</span><span>${t.philosophy.motto}</span><span>${t.philosophy.motto}</span><span>${t.philosophy.motto}</span></div>
+    <p class="motto__sub wrap" data-reveal>${t.philosophy.mottoSub}</p>
   </section>
 
   <section class="contact" id="contact" data-section="${t.nav.contact}">

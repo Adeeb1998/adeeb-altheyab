@@ -43,7 +43,8 @@
     "ai": "Innovation & AI",
     "beyond": "Beyond Work",
     "philosophy": "My Philosophy",
-    "contact": "Contact"
+    "contact": "Contact",
+    "help": "How I Can Help"
   },
   "hero": {
     "eyebrow": "Adeeb Altheyab",
@@ -238,6 +239,33 @@
         "valueText": "A study decision based on the student's interests and abilities, not guesswork.",
         "note": "The figure counts students I contributed to supporting as part of a team."
       }
+    ],
+    "achievementsTitle": "Selected achievements",
+    "achievements": [
+      {
+        "title": "A partnership that started with my own outreach",
+        "text": "I initiated contact with Prince Sultan Military College for Health Sciences, coordinated Qobolak's participation in its event, and built a direct relationship with the college director that led to a signed partnership agreement."
+      },
+      {
+        "title": "Promoted at Qobolak",
+        "text": "From Assistant Academic Consultant to International Academic Consultant, responsible for partnerships and business development."
+      },
+      {
+        "title": "Coordinated a team of 10",
+        "text": "I handled task allocation for a ten-member team during a designated period."
+      },
+      {
+        "title": "A full event, under budget",
+        "text": "I organised the National Day employee event on my own, from catering to photography and gifts, below the SAR 3,000 budget."
+      },
+      {
+        "title": "Targets met",
+        "text": "I achieved the daily, monthly, quarterly and annual targets for consultations, recruitment and partnerships."
+      },
+      {
+        "title": "120 volunteer hours",
+        "text": "On the Health Volunteer Platform."
+      }
     ]
   },
   "disciplines": [
@@ -411,7 +439,9 @@
         "title": "Keep learning",
         "text": "I have worked in five fields and I'm still learning new ones."
       }
-    ]
+    ],
+    "motto": "Stay Positive.",
+    "mottoSub": "The words I start with, and the ones I come back to."
   },
   "contact": {
     "kicker": "Contact",
@@ -437,7 +467,55 @@
     }
   },
   "footer": {
-    "tagline": "Helping people become their best selves.",
+    "tagline": "Stay Positive.",
     "rights": "All rights reserved."
+  },
+  "help": {
+    "kicker": "How I can help",
+    "title": "What can I <em>do for you?</em>",
+    "intro": "Pick the one that sounds like you.",
+    "cta": "Get in touch",
+    "items": [
+      {
+        "who": "Students & parents",
+        "title": "A clear study decision",
+        "points": [
+          "Choosing the major that fits your interests and abilities",
+          "Choosing the country and university",
+          "Applications, admissions and scholarships, step by step",
+          "What to expect living abroad, from someone who lived it"
+        ]
+      },
+      {
+        "who": "Universities & education providers",
+        "title": "Reach students in Saudi Arabia and the Gulf",
+        "points": [
+          "Building a partnership from first contact to signature",
+          "Negotiating terms and commissions",
+          "Representing you at events and fairs",
+          "Existing relationships with public and private universities"
+        ]
+      },
+      {
+        "who": "Companies",
+        "title": "Business development and partnerships",
+        "points": [
+          "Sourcing new partners and opening channels with them",
+          "Coordinating agreements with management and legal",
+          "Partner follow-up and reporting in Salesforce",
+          "Running events from idea to delivery"
+        ]
+      },
+      {
+        "who": "Employers",
+        "title": "Open to the right opportunity",
+        "points": [
+          "Business development and international partnerships",
+          "Relations and international education",
+          "Psychology practice within my professional classification",
+          "Both CVs are available to download at the bottom of the page"
+        ]
+      }
+    ]
   }
 }
