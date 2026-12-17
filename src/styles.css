@@ -157,7 +157,7 @@ a:hover>.arrow,button:hover .arrow{transform:translateX(4px)}
 .quote{margin-block:clamp(4rem,10vw,8rem);padding-block:clamp(2.5rem,6vw,4.5rem);border-block:1px solid var(--line);text-align:center}
 .quote p{font-family:var(--display);font-weight:300;font-style:italic;font-size:clamp(1.6rem,4vw,3.2rem);line-height:1.25;max-width:24ch;margin-inline:auto;text-wrap:balance}
 [lang="ar"] .quote p{font-style:normal;font-weight:400;line-height:1.7;max-width:26ch}
-.pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.pillars{margin-top:clamp(3rem,7vw,6rem);display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
 .pillars li{background:var(--paper);padding:clamp(1.5rem,3vw,2.5rem);transition:background .5s}
 .pillars li:hover{background:var(--white)}
 .pillars h3{font-family:var(--display);font-weight:var(--w-display);font-size:1.6rem;line-height:1.4;margin-block:2.5rem .6rem}
@@ -188,6 +188,9 @@ a:hover>.arrow,button:hover .arrow{transform:translateX(4px)}
 [lang="ar"] .ms__title{line-height:1.6}
 .ms__place{font-size:.9rem;color:var(--muted);margin-top:.25rem}
 .ms__body{margin-top:.8rem;color:var(--muted);max-width:38rem}
+.ms__gain{margin-top:.9rem;max-width:38rem;padding-inline-start:1rem;border-inline-start:2px solid var(--bronze);color:var(--ink)}
+.ms__gain span{display:block;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--bronze)}
+[lang="ar"] .ms__gain span{letter-spacing:0;font-size:.85rem}
 @media (max-width:52rem){.act{grid-template-columns:1fr}.act__sticky{position:static}}
 
 /* ---------- Impact ---------- */

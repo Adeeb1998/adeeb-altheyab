@@ -74,8 +74,7 @@ function page(lang) {
           <div class="act__sticky">
             <span class="act__num">${pad(ai + 1)} / ${pad(t.journey.acts.length)}</span>
             <h3 class="act__label">${a.label}</h3>
-            <p class="act__title">${a.title}</p>
-            <p class="act__summary">${a.summary}</p>
+                        <p class="act__summary">${a.summary}</p>
           </div>
         </aside>
         <div class="act__track"><span class="act__line" aria-hidden="true"><i></i></span>
@@ -87,6 +86,7 @@ function page(lang) {
             <h4 class="ms__title">${m.title}</h4>
             ${m.place ? `<p class="ms__place">${m.place}</p>` : ''}
             <p class="ms__body">${m.body}</p>
+            ${m.gain ? `<p class="ms__gain"><span>${t.ui.gain}</span>${m.gain}</p>` : ''}
           </li>`).join('')}
         </ol></div>
       </div>`).join('');
@@ -115,7 +115,6 @@ function page(lang) {
         </header>
         <div class="disc__body">
           <p class="disc__lead" data-reveal>${d.lead}</p>
-          <p class="disc__text" data-reveal>${d.body}</p>
           <ul class="disc__points">${d.points.map((p, k) => `<li data-reveal style="--d:${k * 0.06}s">${p}</li>`).join('')}</ul>
           ${d.places ? `<ul class="places" data-reveal>${d.places.map((p) => `<li>${p}</li>`).join('')}</ul>` : ''}
           ${d.note ? `<p class="disc__note" data-reveal>${d.note}</p>` : ''}
@@ -206,7 +205,6 @@ ${site.googleSiteVerification ? `<meta name="google-site-verification" content="
       </div>
     </div>
     <div class="wrap">
-      <blockquote class="quote" data-reveal><p>${t.about.quote}</p></blockquote>
       <ul class="pillars">${t.about.pillars.map((p, i) => `<li data-reveal style="--d:${i * 0.08}s"><span class="num">${pad(i + 1)}</span><h3>${p.title}</h3><p>${p.text}</p></li>`).join('')}</ul>
     </div>
   </section>
@@ -216,7 +214,6 @@ ${site.googleSiteVerification ? `<meta name="google-site-verification" content="
       <header class="section-head">
         <p class="kicker" data-reveal>${t.journey.kicker}</p>
         <h2 class="h2 h2--wide" data-reveal>${t.journey.title}</h2>
-        <p class="section-intro" data-reveal>${t.journey.intro}</p>
       </header>
       ${acts}
     </div>
@@ -241,7 +238,6 @@ ${site.googleSiteVerification ? `<meta name="google-site-verification" content="
       <header class="section-head">
         <p class="kicker" data-reveal>${t.beyond.kicker}</p>
         <h2 class="h2" data-reveal>${t.beyond.title}</h2>
-        <p class="section-intro" data-reveal>${t.beyond.intro}</p>
       </header>
       <ul class="beyond__grid">${t.beyond.items.map((b, i) => `<li data-reveal style="--d:${i * 0.1}s"><span class="num">${pad(i + 1)}</span><h3>${b.title}</h3><p>${b.text}</p></li>`).join('')}</ul>
     </div>
