@@ -187,6 +187,30 @@
     }, { threshold: 0.35 }).observe(map);
   }
 
+  // ---- Generic tab groups (How I can help)
+  $$('[data-tabs]').forEach((box) => {
+    const ts = $$('[role="tab"]', box);
+    const pick = (tab, focus) => { ts.forEach((t) => { const on = t === tab; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; $('#' + t.getAttribute('aria-controls')).hidden = !on; }); if (focus) tab.focus(); };
+    ts.forEach((tab, i) => {
+      tab.addEventListener('click', () => pick(tab));
+      tab.addEventListener('keydown', (e) => {
+        const rtl = document.documentElement.dir === 'rtl';
+        const next = e.key === (rtl ? 'ArrowLeft' : 'ArrowRight'), prev = e.key === (rtl ? 'ArrowRight' : 'ArrowLeft');
+        if (!next && !prev) return;
+        e.preventDefault(); pick(ts[(i + (next ? 1 : -1) + ts.length) % ts.length], true);
+      });
+    });
+  });
+
+  // ---- Motto band: speeds up under the pointer and while you scroll
+  const band = $('.motto'), bandAnim = band && $('.motto__track', band).getAnimations ? $('.motto__track', band).getAnimations()[0] : null;
+  let bandHover = false, bandBoost = 0, bandTimer = 0;
+  const bandRate = () => { if (bandAnim) bandAnim.playbackRate = (bandHover ? 6 : 1) + bandBoost; };
+  if (band && bandAnim) {
+    band.addEventListener('pointerenter', () => { bandHover = true; bandRate(); });
+    band.addEventListener('pointerleave', () => { bandHover = false; bandRate(); });
+  }
+
   // ---- Menu
   const menu = $('#menu'), toggle = $('[data-menu-toggle]'), label = $('[data-menu-label]');
   const setMenu = (open) => {
@@ -234,6 +258,20 @@
       const cap = p < 0.2 ? 0 : p < 0.44 ? 1 : p < 0.7 ? 2 : 3;
       if (cap !== lastCap) { lastCap = cap; caps.forEach((c, i) => c.classList.toggle('is-on', i === cap)); dots.forEach((d, i) => d.classList.toggle('is-on', i <= cap)); }
     };
+    // play / skip
+    const playBtn = $('[data-story-play]', story), skipBtn = $('[data-story-skip]', story);
+    let playing = 0;
+    const stopPlay = () => { if (playing) { cancelAnimationFrame(playing); playing = 0; playBtn.classList.remove('is-playing'); } };
+    const bounds = () => { const top = story.getBoundingClientRect().top + scrollY; return [top, top + story.offsetHeight - innerHeight]; };
+    playBtn.addEventListener('click', () => {
+      if (playing) { stopPlay(); return; }
+      const [a, b] = bounds(), from = scrollY >= b - 4 ? a : Math.max(a, scrollY), dur = 9000 * (b - from) / (b - a), t0 = performance.now();
+      playBtn.classList.add('is-playing');
+      const tick = (now) => { const k = Math.min(1, (now - t0) / dur); scrollTo({ top: from + (b - from) * k, behavior: 'instant' }); playing = k < 1 ? requestAnimationFrame(tick) : (playBtn.classList.remove('is-playing'), 0); };
+      playing = requestAnimationFrame(tick);
+    });
+    skipBtn.addEventListener('click', () => { stopPlay(); scrollTo({ top: bounds()[1] + innerHeight, behavior: 'smooth' }); });
+    ['wheel', 'touchstart', 'keydown'].forEach((ev) => addEventListener(ev, stopPlay, { passive: true }));
   }
 
   // ---- Journey: on wide screens the three acts travel sideways as you scroll
@@ -266,7 +304,7 @@
   const acts = $$('[data-act]').map((a) => ({ list: $('.act__list', a), fill: $('.act__line i', a), items: $$('.ms', a) }));
   const sections = $$('[data-section]');
   const navLinks = $$('[data-nav]'), heroGrid = $('.hero__grid');
-  let lastY = scrollY, ticking = false;
+  let lastY = scrollY, ticking = false, lastBandY = scrollY;
 
   const update = () => {
     ticking = false;
@@ -278,6 +316,7 @@
     lastY = y;
 
     if (storyDraw) storyDraw(vh);
+    if (bandAnim) { bandBoost = Math.min(8, Math.abs(y - lastBandY) / 12); lastBandY = y; bandRate(); clearTimeout(bandTimer); bandTimer = setTimeout(() => { bandBoost = 0; bandRate(); }, 180); }
     if (jOn) {
       const jr = jPin.getBoundingClientRect(), jp = Math.max(0, Math.min(1, -jr.top / Math.max(1, jPin.offsetHeight - vh)));
       jTrack.style.transform = `translate3d(${((root.dir === 'rtl' ? 1 : -1) * jp * jMax).toFixed(1)}px,0,0)`;

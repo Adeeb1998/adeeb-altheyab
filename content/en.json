@@ -282,7 +282,7 @@
     {
       "id": "psychology",
       "title": "Psychology",
-      "lead": "The scientific and professional basis for everything I do.",
+      "lead": "I understand a person before I deal with them. That shapes everything I do.",
       "points": [
         "BSc Psychology (Clinical), GPA 4.70/5.00, with honours",
         "SCFHS professional classification: Assistant Specialist in Psychology",
@@ -296,30 +296,34 @@
     {
       "id": "education",
       "title": "International Education",
-      "lead": "I identify the right major with each student, then apply for them to universities worldwide.",
+      "lead": "I don't just pick a university for you. I help you choose a future.",
       "points": [
-        "Choosing the major and study destination that fit each student",
-        "Applications, admissions and scholarships with universities in most countries of the world",
-        "Personal experience of studying abroad, homesickness and culture shock",
-        "Campus visits in the UK, the Netherlands, Belgium and France",
-        "Contributed to guiding 10,000+ students"
+        "A major that fits you: your interests and abilities first",
+        "Applications, admissions and scholarships with universities in most countries",
+        "Advice from someone who lived study abroad and culture shock himself",
+        "Universities I have seen in person in the UK, the Netherlands, Belgium and France",
+        "Experience with 10,000+ students"
       ],
       "photo": {
         "src": "ulster",
         "w": 1120,
         "h": 1400,
         "caption": "Visiting Ulster University, United Kingdom"
+      },
+      "cta": {
+        "label": "Ask me about your studies",
+        "msg": "Hello Adeeb, I have a question about studying abroad."
       }
     },
     {
       "id": "partnerships",
       "title": "Global Partnerships",
-      "lead": "50+ partnerships with universities and institutions on four continents, from first contact to signed contract.",
+      "lead": "50+ signed partnerships in 12 countries. Yours could be next.",
       "points": [
-        "50+ international and local partnerships established",
-        "Negotiating commercial terms and commission structures",
-        "Coordinating agreements from preparation to signature",
-        "Partnerships with Saudi public and private universities"
+        "Established 50+ international and local partnerships",
+        "I negotiate commercial terms and commissions",
+        "I coordinate the agreement from preparation to signature",
+        "Existing relationships with Saudi public and private universities"
       ],
       "visitedTitle": "Countries whose universities I visited in person",
       "visited": [
@@ -377,24 +381,32 @@
             "text": "Partnerships with Australian universities."
           }
         ]
+      },
+      "cta": {
+        "label": "Let's discuss a partnership",
+        "msg": "Hello Adeeb, we would like to discuss a partnership."
       }
     },
     {
       "id": "business",
       "title": "Business Development",
-      "lead": "I start by understanding the problem and the client, then build the solution.",
+      "lead": "I start by understanding the client and finish with a number delivered.",
       "points": [
-        "Analysing the client's need before proposing a solution",
-        "Turning relationships and partnerships into business opportunities",
-        "Delivering against daily, monthly and annual targets",
-        "Relationship management and reporting in Salesforce CRM",
+        "I understand the client's need before proposing a solution",
+        "I turn relationships and partnerships into business",
+        "I deliver against daily, monthly and annual targets",
+        "I manage relationships and reporting in Salesforce CRM",
         "Front-line client experience in utilities, hospitality and education"
-      ]
+      ],
+      "cta": {
+        "label": "Let's talk about your business",
+        "msg": "Hello Adeeb, we would like to talk about business development."
+      }
     },
     {
       "id": "ai",
       "title": "Innovation & AI",
-      "lead": "I follow AI and keep learning its tools.",
+      "lead": "I learn tomorrow's tools today, to put them to work for people.",
       "points": [
         "Ongoing study of new technologies",
         "Interest in AI applications for education and personal development"
@@ -461,7 +473,7 @@
       }
     ],
     "motto": "Stay Positive.",
-    "mottoSub": "The words I start with, and the ones I come back to.",
+    "mottoSub": "Hover the band to speed it up.",
     "phrases": [
       "Every day is a new start.",
       "One step is enough to begin.",
@@ -498,49 +510,79 @@
   },
   "help": {
     "kicker": "How I can help",
-    "title": "What can I <em>do for you?</em>",
+    "title": "Tell me who you are. <em>I'll tell you how I can help.</em>",
     "intro": "Pick the one that sounds like you.",
-    "cta": "Get in touch",
+    "whatsapp": "Message me on WhatsApp",
+    "email": "or by email",
+    "cv": "Download my CV",
+    "stepsTitle": "How do we start?",
+    "steps": [
+      {
+        "title": "Message me",
+        "text": "One WhatsApp message is enough."
+      },
+      {
+        "title": "I understand your situation",
+        "text": "I ask and listen before I suggest anything."
+      },
+      {
+        "title": "We agree the next step",
+        "text": "A clear plan, so you know what to do next."
+      }
+    ],
     "items": [
       {
-        "who": "Students & parents",
-        "title": "A clear study decision",
+        "tab": "Student or parent",
+        "title": "Leave the conversation knowing your major and your destination.",
         "points": [
-          "Choosing the major that fits your interests and abilities",
-          "Choosing the country and university",
-          "Applications, admissions and scholarships, step by step",
-          "What to expect living abroad, from someone who lived it"
-        ]
+          "We find the major that fits your interests and abilities, not someone else's choice.",
+          "We compare the countries and universities that suit your situation.",
+          "I walk you through applications, admissions and scholarships step by step.",
+          "I tell you what living abroad is really like, because I lived it."
+        ],
+        "proof": "10,000+",
+        "proofLabel": "students I contributed to guiding",
+        "msg": "Hello Adeeb, I need help choosing a major and a university."
       },
       {
-        "who": "Universities & education providers",
-        "title": "Reach students in Saudi Arabia and the Gulf",
+        "tab": "University or education provider",
+        "title": "The shortest route to Saudi and Gulf students.",
         "points": [
-          "Building a partnership from first contact to signature",
-          "Negotiating terms and commissions",
-          "Representing you at events and fairs",
-          "Existing relationships with public and private universities"
-        ]
+          "I know what students and parents look for before they choose.",
+          "I build the partnership from the first meeting to the signed agreement.",
+          "I negotiate terms and commissions that work for both sides.",
+          "I represent you at events and fairs inside the Kingdom."
+        ],
+        "proof": "50+",
+        "proofLabel": "partnerships established in 12 countries",
+        "msg": "Hello Adeeb, we would like to discuss an education partnership."
       },
       {
-        "who": "Companies",
-        "title": "Business development and partnerships",
+        "tab": "Company",
+        "title": "I turn relationships into partnerships, and partnerships into numbers.",
         "points": [
-          "Sourcing new partners and opening channels with them",
-          "Coordinating agreements with management and legal",
-          "Partner follow-up and reporting in Salesforce",
-          "Running events from idea to delivery"
-        ]
+          "I find the right partners and open the door with them.",
+          "I run the negotiation and coordinate the agreement with management and legal.",
+          "I track partners, targets and reporting in Salesforce.",
+          "I run your events end to end, within budget."
+        ],
+        "proof": "12",
+        "proofLabel": "countries where I built partnerships",
+        "msg": "Hello Adeeb, we would like to discuss a business development collaboration."
       },
       {
-        "who": "Employers",
-        "title": "Open to the right opportunity",
+        "tab": "Employer",
+        "title": "Someone who understands people, and delivers in numbers.",
         "points": [
-          "Business development and international partnerships",
-          "Relations and international education",
-          "Psychology practice within my professional classification",
-          "Both CVs are available to download at the bottom of the page"
-        ]
+          "Promoted to International Academic Consultant responsible for partnerships at Qobolak.",
+          "Met daily, monthly, quarterly and annual targets.",
+          "Coordinated a team of 10 and delivered a full event under budget.",
+          "A psychology background that helps me read clients and teams quickly."
+        ],
+        "proof": "4.70",
+        "proofLabel": "out of 5, graduating GPA with honours",
+        "msg": "Hello Adeeb, we have a role we would like to discuss with you.",
+        "cv": true
       }
     ]
   },
@@ -553,6 +595,8 @@
       "Together they loosened the threads, one at a time.",
       "And his world lit up again."
     ],
-    "motto": "Stay Positive."
+    "motto": "Stay Positive.",
+    "play": "Play the story",
+    "skip": "Skip"
   }
 }

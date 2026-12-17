@@ -50,6 +50,7 @@ function storyBlock(s) {
         <g transform="translate(34 0)"><g data-s="b" class="story__b"><path d="M720 455L660 414L632 468"/><path d="M720 455V352"/><path d="M720 374L676 384L640 378"/><circle cx="720" cy="324" r="24"/></g></g>
       </svg>
       <div class="story__text"><ol class="story__captions">${s.captions.map((c, i) => `<li${i === s.captions.length - 1 ? ' class="is-on"' : ''}>${c}</li>`).join('')}</ol><p class="story__motto" data-s="motto" dir="ltr">${s.motto}</p></div>
+      <div class="story__controls"><button type="button" class="story__play" data-story-play><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></svg>${s.play}</button><button type="button" class="story__skip" data-story-skip>${s.skip}</button></div>
       <div class="story__dots" aria-hidden="true">${s.captions.map((c, i) => `<i${i === s.captions.length - 1 ? ' class="is-on"' : ''}></i>`).join('')}</div>
     </div>
   </section>`;
@@ -68,6 +69,9 @@ const pad = (n) => String(n).padStart(2, '0');
 const SECTION_IDS = ['home', 'about', 'journey', 'impact', 'help', 'psychology', 'education', 'partnerships', 'business', 'ai', 'beyond', 'philosophy', 'contact'];
 
 const logo = `<svg class="logo" viewBox="0 0 48 48" width="44" height="44" aria-hidden="true"><path d="M10 43V22a14 14 0 0 1 28 0v21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><g class="logo__rays" stroke-width="1.7" stroke-linecap="round"><path d="M24 23.5v-3.2"/><path d="M18.2 27l-2.2-2.2"/><path d="M29.8 27l2.2-2.2"/></g><path class="logo__sun" d="M18.6 34a5.4 5.4 0 0 1 10.8 0z"/><path d="M15 34h18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>`;
+const waNumber = (site.contact.whatsapp || '').replace(/\D/g, '');
+const wa = (msg) => `https://wa.me/${waNumber}?text=${encodeURIComponent(msg)}`;
+const check = `<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 const arrow = `<svg class="arrow" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>`;
 
 function channels(t) {
@@ -160,6 +164,7 @@ function page(lang) {
           <p class="disc__lead" data-reveal>${d.lead}</p>
           <ul class="disc__points">${d.points.map((p, k) => `<li data-reveal style="--d:${k * 0.06}s">${p}</li>`).join('')}</ul>
           ${d.visited ? `<p class="reach__label" data-reveal>${d.visitedTitle}</p><ul class="places" data-reveal>${d.visited.map((p) => `<li>${p}</li>`).join('')}</ul>` : ''}
+          ${d.cta ? `<a class="help__cta disc__cta" data-reveal data-cursor="${attr(t.ui.cursor.contact)}" href="${wa(d.cta.msg)}" target="_blank" rel="noopener">${d.cta.label}${arrow}</a>` : ''}
           ${d.note ? `<p class="disc__note" data-reveal>${d.note}</p>` : ''}
         </div>
       </div>
@@ -299,7 +304,18 @@ ${site.googleSiteVerification ? `<meta name="google-site-verification" content="
         <h2 class="h2" data-reveal>${t.help.title}</h2>
         <p class="section-intro" data-reveal>${t.help.intro}</p>
       </header>
-      <ul class="help__grid">${t.help.items.map((x, i) => `<li data-reveal style="--d:${i * 0.08}s"><p class="help__who">${x.who}</p><h3>${x.title}</h3><ul>${x.points.map((pt) => `<li>${pt}</li>`).join('')}</ul><a class="help__cta" data-cursor="${attr(t.ui.cursor.contact)}" href="#contact">${t.help.cta}${arrow}</a></li>`).join('')}</ul>
+      <div class="help__box" data-tabs data-reveal>
+        <div class="help__tabs" role="tablist" aria-label="${attr(t.help.intro)}">${t.help.items.map((x, i) => `<button role="tab" id="help-tab-${i}" aria-controls="help-panel-${i}" aria-selected="${i === 0}"${i === 0 ? '' : ' tabindex="-1"'}>${x.tab}</button>`).join('')}</div>
+        ${t.help.items.map((x, i) => `<div class="help__panel" role="tabpanel" id="help-panel-${i}" aria-labelledby="help-tab-${i}"${i === 0 ? '' : ' hidden'}>
+          <div><h3>${x.title}</h3><ul>${x.points.map((pt) => `<li>${check}<span>${pt}</span></li>`).join('')}</ul></div>
+          <aside><p class="help__proof" dir="ltr">${x.proof}</p><p class="help__proof-label">${x.proofLabel}</p>
+            <a class="btn help__wa" data-cursor="${attr(t.ui.cursor.contact)}" href="${wa(x.msg)}" target="_blank" rel="noopener">${t.help.whatsapp}${arrow}</a>
+            ${x.cv && has('./public/cv/Adeeb-Altheyab-CV-Business.pdf') ? `<a class="help__alt" data-cursor="${attr(t.ui.cursor.download)}" href="${base}cv/Adeeb-Altheyab-CV-Business.pdf" download>${t.help.cv}</a>` : `<a class="help__alt" href="mailto:${site.contact.email}">${t.help.email}</a>`}
+          </aside>
+        </div>`).join('')}
+      </div>
+      <h3 class="kicker help__steps-title" data-reveal>${t.help.stepsTitle}</h3>
+      <ol class="help__steps">${t.help.steps.map((x, i) => `<li data-reveal style="--d:${i * 0.1}s"><span class="num">${pad(i + 1)}</span><h4>${x.title}</h4><p>${x.text}</p></li>`).join('')}</ol>
     </div>
   </section>
 
