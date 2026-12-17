@@ -79,7 +79,41 @@
     for (const e of entries) if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
   }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
   $$('[data-reveal], .act__label').forEach((el) => io.observe(el));
-  requestAnimationFrame(() => document.documentElement.classList.add('is-ready'));
+  const root = document.documentElement;
+  const introOn = !root.classList.contains('no-intro') && !reduce;
+  setTimeout(() => root.classList.add('is-ready'), introOn ? 1750 : 30);
+  if (introOn) setTimeout(() => root.classList.add('no-intro'), 2700);
+
+  // ---- Theme toggle (remembered on this device)
+  const themeBtn = $('[data-theme-toggle]');
+  if (themeBtn) {
+    const sync = () => themeBtn.setAttribute('aria-pressed', root.dataset.theme === 'dark');
+    sync();
+    themeBtn.addEventListener('click', () => {
+      const dark = root.dataset.theme !== 'dark';
+      root.classList.add('theme-fade'); setTimeout(() => root.classList.remove('theme-fade'), 700);
+      if (dark) root.dataset.theme = 'dark'; else delete root.dataset.theme;
+      try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch (e) {}
+      sync();
+    });
+  }
+
+  // ---- Cursor companion: a ring that follows the pointer and names what you can do
+  const cur = $('.cursor');
+  if (cur && fine && !reduce) {
+    const label = $('span', cur);
+    let cx = -100, cy = -100, px = cx, py = cy, on = false;
+    const loop = () => { px += (cx - px) * 0.2; py += (cy - py) * 0.2; cur.style.transform = `translate(${px.toFixed(1)}px,${py.toFixed(1)}px)`; requestAnimationFrame(loop); };
+    addEventListener('pointermove', (e) => { cx = e.clientX; cy = e.clientY; if (!on) { on = true; px = cx; py = cy; cur.classList.add('is-on'); loop(); } }, { passive: true });
+    addEventListener('pointerover', (e) => {
+      const tagged = e.target.closest('[data-cursor]'), link = e.target.closest('a, button');
+      label.textContent = tagged ? tagged.dataset.cursor : '';
+      cur.classList.toggle('has-label', !!tagged);
+      cur.classList.toggle('is-link', !tagged && !!link);
+    }, { passive: true });
+    document.addEventListener('pointerleave', () => cur.classList.remove('is-on'));
+    document.addEventListener('pointerenter', () => cur.classList.add('is-on'));
+  }
 
   // ---- Animated counters
   const fmt = (n) => Math.round(n).toLocaleString('en-US');
@@ -168,6 +202,23 @@
 
   // ---- Scroll-driven: progress bar, header, timeline lines, chapter label
   const bar = $('.progress i'), header = $('[data-header]'), chapter = $('[data-chapter]');
+  // ---- Journey: on wide screens the three acts travel sideways as you scroll
+  const jPin = $('[data-journey]'), jTrack = jPin && $('.journey__track', jPin), jBar = jPin && $('.journey__bar i', jPin);
+  const jWide = matchMedia('(min-width: 68rem) and (min-height: 40rem)');
+  let jMax = 0, jOn = false;
+  const jMeasure = () => {
+    if (!jPin) return;
+    jOn = jWide.matches && !reduce;
+    jPin.classList.toggle('is-h', jOn);
+    if (!jOn) { jPin.style.height = ''; jTrack.style.transform = ''; return; }
+    jMax = Math.max(0, jTrack.scrollWidth - document.documentElement.clientWidth);
+    jPin.style.height = `${jMax + innerHeight}px`;
+  };
+  jMeasure();
+  addEventListener('resize', jMeasure);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(jMeasure);
+  const jItems = jPin ? $$('.ms', jPin) : [];
+
   const acts = $$('[data-act]').map((a) => ({ list: $('.act__list', a), fill: $('.act__line i', a), items: $$('.ms', a) }));
   const sections = $$('[data-section]');
   const navLinks = $$('[data-nav]'), heroGrid = $('.hero__grid');
@@ -182,7 +233,14 @@
     if (y < lastY - 4 || y < vh) header.classList.remove('is-hidden');
     lastY = y;
 
-    for (const a of acts) {
+    if (jOn) {
+      const jr = jPin.getBoundingClientRect(), jp = Math.max(0, Math.min(1, -jr.top / Math.max(1, jPin.offsetHeight - vh)));
+      jTrack.style.transform = `translate3d(${((root.dir === 'rtl' ? 1 : -1) * jp * jMax).toFixed(1)}px,0,0)`;
+      jBar.style.transform = `scaleX(${jp})`;
+      const mid = innerWidth * 0.62;
+      jItems.forEach((m) => { const b = m.getBoundingClientRect(); m.classList.toggle('is-passed', root.dir === 'rtl' ? b.right > innerWidth - mid : b.left < mid); });
+    }
+    for (const a of jOn ? [] : acts) {
       const r = a.list.getBoundingClientRect();
       const p = Math.max(0, Math.min(1, (vh * 0.6 - r.top) / r.height));
       a.fill.style.transform = `scaleY(${p})`;

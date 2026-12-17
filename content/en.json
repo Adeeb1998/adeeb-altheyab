@@ -29,7 +29,16 @@
     "backToTop": "Back to top",
     "notFoundTitle": "This page doesn't exist.",
     "notFoundCta": "Return home",
-    "gain": "What I took from it"
+    "gain": "What I took from it",
+    "themeLabel": "Toggle light and dark mode",
+    "cursor": {
+      "explore": "Explore",
+      "contact": "Contact",
+      "download": "Download",
+      "move": "Move",
+      "open": "Open"
+    },
+    "journeyHint": "Keep scrolling"
   },
   "nav": {
     "home": "Home",
@@ -79,7 +88,7 @@
       },
       {
         "title": "Socially",
-        "text": "Established 50+ partnerships with universities and institutions in Saudi Arabia, the Gulf, the US, Europe, Australia and Asia."
+        "text": "Established 50+ partnerships with universities and institutions in 12 countries on four continents."
       },
       {
         "title": "Personally",
@@ -162,7 +171,7 @@
           {
             "tag": "50+",
             "title": "Partnerships on four continents",
-            "body": "I established more than 50 partnerships with universities and institutions in Saudi Arabia, the Gulf, the United States, Europe, Australia, China and Malaysia: sourcing partners, negotiating commercial terms and commissions, and coordinating agreements through to signature.",
+            "body": "I established more than 50 partnerships with universities and institutions in Saudi Arabia, Qatar, Bahrain, Kuwait and the UAE, the United States, the UK, France and Germany, Australia, China and Malaysia: sourcing partners, negotiating commercial terms and commissions, and coordinating agreements through to signature.",
             "gain": "Commercial negotiation and partner relationship management in Salesforce."
           },
           {
@@ -228,8 +237,8 @@
       {
         "value": 50,
         "label": "Partnerships on four continents",
-        "nature": "Establishing partnerships with universities and institutions in Saudi Arabia (public and private), Qatar, Bahrain, Kuwait, the UAE, the United States, Europe, Australia, China and Malaysia: sourcing partners, negotiating commercial terms and commissions, and coordinating agreements through to signature.",
-        "valueText": "Study options for students in more than ten countries, and direct channels of cooperation between institutions.",
+        "nature": "Establishing partnerships with universities and institutions in Saudi Arabia, Qatar, Bahrain, Kuwait and the UAE, the United States, the UK, France and Germany, Australia, China and Malaysia, including Saudi public and private universities: sourcing partners, negotiating commercial terms and commissions, and coordinating agreements through to signature.",
+        "valueText": "Study options for students in 12 countries, and direct channels of cooperation between institutions.",
         "note": "Carried out in my role at Qobolak, in coordination with management and the legal team."
       },
       {

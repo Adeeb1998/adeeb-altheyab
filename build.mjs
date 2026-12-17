@@ -25,7 +25,7 @@ function mapBlock(m, base) {
   const pins = Object.entries(points).map(([id, [x, y]]) => `<span class="map__pin${visitedOnly.includes(id) ? ' map__pin--visit' : ''}" data-region="${regionOf(id)}" style="left:${(x / W * 100).toFixed(2)}%;top:${(y / H * 100).toFixed(2)}%"></span>`).join('');
   return `<div class="wrap"><div class="map" data-map>
       <div class="map__head"><p class="kicker" data-reveal>${m.title}</p><p class="map__legend"><span class="map__key"></span>${m.legendPartner}<span class="map__key map__key--visit"></span>${m.legendVisit}</p></div>
-      <div class="map__stage" dir="ltr" data-reveal aria-hidden="true"><img src="${base}assets/world-dots.svg" alt="" width="${W}" height="${H}" loading="lazy" decoding="async"><svg class="map__arcs" viewBox="0 0 ${W} ${H}">${arcs}</svg>${pins}</div>
+      <div class="map__stage" dir="ltr" data-reveal aria-hidden="true" data-cursor="${attr(m.hint)}"><img src="${base}assets/world-dots.svg" alt="" width="${W}" height="${H}" loading="lazy" decoding="async"><svg class="map__arcs" viewBox="0 0 ${W} ${H}">${arcs}</svg>${pins}</div>
       <div class="map__ui">
         <div class="map__tabs" role="tablist" aria-label="${attr(m.hint)}">${m.regions.map((r, i) => `<button role="tab" id="map-tab-${r.id}" data-region="${r.id}" aria-controls="map-panel-${r.id}" aria-selected="${i === 0}"${i === 0 ? '' : ' tabindex="-1"'}>${r.name}</button>`).join('')}</div>
         <div class="map__panels">${m.regions.map((r, i) => `<div class="map__panel" role="tabpanel" id="map-panel-${r.id}" aria-labelledby="map-tab-${r.id}"${i === 0 ? '' : ' hidden'}><h3>${r.places}</h3><p>${r.text}</p></div>`).join('')}</div>
@@ -58,7 +58,7 @@ function channels(t) {
   ];
   return defs.map(([key, href, text]) => {
     const label = t.contact.channels[key];
-    if (href) return `<a class="channel" href="${attr(href)}"${href.startsWith('http') ? ' target="_blank" rel="noopener me"' : ''}><span class="channel__label">${label}</span><span class="channel__value" dir="ltr">${text}</span>${arrow}</a>`;
+    if (href) return `<a class="channel" data-cursor="${attr(t.ui.cursor.open)}" href="${attr(href)}"${href.startsWith('http') ? ' target="_blank" rel="noopener me"' : ''}><span class="channel__label">${label}</span><span class="channel__value" dir="ltr">${text}</span>${arrow}</a>`;
     if (site.draft) return `<div class="channel is-pending"><span class="channel__label">${label}</span><span class="channel__value">${t.ui.soon}</span></div>`;
     return '';
   }).join('');
@@ -80,7 +80,7 @@ function page(lang) {
   };
   const cvFiles = { business: 'Adeeb-Altheyab-CV-Business.pdf', psychology: 'Adeeb-Altheyab-CV-Psychology.pdf' };
   const cvBtn = () => Object.entries(cvFiles).filter(([, f]) => has('./public/cv/' + f))
-    .map(([k, f]) => `<a class="channel channel--cv" href="${base}cv/${f}" download><span class="channel__label">PDF</span><span class="channel__value channel__value--text">${t.contact.cvs[k]}</span>${arrow}</a>`).join('');
+    .map(([k, f]) => `<a class="channel channel--cv" data-cursor="${attr(t.ui.cursor.download)}" href="${base}cv/${f}" download><span class="channel__label">PDF</span><span class="channel__value channel__value--text">${t.contact.cvs[k]}</span>${arrow}</a>`).join('');
 
   const navItems = SECTION_IDS.map((id, i) => `<li><a href="#${id}"><span class="num">${pad(i + 1)}</span><span>${t.nav[id]}</span></a></li>`).join('');
 
@@ -113,7 +113,7 @@ function page(lang) {
 
   const stats = t.impact.stats;
   const impactTabs = stats.map((s, i) => `
-        <button class="stat" role="tab" id="stat-tab-${i}" aria-controls="stat-panel-${i}" aria-selected="${i === 0}" ${i === 0 ? '' : 'tabindex="-1"'} data-reveal style="--d:${i * 0.12}s">
+        <button class="stat" data-cursor="${attr(t.ui.cursor.explore)}" role="tab" id="stat-tab-${i}" aria-controls="stat-panel-${i}" aria-selected="${i === 0}" ${i === 0 ? '' : 'tabindex="-1"'} data-reveal style="--d:${i * 0.12}s">
           <span class="stat__value" dir="ltr"><span data-count="${s.value}">${s.value.toLocaleString('en-US')}</span><sup>+</sup></span>
           <span class="stat__label">${s.label}</span>
           <span class="stat__more">${t.ui.explore}${arrow}</span>
@@ -177,12 +177,14 @@ ${site.googleSiteVerification ? `<meta name="google-site-verification" content="
 <link rel="icon" href="${base}assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="${base}fonts/${lang === 'ar' ? 'amiri-arabic-700-normal' : 'fraunces-latin-wght-normal'}.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="${base}fonts/${lang === 'ar' ? 'ibm-plex-sans-arabic-arabic-400-normal' : 'ibm-plex-sans-latin-400-normal'}.woff2" as="font" type="font/woff2" crossorigin>
-<script>document.documentElement.classList.add('js')</script>
+<script>(function(){var d=document.documentElement;d.classList.add('js');try{if(localStorage.getItem('theme')==='dark')d.dataset.theme='dark';if(sessionStorage.getItem('intro')||matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('no-intro');sessionStorage.setItem('intro','1')}catch(e){d.classList.add('no-intro')}})()</script>
 <link rel="stylesheet" href="${base}assets/styles.${hash(css)}.css">
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
 </head>
 <body>
 <a class="skip" href="#about">${t.ui.skip}</a>
+<div class="intro" aria-hidden="true"><svg viewBox="0 0 48 48"><path class="intro__arch" d="M10 43V22a14 14 0 0 1 28 0v21" pathLength="1"/><g class="intro__rays"><path d="M24 23.5v-3.2"/><path d="M18.2 27l-2.2-2.2"/><path d="M29.8 27l2.2-2.2"/></g><path class="intro__sun" d="M18.6 34a5.4 5.4 0 0 1 10.8 0z"/><path class="intro__line" d="M15 34h18" pathLength="1"/></svg><p>${t.philosophy.motto}</p></div>
+<div class="cursor" aria-hidden="true"><span></span></div>
 <div class="progress" aria-hidden="true"><i></i></div>
 
 <header class="header" data-header>
@@ -190,6 +192,7 @@ ${site.googleSiteVerification ? `<meta name="google-site-verification" content="
   <nav class="header__nav" aria-label="${attr(t.ui.menu)}">${['about', 'journey', 'impact', 'help', 'philosophy'].map((id) => `<a href="#${id}" data-nav="${id}">${t.nav[id]}</a>`).join('')}</nav>
   <div class="header__actions">
     <a class="header__cta" href="#contact">${t.nav.contact}</a>
+    <button class="theme" data-theme-toggle aria-label="${attr(t.ui.themeLabel)}" aria-pressed="false"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><mask id="moon-${lang}"><rect width="24" height="24" fill="#fff"/><circle class="theme__bite" cx="30" cy="2" r="7.5" fill="#000"/></mask><circle class="theme__disc" cx="12" cy="12" r="5" fill="currentColor" mask="url(#moon-${lang})"/><g class="theme__rays" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></g></svg></button>
     <a class="lang" href="${lang === 'ar' ? 'en/' : '../'}" hreflang="${other}" lang="${other}">${t.ui.switchLabel}</a>
     <button class="menu-btn" data-menu-toggle aria-expanded="false" aria-controls="menu"><span data-menu-label data-open="${attr(t.ui.menu)}" data-close="${attr(t.ui.close)}">${t.ui.menu}</span><i aria-hidden="true"></i></button>
   </div>
@@ -211,10 +214,10 @@ ${site.googleSiteVerification ? `<meta name="google-site-verification" content="
         <p class="hero__sub hero__in" style="--d:.45s">${t.hero.sub}</p>
         <div class="hero__cta hero__in" style="--d:.6s">
           <a class="btn btn--light" href="#journey">${t.hero.cta}${arrow}</a>
-          <a class="btn btn--ghost" href="#contact">${t.hero.cta2}</a>
+          <a class="btn btn--ghost" data-cursor="${attr(t.ui.cursor.contact)}" href="#contact">${t.hero.cta2}</a>
         </div>
       </div>
-      <figure class="portrait hero__in" style="--d:.35s" data-lens>${portraitHtml}${portrait ? `<img class="portrait__color" src="${base}assets/${portrait}" alt="" width="900" height="1200" aria-hidden="true">` : ''}</figure>
+      <figure class="portrait hero__in" style="--d:.35s" data-lens data-cursor="${attr(t.ui.cursor.move)}">${portraitHtml}${portrait ? `<img class="portrait__color" src="${base}assets/${portrait}" alt="" width="900" height="1200" aria-hidden="true">` : ''}</figure>
     </div>
     <div class="marquee" aria-hidden="true"><div class="marquee__track">${roles}${roles}${roles}${roles}</div></div>
     <ul class="sr-only">${t.hero.roles.map((r) => `<li>${r}</li>`).join('')}</ul>
@@ -242,7 +245,12 @@ ${site.googleSiteVerification ? `<meta name="google-site-verification" content="
         <p class="kicker" data-reveal>${t.journey.kicker}</p>
         <h2 class="h2 h2--wide" data-reveal>${t.journey.title}</h2>
       </header>
-      ${acts}
+    </div>
+    <div class="journey__pin wrap" data-journey>
+      <div class="journey__sticky">
+        <div class="journey__track">${acts}</div>
+        <div class="journey__bar" aria-hidden="true"><i></i><span>${t.ui.journeyHint}${arrow}</span></div>
+      </div>
     </div>
   </section>
 
@@ -267,7 +275,7 @@ ${site.googleSiteVerification ? `<meta name="google-site-verification" content="
         <h2 class="h2" data-reveal>${t.help.title}</h2>
         <p class="section-intro" data-reveal>${t.help.intro}</p>
       </header>
-      <ul class="help__grid">${t.help.items.map((x, i) => `<li data-reveal style="--d:${i * 0.08}s"><p class="help__who">${x.who}</p><h3>${x.title}</h3><ul>${x.points.map((pt) => `<li>${pt}</li>`).join('')}</ul><a class="help__cta" href="#contact">${t.help.cta}${arrow}</a></li>`).join('')}</ul>
+      <ul class="help__grid">${t.help.items.map((x, i) => `<li data-reveal style="--d:${i * 0.08}s"><p class="help__who">${x.who}</p><h3>${x.title}</h3><ul>${x.points.map((pt) => `<li>${pt}</li>`).join('')}</ul><a class="help__cta" data-cursor="${attr(t.ui.cursor.contact)}" href="#contact">${t.help.cta}${arrow}</a></li>`).join('')}</ul>
     </div>
   </section>
 
