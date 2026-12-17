@@ -1,0 +1,323 @@
+// Zero-dependency static site generator.
+// Usage: node build.mjs   →  outputs ./dist
+import { readFileSync, writeFileSync, mkdirSync, rmSync, cpSync, existsSync, readdirSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+
+const read = (p) => readFileSync(new URL(p, import.meta.url), 'utf8');
+const json = (p) => JSON.parse(read(p));
+const out = (p, s) => { mkdirSync(new URL('./dist/' + p + '/../', import.meta.url), { recursive: true }); writeFileSync(new URL('./dist/' + p, import.meta.url), s); };
+const has = (p) => existsSync(new URL(p, import.meta.url));
+
+const site = json('./content/site.json');
+const langs = { ar: json('./content/ar.json'), en: json('./content/en.json') };
+const SITE_URL = site.url.replace(/\/$/, '');
+const pathOf = { ar: '/', en: '/en/' };
+
+const css = read('./src/styles.css');
+const js = read('./src/main.js');
+const hash = (s) => createHash('sha1').update(s).digest('hex').slice(0, 8);
+
+const portrait = ['webp', 'jpg', 'jpeg', 'png'].map((e) => `portrait.${e}`).find((f) => has('./public/assets/' + f));
+const cvFile = has('./public/cv') ? readdirSync(new URL('./public/cv', import.meta.url)).find((f) => f.endsWith('.pdf')) : null;
+
+const strip = (s) => s.replace(/<[^>]+>/g, '');
+const attr = (s) => strip(String(s)).replace(/&/g, '&amp;').replace(/"/g, '&quot;');
+const pad = (n) => String(n).padStart(2, '0');
+const SECTION_IDS = ['home', 'about', 'journey', 'impact', 'psychology', 'education', 'partnerships', 'business', 'ai', 'beyond', 'philosophy', 'contact'];
+
+const arrow = `<svg class="arrow" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>`;
+
+function channels(t) {
+  const c = site.contact;
+  const defs = [
+    ['email', c.email && `mailto:${c.email}`, c.email],
+    ['linkedin', c.linkedin, c.linkedin && c.linkedin.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')],
+    ['whatsapp', c.whatsapp && `https://wa.me/${c.whatsapp.replace(/\D/g, '')}`, c.whatsapp],
+    ['x', c.x, c.x && c.x.replace(/^https?:\/\/(www\.)?/, '')],
+  ];
+  return defs.map(([key, href, text]) => {
+    const label = t.contact.channels[key];
+    if (href) return `<a class="channel" href="${attr(href)}"${href.startsWith('http') ? ' target="_blank" rel="noopener me"' : ''}><span class="channel__label">${label}</span><span class="channel__value" dir="ltr">${text}</span>${arrow}</a>`;
+    if (site.draft) return `<div class="channel is-pending"><span class="channel__label">${label}</span><span class="channel__value">${t.ui.soon}</span></div>`;
+    return '';
+  }).join('');
+}
+
+function page(lang) {
+  const t = langs[lang];
+  const other = lang === 'ar' ? 'en' : 'ar';
+  const base = lang === 'ar' ? '' : '../';
+  const canonical = SITE_URL + pathOf[lang];
+  const sameAs = [site.contact.linkedin, site.contact.x].filter(Boolean);
+  const ld = {
+    '@context': 'https://schema.org', '@type': 'ProfilePage', inLanguage: lang, url: canonical,
+    mainEntity: {
+      '@type': 'Person', name: t.ui.name, alternateName: langs[other].ui.name, url: SITE_URL + '/',
+      jobTitle: t.meta.jobTitle, description: t.meta.description, knowsAbout: t.meta.knowsAbout,
+      ...(portrait ? { image: `${SITE_URL}/assets/${portrait}` } : {}), ...(sameAs.length ? { sameAs } : {}),
+    },
+  };
+  const cvHref = cvFile ? `${base}cv/${cvFile}` : null;
+  const cvBtn = (cls) => cvHref
+    ? `<a class="${cls}" href="${cvHref}" download>${t.contact.cv}${arrow}</a>`
+    : site.draft ? `<span class="${cls} is-pending" aria-disabled="true">${t.contact.cv} · ${t.ui.soon}</span>` : '';
+
+  const navItems = SECTION_IDS.map((id, i) => `<li><a href="#${id}"><span class="num">${pad(i + 1)}</span><span>${t.nav[id]}</span></a></li>`).join('');
+
+  const portraitHtml = portrait
+    ? `<img src="${base}assets/${portrait}" alt="${attr(t.ui.portraitAlt)}" width="900" height="1200" fetchpriority="high" decoding="async">`
+    : `<div class="portrait__placeholder" role="img" aria-label="${attr(t.ui.portraitPlaceholder)}"><span class="portrait__mono">${t.ui.monogram}</span>${site.draft ? `<span class="portrait__note">${t.ui.portraitPlaceholder} · ${t.ui.soon}</span>` : ''}</div>`;
+
+  const acts = t.journey.acts.map((a, ai) => `
+      <div class="act" data-act>
+        <aside class="act__aside">
+          <div class="act__sticky">
+            <span class="act__num">${pad(ai + 1)} / ${pad(t.journey.acts.length)}</span>
+            <h3 class="act__label">${a.label}</h3>
+            <p class="act__title">${a.title}</p>
+            <p class="act__summary">${a.summary}</p>
+          </div>
+        </aside>
+        <div class="act__track"><span class="act__line" aria-hidden="true"><i></i></span>
+        <ol class="act__list">
+          ${a.milestones.map((m) => `
+          <li class="ms" data-reveal>
+            <span class="ms__dot" aria-hidden="true"></span>
+            <span class="ms__tag" ${/^\+?[\d,]+\+?$/.test(m.tag) ? 'data-figure dir="ltr"' : ''}>${m.tag}</span>
+            <h4 class="ms__title">${m.title}</h4>
+            ${m.place ? `<p class="ms__place">${m.place}</p>` : ''}
+            <p class="ms__body">${m.body}</p>
+          </li>`).join('')}
+        </ol></div>
+      </div>`).join('');
+
+  const stats = t.impact.stats;
+  const impactTabs = stats.map((s, i) => `
+        <button class="stat" role="tab" id="stat-tab-${i}" aria-controls="stat-panel-${i}" aria-selected="${i === 0}" ${i === 0 ? '' : 'tabindex="-1"'} data-reveal style="--d:${i * 0.12}s">
+          <span class="stat__value" dir="ltr"><span data-count="${s.value}">${s.value.toLocaleString('en-US')}</span><sup>+</sup></span>
+          <span class="stat__label">${s.label}</span>
+          <span class="stat__more">${t.ui.explore}${arrow}</span>
+        </button>`).join('');
+  const impactPanels = stats.map((s, i) => `
+        <div class="stat-panel" role="tabpanel" id="stat-panel-${i}" aria-labelledby="stat-tab-${i}" ${i === 0 ? '' : 'hidden'}>
+          <p class="stat-panel__for"><span dir="ltr">${s.value.toLocaleString('en-US')}+</span> ${s.label}</p>
+          <div><h4>${t.impact.labels.nature}</h4><p>${s.nature}</p></div>
+          <div><h4>${t.impact.labels.value}</h4><p>${s.valueText}</p></div>
+          <div class="stat-panel__note"><h4>${t.impact.labels.note}</h4><p>${s.note}</p></div>
+        </div>`).join('');
+
+  const disciplines = t.disciplines.map((d, i) => `
+    <section class="disc ${d.id === 'ai' ? 'disc--dark' : ''}" id="${d.id}" data-section="${t.nav[d.id]}">
+      <div class="wrap disc__grid">
+        <header class="disc__head">
+          <span class="disc__num" data-reveal>${pad(i + 1)}</span>
+          <h2 class="disc__title" data-reveal>${d.title}</h2>
+        </header>
+        <div class="disc__body">
+          <p class="disc__lead" data-reveal>${d.lead}</p>
+          <p class="disc__text" data-reveal>${d.body}</p>
+          <ul class="disc__points">${d.points.map((p, k) => `<li data-reveal style="--d:${k * 0.06}s">${p}</li>`).join('')}</ul>
+          ${d.places ? `<ul class="places" data-reveal>${d.places.map((p) => `<li>${p}</li>`).join('')}</ul>` : ''}
+          ${d.note ? `<p class="disc__note" data-reveal>${d.note}</p>` : ''}
+        </div>
+      </div>
+    </section>`).join('');
+
+  const roles = t.hero.roles.map((r) => `<span>${r}</span>`).join('');
+
+  return `<!doctype html>
+<html lang="${lang}" dir="${t.dir}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${attr(t.meta.title)}</title>
+<meta name="description" content="${attr(t.meta.description)}">
+<meta name="author" content="${attr(t.ui.name)}">
+${site.draft ? '<meta name="robots" content="noindex, nofollow">' : '<meta name="robots" content="index, follow, max-image-preview:large">'}
+${site.googleSiteVerification ? `<meta name="google-site-verification" content="${attr(site.googleSiteVerification)}">` : ''}
+<link rel="canonical" href="${canonical}">
+<link rel="alternate" hreflang="ar" href="${SITE_URL}/">
+<link rel="alternate" hreflang="en" href="${SITE_URL}/en/">
+<link rel="alternate" hreflang="x-default" href="${SITE_URL}/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="${attr(t.ui.name)}">
+<meta property="og:title" content="${attr(t.meta.title)}">
+<meta property="og:description" content="${attr(t.meta.description)}">
+<meta property="og:url" content="${canonical}">
+<meta property="og:image" content="${SITE_URL}/assets/og-${lang}.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="${lang === 'ar' ? 'ar_SA' : 'en_US'}">
+<meta property="og:locale:alternate" content="${lang === 'ar' ? 'en_US' : 'ar_SA'}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0f1915">
+<link rel="icon" href="${base}assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="${base}fonts/${lang === 'ar' ? 'amiri-arabic-700-normal' : 'fraunces-latin-wght-normal'}.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="${base}fonts/${lang === 'ar' ? 'ibm-plex-sans-arabic-arabic-400-normal' : 'ibm-plex-sans-latin-400-normal'}.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="${base}assets/styles.${hash(css)}.css">
+<script type="application/ld+json">${JSON.stringify(ld)}</script>
+</head>
+<body>
+<a class="skip" href="#about">${t.ui.skip}</a>
+<div class="progress" aria-hidden="true"><i></i></div>
+
+<header class="header" data-header>
+  <a class="brand" href="#home" aria-label="${attr(t.ui.name)}"><span class="brand__mark">${t.ui.monogram}</span><span class="brand__name">${t.ui.name}</span></a>
+  <div class="header__actions">
+    <a class="lang" href="${lang === 'ar' ? 'en/' : '../'}" hreflang="${other}" lang="${other}">${t.ui.switchLabel}</a>
+    <button class="menu-btn" data-menu-toggle aria-expanded="false" aria-controls="menu"><span data-menu-label data-open="${attr(t.ui.menu)}" data-close="${attr(t.ui.close)}">${t.ui.menu}</span><i aria-hidden="true"></i></button>
+  </div>
+</header>
+
+<nav class="menu" id="menu" aria-label="${attr(t.ui.menu)}" hidden>
+  <ol class="menu__list">${navItems}</ol>
+  <p class="menu__foot">${t.footer.tagline}</p>
+</nav>
+
+<div class="chapter" aria-hidden="true" data-chapter></div>
+
+<main>
+  <section class="hero" id="home" data-section="${t.nav.home}">
+    <div class="wrap hero__grid">
+      <div class="hero__text">
+        <p class="eyebrow hero__in" style="--d:.1s">${t.hero.eyebrow}</p>
+        <h1 class="hero__headline hero__in" style="--d:.25s">${t.hero.headline}</h1>
+        <p class="hero__sub hero__in" style="--d:.45s">${t.hero.sub}</p>
+        <div class="hero__cta hero__in" style="--d:.6s">
+          <a class="btn btn--light" href="#journey">${t.hero.cta}${arrow}</a>
+          <a class="btn btn--ghost" href="#contact">${t.hero.cta2}</a>
+        </div>
+      </div>
+      <figure class="portrait hero__in" style="--d:.35s">${portraitHtml}</figure>
+    </div>
+    <div class="marquee" aria-hidden="true"><div class="marquee__track">${roles}${roles}${roles}${roles}</div></div>
+    <ul class="sr-only">${t.hero.roles.map((r) => `<li>${r}</li>`).join('')}</ul>
+  </section>
+
+  <section class="about" id="about" data-section="${t.nav.about}">
+    <div class="wrap about__grid">
+      <header>
+        <p class="kicker" data-reveal>${t.about.kicker}</p>
+        <h2 class="h2" data-reveal>${t.about.title}</h2>
+      </header>
+      <div class="about__body">
+        ${t.about.paragraphs.map((p, i) => `<p ${i === 0 ? 'class="lead"' : ''} data-reveal>${p}</p>`).join('')}
+      </div>
+    </div>
+    <div class="wrap">
+      <blockquote class="quote" data-reveal><p>${t.about.quote}</p></blockquote>
+      <ul class="pillars">${t.about.pillars.map((p, i) => `<li data-reveal style="--d:${i * 0.08}s"><span class="num">${pad(i + 1)}</span><h3>${p.title}</h3><p>${p.text}</p></li>`).join('')}</ul>
+    </div>
+  </section>
+
+  <section class="journey" id="journey" data-section="${t.nav.journey}">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="kicker" data-reveal>${t.journey.kicker}</p>
+        <h2 class="h2 h2--wide" data-reveal>${t.journey.title}</h2>
+        <p class="section-intro" data-reveal>${t.journey.intro}</p>
+      </header>
+      ${acts}
+    </div>
+  </section>
+
+  <section class="impact" id="impact" data-section="${t.nav.impact}">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="kicker" data-reveal>${t.impact.kicker}</p>
+        <h2 class="h2" data-reveal>${t.impact.title}</h2>
+        <p class="section-intro" data-reveal>${t.impact.intro}</p>
+      </header>
+      <div class="stats" role="tablist" aria-label="${attr(t.nav.impact)}">${impactTabs}</div>
+      <div class="stat-panels" data-reveal>${impactPanels}</div>
+    </div>
+  </section>
+
+  ${disciplines}
+
+  <section class="beyond" id="beyond" data-section="${t.nav.beyond}">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="kicker" data-reveal>${t.beyond.kicker}</p>
+        <h2 class="h2" data-reveal>${t.beyond.title}</h2>
+        <p class="section-intro" data-reveal>${t.beyond.intro}</p>
+      </header>
+      <ul class="beyond__grid">${t.beyond.items.map((b, i) => `<li data-reveal style="--d:${i * 0.1}s"><span class="num">${pad(i + 1)}</span><h3>${b.title}</h3><p>${b.text}</p></li>`).join('')}</ul>
+    </div>
+  </section>
+
+  <section class="philosophy" id="philosophy" data-section="${t.nav.philosophy}">
+    <div class="wrap">
+      <p class="kicker" data-reveal>${t.philosophy.kicker}</p>
+      <h2 class="philosophy__statement" data-reveal>${t.philosophy.statement}</h2>
+      <p class="philosophy__mission" data-reveal>${t.philosophy.mission}</p>
+      <h3 class="kicker philosophy__sub" data-reveal>${t.philosophy.principlesTitle}</h3>
+      <ol class="principles">${t.philosophy.principles.map((p, i) => `<li data-reveal style="--d:${i * 0.06}s"><span class="num">${pad(i + 1)}</span><h4>${p.title}</h4><p>${p.text}</p></li>`).join('')}</ol>
+    </div>
+  </section>
+
+  <section class="contact" id="contact" data-section="${t.nav.contact}">
+    <div class="wrap contact__grid">
+      <div>
+        <p class="kicker" data-reveal>${t.contact.kicker}</p>
+        <h2 class="h2 contact__title" data-reveal>${t.contact.title}</h2>
+        <p class="contact__lead" data-reveal>${t.contact.lead}</p>
+        <ul class="tags" data-reveal>${t.contact.audiences.map((a) => `<li>${a}</li>`).join('')}</ul>
+      </div>
+      <div class="contact__channels" data-reveal>
+        ${channels(t)}
+        ${cvBtn('btn btn--light contact__cv')}
+        <p class="contact__disclaimer">${t.contact.disclaimer}</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__grid">
+    <p class="footer__name">${t.ui.name}</p>
+    <p>${t.footer.tagline}</p>
+    <p>© <span dir="ltr">${new Date().getFullYear()}</span> ${t.ui.name}. ${t.footer.rights}</p>
+    <a href="#home">${t.ui.backToTop} ↑</a>
+  </div>
+</footer>
+<script src="${base}assets/main.${hash(js)}.js" defer></script>
+</body>
+</html>
+`;
+}
+
+function notFound() {
+  const a = langs.ar, e = langs.en;
+  return `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>404 — ${a.ui.name}</title><meta name="robots" content="noindex"><link rel="stylesheet" href="/assets/styles.${hash(css)}.css"></head><body class="nf"><main><p class="nf__code">404</p><h1>${a.ui.notFoundTitle}</h1><p lang="en" dir="ltr">${e.ui.notFoundTitle}</p><p><a class="btn btn--light" href="/">${a.ui.notFoundCta}</a> <a class="btn btn--ghost" href="/en/" lang="en">${e.ui.notFoundCta}</a></p></main></body></html>`;
+}
+
+// ---------- write ----------
+rmSync(new URL('./dist', import.meta.url), { recursive: true, force: true });
+mkdirSync(new URL('./dist', import.meta.url), { recursive: true });
+cpSync(new URL('./public', import.meta.url), new URL('./dist', import.meta.url), { recursive: true });
+out(`assets/styles.${hash(css)}.css`, css);
+out(`assets/main.${hash(js)}.js`, js);
+out('index.html', page('ar'));
+out('en/index.html', page('en'));
+out('404.html', notFound());
+const today = new Date().toISOString().slice(0, 10);
+out('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+${['ar', 'en'].map((l) => `  <url><loc>${SITE_URL}${pathOf[l]}</loc><lastmod>${today}</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="${SITE_URL}/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="${SITE_URL}/en/"/></url>`).join('\n')}
+</urlset>
+`);
+out('robots.txt', `User-agent: *\n${site.draft ? 'Disallow: /' : 'Allow: /'}\n\nSitemap: ${SITE_URL}/sitemap.xml\n`);
+out('.nojekyll', '');
+if (site.customDomain) out('CNAME', site.customDomain + '\n');
+
+const warn = [];
+if (site.draft) warn.push('draft=true → الموقع محجوب عن محركات البحث (noindex)');
+if (SITE_URL.includes('example.com')) warn.push('url ما زال example.com — حدّثه في content/site.json');
+if (!portrait) warn.push('لا توجد صورة: ضع public/assets/portrait.jpg (نسبة 3:4)');
+if (!cvFile) warn.push('لا توجد سيرة ذاتية: ضع ملف PDF داخل public/cv/');
+for (const [k, v] of Object.entries(site.contact)) if (!v) warn.push(`contact.${k} فارغ`);
+console.log('✓ built dist/' + (warn.length ? '\n! ' + warn.join('\n! ') : ''));

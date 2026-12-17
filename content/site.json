@@ -1,0 +1,13 @@
+{
+  "_help": "الإعدادات العامة للموقع. draft=true يُظهر العناصر الناقصة كـ(قريباً) ويمنع أرشفة Google. اجعلها false عند النشر النهائي.",
+  "draft": true,
+  "url": "https://example.com",
+  "customDomain": "",
+  "googleSiteVerification": "",
+  "contact": {
+    "email": "",
+    "linkedin": "",
+    "whatsapp": "",
+    "x": ""
+  }
+}

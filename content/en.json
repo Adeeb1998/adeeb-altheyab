@@ -1,0 +1,229 @@
+{
+  "lang": "en",
+  "dir": "ltr",
+  "meta": {
+    "title": "Adeeb Altheyab — Helping People Become Their Best Selves",
+    "description": "Adeeb Altheyab is a licensed psychologist, international education advisor and global partnerships specialist. One purpose runs through all of it: helping people become their best selves.",
+    "jobTitle": "Psychologist, International Education Advisor & Partnerships Specialist",
+    "knowsAbout": ["Clinical Psychology", "International Education", "Global Partnerships", "Contracts", "Business Development", "Artificial Intelligence"]
+  },
+  "ui": {
+    "name": "Adeeb Altheyab",
+    "monogram": "AA",
+    "menu": "Menu",
+    "close": "Close",
+    "switchLabel": "العربية",
+    "skip": "Skip to content",
+    "scroll": "Scroll",
+    "soon": "To be added",
+    "explore": "Explore",
+    "portraitAlt": "Portrait of Adeeb Altheyab in Saudi thobe and shemagh",
+    "portraitPlaceholder": "Portrait",
+    "backToTop": "Back to top",
+    "notFoundTitle": "This page doesn't exist.",
+    "notFoundCta": "Return home"
+  },
+  "nav": {
+    "home": "Home",
+    "about": "About Me",
+    "journey": "My Journey",
+    "impact": "My Impact",
+    "psychology": "Psychology",
+    "education": "International Education",
+    "partnerships": "Global Partnerships",
+    "business": "Business Development",
+    "ai": "Innovation & AI",
+    "beyond": "Beyond Work",
+    "philosophy": "My Philosophy",
+    "contact": "Contact"
+  },
+  "hero": {
+    "eyebrow": "Adeeb Altheyab",
+    "headline": "Helping people become their <em>best selves.</em>",
+    "sub": "I'm a licensed psychologist and international education advisor. In clinics, at front desks, in advising rooms and at negotiation tables, my work has had one purpose: helping a person see what they are capable of, and take the next step toward it.",
+    "cta": "Read my story",
+    "cta2": "Get in touch",
+    "roles": ["Licensed Psychologist", "International Education Advisor", "Global Partnerships & Contracts", "Business Development", "Problem Solving", "Innovation & AI"]
+  },
+  "about": {
+    "kicker": "About me",
+    "title": "One thread through <em>every role.</em>",
+    "paragraphs": [
+      "On paper, my path looks like several careers: clinical psychology, customer service, hospitality, international education, partnerships and contracts. In practice it has been one job done in different rooms: listening closely, understanding what a person actually needs, and helping them move toward it.",
+      "Psychology taught me how people change. Service work taught me patience under pressure. Education advising showed me how one well-made decision can redirect a life. Partnerships taught me that trust between institutions is built the same way it is built between people.",
+      "I don't think of these as separate titles. They are the same commitment, expressed in four dimensions of a person's life."
+    ],
+    "quote": "Everyone carries a glimmer of hope. Sometimes the work is simply helping them find it.",
+    "pillars": [
+      { "title": "Psychologically", "text": "Understanding yourself is where every other kind of progress begins." },
+      { "title": "Professionally", "text": "The right path matters more than the fastest one." },
+      { "title": "Socially", "text": "We grow through the relationships we build and keep." },
+      { "title": "Personally", "text": "Becoming your best self is a direction, not a finish line." }
+    ]
+  },
+  "journey": {
+    "kicker": "My journey",
+    "title": "How I started. Who I became. <em>What I can become.</em>",
+    "intro": "Not a list of jobs. A sequence of rooms, each of which taught me something about people.",
+    "acts": [
+      {
+        "label": "How I started",
+        "title": "Learning to listen",
+        "summary": "Before I could help anyone, I had to learn how to understand them.",
+        "milestones": [
+          { "tag": "Education", "title": "Clinical psychology, with honours", "body": "I studied clinical psychology and graduated with honours. It gave me the lens I still use for everything: behaviour makes sense once you understand the person behind it." },
+          { "tag": "Clinical training", "title": "Eradah Complex for Mental Health and Addiction", "place": "Formerly known as Al-Amal Hospital", "body": "My training put me close to people at some of the hardest moments of their lives. It taught me humility, and it taught me that hope is not a slogan. It is something practical that a person can be helped to find." },
+          { "tag": "Service", "title": "Saudi Electricity Company", "place": "Customer Service Specialist", "body": "Here I learned to stay calm, clear and useful when someone arrives frustrated, and that most problems begin to shrink the moment a person feels heard." },
+          { "tag": "Hospitality", "title": "From the front desk to assistant manager", "place": "Hospitality sector", "body": "Hospitality trained my eye for detail and for the unspoken. I started in reception and moved into an assistant manager role, where I learned that looking after guests starts with looking after the people who serve them." }
+        ]
+      },
+      {
+        "label": "Who I became",
+        "title": "Opening doors",
+        "summary": "The skills converged: understanding people, serving them well, and connecting them to opportunity.",
+        "milestones": [
+          { "tag": "Turning point", "title": "International education consulting", "body": "I moved into international education: helping students choose universities, majors and career paths. A single conversation can shape years of a young person's life, and I have never taken that lightly." },
+          { "tag": "In parallel", "title": "Part-time psychologist at an American clinic", "body": "I never left psychology. Alongside my advising work, I continued practising part-time with an American clinic, keeping the clinical discipline that anchors everything else I do." },
+          { "tag": "On the road", "title": "The UK, the Netherlands, Belgium and France", "body": "My work took me across Europe to walk through universities, meet the people behind them and build relationships face to face. You advise differently when you have seen the campus yourself." },
+          { "tag": "50+", "title": "International and local partnerships", "body": "I helped establish more than fifty partnerships, carrying them from the first conversation to a signed agreement. Each one is a door that someone else will eventually walk through." },
+          { "tag": "10,000+", "title": "Students supported", "body": "Working within dedicated teams, I contributed to guiding more than ten thousand students through decisions about universities, majors and careers." },
+          { "tag": "150+", "title": "Patients supported", "body": "In my psychological work, I contributed to supporting more than 150 patients. The number matters less than what each one of them taught me about resilience." }
+        ]
+      },
+      {
+        "label": "What I can become",
+        "title": "Still becoming",
+        "summary": "I ask of myself what I ask of others: keep growing.",
+        "milestones": [
+          { "tag": "An unexpected door", "title": "A scholarship opportunity in culinary arts, France", "body": "I was offered a scholarship opportunity to study culinary arts in France. It reminded me that growth does not have to follow a straight line, and that curiosity is worth taking seriously." },
+          { "tag": "Always learning", "title": "Artificial intelligence and new technology", "body": "I stay close to AI and emerging tools, learning continuously. I believe the people who will help others most in the coming years are those who pair an understanding of humans with fluency in technology." },
+          { "tag": "Next", "title": "The chapter still being written", "body": "I want to bring everything I have learned in psychology, education, partnerships and technology into work that helps more people, and the organisations they belong to, reach their best. I'm open to where that leads." }
+        ]
+      }
+    ]
+  },
+  "impact": {
+    "kicker": "My impact",
+    "title": "Three numbers. <em>Thousands of stories.</em>",
+    "intro": "Numbers never tell the whole story. Behind each one is a person, a conversation, a decision. Select a figure to see the work behind it.",
+    "labels": { "nature": "The work", "value": "The value", "note": "A note on integrity" },
+    "stats": [
+      {
+        "value": 150, "label": "Patients supported",
+        "nature": "Psychological work carried out in clinical settings, within their professional frameworks and standards.",
+        "valueText": "A confidential, respectful space where a person feels heard, and steady support as they take their next step.",
+        "note": "Out of respect for privacy, no cases or details are shared here. This figure reflects people I contributed to supporting. It is not a claim about treatment outcomes."
+      },
+      {
+        "value": 50, "label": "International & local partnerships",
+        "nature": "Establishing partnerships with international and local institutions: opening the conversation, aligning interests, and working through to agreements and contracts.",
+        "valueText": "Lasting relationships that turn into real pathways for students and institutions on both sides.",
+        "note": "Partnerships are built by many hands. These were achieved together with the organisations and colleagues I worked with."
+      },
+      {
+        "value": 10000, "label": "Students supported",
+        "nature": "Educational advising: helping students choose universities, majors and career paths that fit who they are and where they want to go.",
+        "valueText": "Clearer, more confident decisions at one of the most consequential moments in a young person's life.",
+        "note": "This figure reflects students I contributed to supporting as part of a wider team effort over time."
+      }
+    ]
+  },
+  "disciplines": [
+    {
+      "id": "psychology",
+      "title": "Psychology",
+      "lead": "Where it all started, and what still guides everything.",
+      "body": "Clinical psychology is my foundation. It shaped how I listen, how I read a situation, and how I think about change. Whether I am sitting with a patient, a student or a partner across a table, I'm drawing on the same discipline.",
+      "points": [
+        "Studied clinical psychology and graduated with honours",
+        "Clinical training at Eradah Complex for Mental Health and Addiction",
+        "Part-time psychologist at an American clinic",
+        "Contributed to supporting 150+ patients"
+      ],
+      "note": "This website is a professional profile. It does not offer therapy, diagnosis or medical advice."
+    },
+    {
+      "id": "education",
+      "title": "International Education",
+      "lead": "Helping students choose a future, not just a university.",
+      "body": "A good education decision takes more than rankings. It takes understanding the student: their strengths, their circumstances and what they hope to become. I bring a psychologist's ear to an advisor's job.",
+      "points": [
+        "University and major selection",
+        "Career pathway guidance",
+        "First-hand visits to universities in the UK, the Netherlands, Belgium and France",
+        "Contributed to supporting 10,000+ students"
+      ]
+    },
+    {
+      "id": "partnerships",
+      "title": "Global Partnerships",
+      "lead": "Trust first. Contracts second.",
+      "body": "Agreements last when the relationship behind them is real. I build partnerships the way I would build any relationship: by understanding what each side needs, being clear about what can be delivered, and staying present after the signature.",
+      "points": [
+        "50+ international and local partnerships established",
+        "Partnership agreements and contracts",
+        "Relationship-building across cultures and institutions"
+      ],
+      "places": ["United Kingdom", "Netherlands", "Belgium", "France"]
+    },
+    {
+      "id": "business",
+      "title": "Business Development",
+      "lead": "Every business problem is a human problem first.",
+      "body": "I approach growth and problem-solving the way a psychologist approaches a case: understand before you prescribe. Years on the front line in utilities, hospitality and education taught me to find the real issue behind the stated one.",
+      "points": [
+        "Understanding needs before proposing solutions",
+        "Turning relationships into opportunities",
+        "Front-line experience across utilities, hospitality and education",
+        "Staying composed and clear under pressure"
+      ]
+    },
+    {
+      "id": "ai",
+      "title": "Innovation & AI",
+      "lead": "Curious by default.",
+      "body": "I follow artificial intelligence and emerging technology closely and keep learning as it evolves. What interests me most is not the tools themselves but what they make possible for people: how technology can extend human potential rather than replace the human part.",
+      "points": [
+        "Continuous learning in AI and new technologies",
+        "A human-centred view of technology",
+        "Interested in what AI can mean for learning and personal growth"
+      ]
+    }
+  ],
+  "beyond": {
+    "kicker": "Beyond work",
+    "title": "The person <em>behind the work.</em>",
+    "intro": "What I do outside work feeds what I do inside it.",
+    "items": [
+      { "title": "Travel", "text": "The UK, the Netherlands, Belgium and France. Each trip taught me to see my own assumptions from the outside." },
+      { "title": "Culinary arts", "text": "A scholarship opportunity to study culinary arts in France opened a side of me I hadn't planned for. Cooking, like hospitality, is care made tangible." },
+      { "title": "Lifelong learning", "text": "From psychology to artificial intelligence, I have never stopped being a student. I don't intend to." }
+    ]
+  },
+  "philosophy": {
+    "kicker": "My philosophy",
+    "statement": "I believe every person carries more potential than they can currently see.",
+    "mission": "My mission is to help people discover that potential, move past what holds them back, find the glimmer of hope, and become the best version of themselves: psychologically, professionally, socially and personally.",
+    "principlesTitle": "What I hold to",
+    "principles": [
+      { "title": "Listen first", "text": "Understanding comes before advice. Always." },
+      { "title": "Hope is practical", "text": "It's not a feeling to wait for. It's something you can help a person find." },
+      { "title": "Growth isn't linear", "text": "The detours in my own path became my strengths." },
+      { "title": "Trust is built, not claimed", "text": "With a person or an institution, it's earned the same way: by showing up." },
+      { "title": "Stay a student", "text": "The day I stop learning is the day I stop being useful." }
+    ]
+  },
+  "contact": {
+    "kicker": "Contact",
+    "title": "Let's start <em>a conversation.</em>",
+    "lead": "If you're building a team, exploring a partnership, or looking for a perspective that brings psychology, education and business together, I'd be glad to hear from you.",
+    "audiences": ["Organisations & executives", "International partners", "Recruiters", "Personal & professional development"],
+    "channels": { "email": "Email", "linkedin": "LinkedIn", "whatsapp": "WhatsApp", "x": "X" },
+    "cv": "Download CV",
+    "disclaimer": "For professional enquiries only. This site does not provide clinical services."
+  },
+  "footer": {
+    "tagline": "Helping people become their best selves.",
+    "rights": "All rights reserved."
+  }
+}
