@@ -240,7 +240,18 @@ a:hover>.arrow,button:hover .arrow{transform:translateX(4px)}
 .disc__points li{padding:1rem 0;border-bottom:1px solid var(--line);display:flex;gap:1rem;align-items:baseline}
 .disc__points li::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:var(--bronze);transform:translateY(-.15em)}
 .disc__note{margin-top:1.8rem;font-size:.85rem;color:var(--muted);padding-inline-start:1rem;border-inline-start:2px solid var(--bronze)}
-.places{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:2rem}
+.places{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.9rem}
+.reach__label{margin-top:2.2rem;font-size:.85rem;color:var(--muted)}
+.reach{margin-top:clamp(3rem,7vw,6rem);padding:clamp(1.8rem,4vw,3.5rem);background:var(--ink);color:var(--paper);border-radius:1.5rem}
+.reach .kicker{color:var(--bronze-l)}
+.reach__grid{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(1.5rem,3vw,3rem)}
+.reach__grid>li{border-top:1px solid var(--line-d);padding-top:1.2rem}
+.reach__grid h3{font-size:.8rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--bronze-l);margin-bottom:.8rem}
+[lang="ar"] .reach__grid h3{letter-spacing:0;font-size:.95rem}
+.reach__grid ul li{font-family:var(--display);font-weight:var(--w-display);font-size:clamp(1.4rem,2.3vw,2rem);line-height:1.5}
+[lang="ar"] .reach__grid ul li{line-height:1.8}
+@media (max-width:60rem){.reach__grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:26rem){.reach__grid{grid-template-columns:1fr}}
 .places li,.tags li{padding:.4rem 1.1rem;border:1px solid var(--line);border-radius:99px;font-size:.88rem}
 .disc--dark{background:var(--ink-2);color:var(--paper);border-top:0}
 .disc--dark .disc__text{color:var(--muted-d)}

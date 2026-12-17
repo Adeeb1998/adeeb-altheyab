@@ -48,7 +48,7 @@
   "hero": {
     "eyebrow": "Adeeb Altheyab",
     "headline": "Helping people become their <em>best selves.</em>",
-    "sub": "Licensed psychologist and international education advisor. I have contributed to supporting 10,000+ students and 150+ patients, and to establishing 50+ international and local partnerships.",
+    "sub": "Licensed psychologist and international education advisor. I have contributed to guiding 10,000+ students, establishing 50+ partnerships with universities and institutions on four continents, and supporting 150+ patients in clinical settings.",
     "cta": "Read my story",
     "cta2": "Get in touch",
     "roles": [
@@ -74,11 +74,11 @@
       },
       {
         "title": "Professionally",
-        "text": "Guided 10,000+ students on universities, majors and career paths."
+        "text": "Guided 10,000+ students to the right major and applied for them to universities worldwide."
       },
       {
         "title": "Socially",
-        "text": "50+ partnerships connecting international and local institutions."
+        "text": "50+ partnerships with universities and institutions in Saudi Arabia, the Gulf, the US, Europe, Australia and Asia."
       },
       {
         "title": "Personally",
@@ -130,8 +130,8 @@
           {
             "tag": "The shift",
             "title": "International education consulting",
-            "body": "I moved into helping students choose universities, majors and career paths.",
-            "gain": "Matching a student's interests and abilities to the right option."
+            "body": "I moved into student advising: I identify the right major with each student, then apply on their behalf to universities in most countries of the world.",
+            "gain": "Matching a student's interests and abilities to the right major, university and country."
           },
           {
             "tag": "In parallel",
@@ -142,20 +142,20 @@
           },
           {
             "tag": "Travel",
-            "title": "The UK, the Netherlands, Belgium and France",
-            "body": "I visited all four to get to know universities and build international relationships.",
+            "title": "Campus visits: the UK, the Netherlands, Belgium and France",
+            "body": "I travelled to all four to visit universities and build relationships with their teams in person.",
             "gain": "First-hand knowledge of the universities and personal contacts within them."
           },
           {
             "tag": "50+",
-            "title": "International and local partnerships",
-            "body": "I established more than 50 partnerships with international and local institutions.",
+            "title": "Partnerships on four continents",
+            "body": "I contributed to establishing more than 50 partnerships with universities and institutions in Saudi Arabia, the Gulf, the United States, Europe, Australia, China and Malaysia.",
             "gain": "Negotiation, agreements and contracts."
           },
           {
             "tag": "10,000+",
             "title": "Students supported",
-            "body": "I contributed to helping them choose a university, a major and a career path."
+            "body": "I contributed to choosing the right major for them and applying to universities worldwide."
           },
           {
             "tag": "150+",
@@ -208,15 +208,15 @@
       },
       {
         "value": 50,
-        "label": "International & local partnerships",
-        "nature": "Establishing partnerships with international and local institutions, from first contact to a signed agreement or contract.",
-        "valueText": "Study pathways and collaboration opportunities for students and institutions.",
+        "label": "Partnerships on four continents",
+        "nature": "Establishing partnerships with universities and institutions in Saudi Arabia (public and private), Qatar, Bahrain, Kuwait, the UAE, the United States, Europe, Australia, China and Malaysia, from first contact to a signed agreement or contract.",
+        "valueText": "Study options for students in more than ten countries, and direct channels of cooperation between institutions.",
         "note": "Achieved together with the organisations and colleagues I worked with."
       },
       {
         "value": 10000,
         "label": "Students supported",
-        "nature": "Education advising on universities, majors and career paths.",
+        "nature": "Identifying the right major for each student, applying on their behalf to universities in most countries of the world, and advising on career paths.",
         "valueText": "A study decision based on the student's interests and abilities, not guesswork.",
         "note": "The figure counts students I contributed to supporting as part of a team."
       }
@@ -238,24 +238,60 @@
     {
       "id": "education",
       "title": "International Education",
-      "lead": "Guiding students to the right university, major and career path.",
+      "lead": "I identify the right major with each student, then apply for them to universities worldwide.",
       "points": [
-        "University and major selection",
-        "Career path planning",
-        "First-hand knowledge of universities in the UK, the Netherlands, Belgium and France",
-        "Contributed to supporting 10,000+ students"
+        "Choosing the major that fits the student's interests and abilities",
+        "Applications to universities in most countries of the world",
+        "Career path planning after graduation",
+        "Campus visits in the UK, the Netherlands, Belgium and France",
+        "Contributed to guiding 10,000+ students"
       ]
     },
     {
       "id": "partnerships",
       "title": "Global Partnerships",
-      "lead": "Building partnerships from first contact to signed contract.",
+      "lead": "50+ partnerships with universities and institutions on four continents, from first contact to signed contract.",
       "points": [
-        "50+ international and local partnerships established",
+        "Contributed to establishing 50+ international and local partnerships",
         "Negotiation, agreements and contracts",
-        "Direct relationships with universities and institutions in four countries"
+        "Partnerships with Saudi public and private universities"
       ],
-      "places": [
+      "reachTitle": "Partnership reach",
+      "reach": [
+        {
+          "title": "Saudi Arabia",
+          "items": [
+            "Public universities",
+            "Private universities"
+          ]
+        },
+        {
+          "title": "The Gulf",
+          "items": [
+            "Qatar",
+            "Bahrain",
+            "Kuwait",
+            "UAE"
+          ]
+        },
+        {
+          "title": "America & Europe",
+          "items": [
+            "United States",
+            "Europe"
+          ]
+        },
+        {
+          "title": "Asia & Australia",
+          "items": [
+            "China",
+            "Malaysia",
+            "Australia"
+          ]
+        }
+      ],
+      "visitedTitle": "Countries whose universities I visited in person",
+      "visited": [
         "United Kingdom",
         "Netherlands",
         "Belgium",
@@ -288,7 +324,7 @@
     "items": [
       {
         "title": "Travel",
-        "text": "The UK, the Netherlands, Belgium and France."
+        "text": "I have visited the UK, the Netherlands, Belgium and France."
       },
       {
         "title": "Culinary arts",

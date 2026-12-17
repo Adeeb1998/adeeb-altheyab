@@ -116,10 +116,11 @@ function page(lang) {
         <div class="disc__body">
           <p class="disc__lead" data-reveal>${d.lead}</p>
           <ul class="disc__points">${d.points.map((p, k) => `<li data-reveal style="--d:${k * 0.06}s">${p}</li>`).join('')}</ul>
-          ${d.places ? `<ul class="places" data-reveal>${d.places.map((p) => `<li>${p}</li>`).join('')}</ul>` : ''}
+          ${d.visited ? `<p class="reach__label" data-reveal>${d.visitedTitle}</p><ul class="places" data-reveal>${d.visited.map((p) => `<li>${p}</li>`).join('')}</ul>` : ''}
           ${d.note ? `<p class="disc__note" data-reveal>${d.note}</p>` : ''}
         </div>
       </div>
+      ${d.reach ? `<div class="wrap"><div class="reach"><p class="kicker" data-reveal>${d.reachTitle}</p><ul class="reach__grid">${d.reach.map((g, k) => `<li data-reveal style="--d:${k * 0.08}s"><h3>${g.title}</h3><ul>${g.items.map((x) => `<li>${x}</li>`).join('')}</ul></li>`).join('')}</ul></div></div>` : ''}
     </section>`).join('');
 
   const roles = t.hero.roles.map((r) => `<span>${r}</span>`).join('');
