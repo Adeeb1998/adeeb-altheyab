@@ -82,7 +82,7 @@
       },
       {
         "title": "Personally",
-        "text": "Continuous learning, from psychology to culinary arts and AI."
+        "text": "Continuous learning: from psychology, to a culinary arts certificate in Paris, to AI."
       }
     ],
     "photo": {
@@ -173,10 +173,11 @@
         "summary": "New fields I'm learning, and a goal I'm working toward.",
         "milestones": [
           {
-            "tag": "Opportunity",
-            "title": "Scholarship to study culinary arts in France",
-            "body": "I received a scholarship opportunity to study culinary arts in France.",
-            "gain": "Willingness to learn a new field from the ground up."
+            "tag": "Scholarship",
+            "title": "Culinary arts certificate, École Ducasse, Paris",
+            "place": "École Ducasse – Paris Campus",
+            "body": "I was awarded a scholarship to study culinary arts in France, studied at École Ducasse in Paris and earned its certificate.",
+            "gain": "Mastering a new field from the first day to the certificate."
           },
           {
             "tag": "Technology",
@@ -344,7 +345,7 @@
       },
       {
         "title": "Culinary arts",
-        "text": "A scholarship opportunity to study it in France."
+        "text": "Studied at École Ducasse in Paris on a scholarship and earned its certificate."
       },
       {
         "title": "Learning",
@@ -354,19 +355,19 @@
     "gallery": [
       {
         "src": "chef",
-        "caption": "In the training kitchen, Paris"
+        "caption": "In the kitchen at École Ducasse, Paris"
       },
       {
         "src": "dish-1",
-        "caption": "Culinary arts"
+        "caption": "From the course"
       },
       {
         "src": "dish-2",
-        "caption": "Culinary arts"
+        "caption": "From the course"
       },
       {
         "src": "dish-3",
-        "caption": "Culinary arts"
+        "caption": "From the course"
       },
       {
         "src": "paris",
