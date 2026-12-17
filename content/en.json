@@ -82,7 +82,7 @@
       },
       {
         "title": "Personally",
-        "text": "Continuous learning: from psychology, to a culinary arts certificate in Paris, to AI."
+        "text": "I lived study abroad and life away from home myself in Paris, and I keep learning."
       }
     ],
     "photo": {
@@ -151,6 +151,13 @@
             "gain": "First-hand knowledge of the universities and personal contacts within them."
           },
           {
+            "tag": "Scholarship",
+            "title": "I lived the international student experience",
+            "place": "École Ducasse – Paris Campus",
+            "body": "I went to Paris on a scholarship, studied culinary arts at École Ducasse and earned its certificate. Cooking was never my career goal. I took it on to live what a student abroad lives: being far from home, culture shock, and starting from zero.",
+            "gain": "I advise students going abroad from an experience I lived, not one I heard about."
+          },
+          {
             "tag": "50+",
             "title": "Partnerships on four continents",
             "body": "I contributed to establishing more than 50 partnerships with universities and institutions in Saudi Arabia, the Gulf, the United States, Europe, Australia, China and Malaysia.",
@@ -170,25 +177,22 @@
       },
       {
         "label": "What I can become",
-        "summary": "New fields I'm learning, and a goal I'm working toward.",
+        "summary": "Three directions I'm working toward.",
         "milestones": [
           {
-            "tag": "Scholarship",
-            "title": "Culinary arts certificate, École Ducasse, Paris",
-            "place": "École Ducasse – Paris Campus",
-            "body": "I was awarded a scholarship to study culinary arts in France, studied at École Ducasse in Paris and earned its certificate.",
-            "gain": "Mastering a new field from the first day to the certificate."
+            "tag": "Business",
+            "title": "Business developer",
+            "body": "I'm building on my experience in partnerships, contracts and direct client work to move into leading business development."
+          },
+          {
+            "tag": "Psychology",
+            "title": "Senior psychologist",
+            "body": "I'm continuing my psychology practice toward the rank of senior psychologist."
           },
           {
             "tag": "Technology",
             "title": "AI and new technologies",
-            "body": "I follow artificial intelligence and new technologies and keep learning them.",
-            "gain": "Keeping pace with the tools reshaping education and business."
-          },
-          {
-            "tag": "The goal",
-            "title": "Work that joins all four fields",
-            "body": "I aim for work that brings psychology, education, partnerships and technology together to help more people and organisations."
+            "body": "I'm learning AI and new technologies and keeping up as they evolve, to apply them in my work with people and organisations."
           }
         ]
       }
@@ -248,6 +252,7 @@
         "Choosing the major that fits the student's interests and abilities",
         "Applications to universities in most countries of the world",
         "Career path planning after graduation",
+        "Personal experience of studying abroad, homesickness and culture shock",
         "Campus visits in the UK, the Netherlands, Belgium and France",
         "Contributed to guiding 10,000+ students"
       ],
@@ -344,8 +349,8 @@
         "text": "I have visited the UK, the Netherlands, Belgium and France."
       },
       {
-        "title": "Culinary arts",
-        "text": "Studied at École Ducasse in Paris on a scholarship and earned its certificate."
+        "title": "Studying abroad",
+        "text": "I studied culinary arts at École Ducasse in Paris and earned its certificate, to experience living abroad and culture shock the way a student does."
       },
       {
         "title": "Learning",
@@ -359,15 +364,15 @@
       },
       {
         "src": "dish-1",
-        "caption": "From the course"
+        "caption": "From the course in Paris"
       },
       {
         "src": "dish-2",
-        "caption": "From the course"
+        "caption": "From the course in Paris"
       },
       {
         "src": "dish-3",
-        "caption": "From the course"
+        "caption": "From the course in Paris"
       },
       {
         "src": "paris",
