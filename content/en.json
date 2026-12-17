@@ -311,40 +311,6 @@
         "Coordinating agreements from preparation to signature",
         "Partnerships with Saudi public and private universities"
       ],
-      "reachTitle": "Partnership reach",
-      "reach": [
-        {
-          "title": "Saudi Arabia",
-          "items": [
-            "Public universities",
-            "Private universities"
-          ]
-        },
-        {
-          "title": "The Gulf",
-          "items": [
-            "Qatar",
-            "Bahrain",
-            "Kuwait",
-            "UAE"
-          ]
-        },
-        {
-          "title": "America & Europe",
-          "items": [
-            "United States",
-            "Europe"
-          ]
-        },
-        {
-          "title": "Asia & Australia",
-          "items": [
-            "China",
-            "Malaysia",
-            "Australia"
-          ]
-        }
-      ],
       "visitedTitle": "Countries whose universities I visited in person",
       "visited": [
         "United Kingdom",
@@ -357,6 +323,50 @@
         "w": 1050,
         "h": 1400,
         "caption": "EducationUSA Middle East and North Africa Regional Forum, Riyadh, October 2025"
+      },
+      "map": {
+        "title": "Partnership map",
+        "hint": "Select a region",
+        "legendPartner": "Partnerships",
+        "legendVisit": "Campus visit",
+        "regions": [
+          {
+            "id": "sa",
+            "name": "Saudi Arabia",
+            "places": "Public and private universities",
+            "text": "Partnerships with public and private universities, including a signed agreement with Prince Sultan Military College for Health Sciences that began with my own outreach."
+          },
+          {
+            "id": "gulf",
+            "name": "The Gulf",
+            "places": "Qatar · Bahrain · Kuwait · UAE",
+            "text": "Partnerships with universities and education providers in four Gulf countries."
+          },
+          {
+            "id": "europe",
+            "name": "Europe",
+            "places": "United Kingdom · France · Germany",
+            "text": "University partnerships, and campus visits in the UK, the Netherlands, Belgium and France."
+          },
+          {
+            "id": "us",
+            "name": "United States",
+            "places": "United States",
+            "text": "Partnerships with US universities, and attendance at the EducationUSA regional forum in Riyadh in 2025."
+          },
+          {
+            "id": "asia",
+            "name": "Asia",
+            "places": "China · Malaysia",
+            "text": "University partnerships in two Asian destinations."
+          },
+          {
+            "id": "au",
+            "name": "Australia",
+            "places": "Australia",
+            "text": "Partnerships with Australian universities."
+          }
+        ]
       }
     },
     {

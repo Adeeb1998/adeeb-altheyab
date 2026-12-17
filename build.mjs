@@ -14,6 +14,25 @@ const SITE_URL = site.url.replace(/\/$/, '');
 const pathOf = { ar: '/', en: '/en/' };
 const BASE_PATH = new URL(SITE_URL + '/').pathname;
 
+const mapData = json('./content/map.json');
+function mapBlock(m, base) {
+  const { width: W, height: H, points, regions, visitedOnly } = mapData;
+  const regionOf = (id) => Object.keys(regions).find((r) => regions[r].includes(id));
+  const arcs = Object.keys(points).filter((id) => id !== 'sa' && !visitedOnly.includes(id)).map((id) => {
+    const [x1, y1] = points.sa, [x2, y2] = points[id], dist = Math.hypot(x2 - x1, y2 - y1);
+    return `<path data-region="${regionOf(id)}" d="M${x1} ${y1}Q${(x1 + x2) / 2} ${((y1 + y2) / 2 - dist * 0.3).toFixed(1)} ${x2} ${y2}" pathLength="1"/>`;
+  }).join('');
+  const pins = Object.entries(points).map(([id, [x, y]]) => `<span class="map__pin${visitedOnly.includes(id) ? ' map__pin--visit' : ''}" data-region="${regionOf(id)}" style="left:${(x / W * 100).toFixed(2)}%;top:${(y / H * 100).toFixed(2)}%"></span>`).join('');
+  return `<div class="wrap"><div class="map" data-map>
+      <div class="map__head"><p class="kicker" data-reveal>${m.title}</p><p class="map__legend"><span class="map__key"></span>${m.legendPartner}<span class="map__key map__key--visit"></span>${m.legendVisit}</p></div>
+      <div class="map__stage" dir="ltr" data-reveal aria-hidden="true"><img src="${base}assets/world-dots.svg" alt="" width="${W}" height="${H}" loading="lazy" decoding="async"><svg class="map__arcs" viewBox="0 0 ${W} ${H}">${arcs}</svg>${pins}</div>
+      <div class="map__ui">
+        <div class="map__tabs" role="tablist" aria-label="${attr(m.hint)}">${m.regions.map((r, i) => `<button role="tab" id="map-tab-${r.id}" data-region="${r.id}" aria-controls="map-panel-${r.id}" aria-selected="${i === 0}"${i === 0 ? '' : ' tabindex="-1"'}>${r.name}</button>`).join('')}</div>
+        <div class="map__panels">${m.regions.map((r, i) => `<div class="map__panel" role="tabpanel" id="map-panel-${r.id}" aria-labelledby="map-tab-${r.id}"${i === 0 ? '' : ' hidden'}><h3>${r.places}</h3><p>${r.text}</p></div>`).join('')}</div>
+      </div>
+    </div></div>`;
+}
+
 const css = read('./src/styles.css');
 const js = read('./src/main.js');
 const hash = (s) => createHash('sha1').update(s).digest('hex').slice(0, 8);
@@ -122,7 +141,7 @@ function page(lang) {
           ${d.note ? `<p class="disc__note" data-reveal>${d.note}</p>` : ''}
         </div>
       </div>
-      ${d.reach ? `<div class="wrap"><div class="reach"><p class="kicker" data-reveal>${d.reachTitle}</p><ul class="reach__grid">${d.reach.map((g, k) => `<li data-reveal style="--d:${k * 0.08}s"><h3>${g.title}</h3><ul>${g.items.map((x) => `<li>${x}</li>`).join('')}</ul></li>`).join('')}</ul></div></div>` : ''}
+      ${d.map ? mapBlock(d.map, base) : ''}
     </section>`).join('');
 
   const roles = t.hero.roles.map((r) => `<span>${r}</span>`).join('');

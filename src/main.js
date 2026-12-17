@@ -123,6 +123,36 @@
     });
   });
 
+  // ---- Partnership map: region tabs light up pins and draw arcs from Riyadh
+  const map = $('[data-map]');
+  if (map) {
+    const mtabs = $$('[role="tab"]', map), marks = $$('.map__pin, .map__arcs path', map);
+    let auto = !reduce, timer = 0, idx = 0;
+    const show = (tab, focus) => {
+      idx = mtabs.indexOf(tab);
+      mtabs.forEach((t) => { const on = t === tab; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; $('#' + t.getAttribute('aria-controls')).hidden = !on; });
+      marks.forEach((m) => m.classList.toggle('is-on', m.dataset.region === tab.dataset.region));
+      if (focus) tab.focus();
+    };
+    const stop = () => { auto = false; clearInterval(timer); };
+    mtabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => { stop(); show(tab); });
+      tab.addEventListener('keydown', (e) => {
+        const rtl = document.documentElement.dir === 'rtl';
+        const next = e.key === (rtl ? 'ArrowLeft' : 'ArrowRight'), prev = e.key === (rtl ? 'ArrowRight' : 'ArrowLeft');
+        if (!next && !prev) return;
+        e.preventDefault(); stop(); show(mtabs[(i + (next ? 1 : -1) + mtabs.length) % mtabs.length], true);
+      });
+    });
+    $$('.map__pin', map).forEach((pin) => pin.addEventListener('click', () => { stop(); show(mtabs.find((t) => t.dataset.region === pin.dataset.region)); }));
+    new IntersectionObserver(([en]) => {
+      clearInterval(timer);
+      if (!en.isIntersecting) return;
+      if (!$('.is-on', map)) show(mtabs[idx]);
+      if (auto) timer = setInterval(() => show(mtabs[(idx + 1) % mtabs.length]), 3400);
+    }, { threshold: 0.35 }).observe(map);
+  }
+
   // ---- Menu
   const menu = $('#menu'), toggle = $('[data-menu-toggle]'), label = $('[data-menu-label]');
   const setMenu = (open) => {
