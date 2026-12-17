@@ -193,7 +193,7 @@ ${site.googleSiteVerification ? `<meta name="google-site-verification" content="
 <meta property="og:title" content="${attr(t.meta.title)}">
 <meta property="og:description" content="${attr(t.meta.description)}">
 <meta property="og:url" content="${canonical}">
-<meta property="og:image" content="${SITE_URL}/assets/og-${lang}.png">
+<meta property="og:image" content="${SITE_URL}/assets/og-${lang}.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="${lang === 'ar' ? 'ar_SA' : 'en_US'}">
