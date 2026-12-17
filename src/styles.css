@@ -14,6 +14,7 @@
 
 /* ---------- Tokens ---------- */
 :root{
+  color-scheme:only light;
   --ink:#0f1915; --ink-2:#16241f; --paper:#f5f1e9; --paper-2:#ebe5d8; --white:#fffdf8;
   --bronze:#a37c48; --bronze-l:#d0b182; --muted:#5a635d; --muted-d:#a9b3ac;
   --line:rgba(15,25,21,.14); --line-d:rgba(245,241,233,.16);

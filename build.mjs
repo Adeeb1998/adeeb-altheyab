@@ -153,6 +153,8 @@ ${site.googleSiteVerification ? `<meta name="google-site-verification" content="
 <meta property="og:locale:alternate" content="${lang === 'ar' ? 'en_US' : 'ar_SA'}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0f1915">
+<meta name="color-scheme" content="only light">
+<meta name="darkreader-lock">
 <link rel="icon" href="${base}assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="${base}fonts/${lang === 'ar' ? 'amiri-arabic-700-normal' : 'fraunces-latin-wght-normal'}.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="${base}fonts/${lang === 'ar' ? 'ibm-plex-sans-arabic-arabic-400-normal' : 'ibm-plex-sans-latin-400-normal'}.woff2" as="font" type="font/woff2" crossorigin>
