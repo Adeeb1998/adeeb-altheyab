@@ -112,6 +112,7 @@ function page(lang) {
         <header class="disc__head">
           <span class="disc__num" data-reveal>${pad(i + 1)}</span>
           <h2 class="disc__title" data-reveal>${d.title}</h2>
+          ${d.photo ? `<figure class="disc__photo" data-reveal><img src="${base}photos/${d.photo.src}.webp" alt="${attr(d.photo.caption)}" width="${d.photo.w}" height="${d.photo.h}" loading="lazy" decoding="async"><figcaption>${d.photo.caption}</figcaption></figure>` : ''}
         </header>
         <div class="disc__body">
           <p class="disc__lead" data-reveal>${d.lead}</p>
@@ -200,6 +201,7 @@ ${site.googleSiteVerification ? `<meta name="google-site-verification" content="
       <header>
         <p class="kicker" data-reveal>${t.about.kicker}</p>
         <h2 class="h2" data-reveal>${t.about.title}</h2>
+        ${t.about.photo ? `<figure class="about__photo" data-reveal><img src="${base}photos/${t.about.photo.src}.webp" alt="${attr(t.about.photo.alt)}" width="933" height="1400" loading="lazy" decoding="async"></figure>` : ''}
       </header>
       <div class="about__body">
         ${t.about.paragraphs.map((p, i) => `<p ${i === 0 ? 'class="lead"' : ''} data-reveal>${p}</p>`).join('')}
@@ -241,6 +243,7 @@ ${site.googleSiteVerification ? `<meta name="google-site-verification" content="
         <h2 class="h2" data-reveal>${t.beyond.title}</h2>
       </header>
       <ul class="beyond__grid">${t.beyond.items.map((b, i) => `<li data-reveal style="--d:${i * 0.1}s"><span class="num">${pad(i + 1)}</span><h3>${b.title}</h3><p>${b.text}</p></li>`).join('')}</ul>
+      ${t.beyond.gallery ? `<ul class="gallery" data-reveal>${t.beyond.gallery.map((g) => `<li><figure><img src="${base}photos/${g.src}.webp" alt="${attr(g.caption)}" width="825" height="1100" loading="lazy" decoding="async"><figcaption>${g.caption}</figcaption></figure></li>`).join('')}</ul>` : ''}
     </div>
   </section>
 

@@ -312,3 +312,22 @@ a.channel:hover{padding-inline:.8rem;color:var(--bronze-l)}
 .nf p{margin-top:1rem;color:var(--muted-d)}
 .nf__code{font-family:var(--display);font-size:6rem;color:var(--bronze-l);line-height:1}
 .nf .btn{margin:1.5rem .3rem 0}
+
+/* ---------- Photos ---------- */
+.about__photo{margin-top:clamp(2rem,4vw,3.5rem);max-width:24rem;aspect-ratio:3/4;border-radius:999px 999px 0 0;overflow:hidden;background:var(--paper-2)}
+.about__photo img{width:100%;height:100%;object-fit:cover;object-position:center 20%}
+.disc__photo{margin-top:clamp(1.5rem,3vw,2.5rem);max-width:24rem}
+.disc__photo img{width:100%;height:auto;border-radius:1rem}
+figcaption{margin-top:.6rem;font-size:.8rem;color:var(--muted)}
+.gallery{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(.6rem,1.4vw,1.2rem);margin-top:clamp(2rem,4vw,3.5rem)}
+.gallery img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:.8rem;transition:scale .8s var(--ease)}
+.gallery figure{overflow:hidden}
+.gallery li:hover img{scale:1.03}
+@media (max-width:52rem){
+  .disc__head{flex-wrap:wrap}
+  .disc__photo{flex-basis:100%;max-width:20rem}
+  .about__photo{max-width:16rem}
+  .gallery{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(var(--pad)*-1);padding-inline:var(--pad);scrollbar-width:none}
+  .gallery::-webkit-scrollbar{display:none}
+  .gallery li{flex:0 0 62%;scroll-snap-align:center;min-width:0}
+}

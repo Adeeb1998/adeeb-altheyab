@@ -84,7 +84,11 @@
         "title": "Personally",
         "text": "Continuous learning, from psychology to culinary arts and AI."
       }
-    ]
+    ],
+    "photo": {
+      "src": "flag",
+      "alt": "Adeeb Altheyab in Saudi dress beside the Saudi flag"
+    }
   },
   "journey": {
     "kicker": "My journey",
@@ -245,7 +249,13 @@
         "Career path planning after graduation",
         "Campus visits in the UK, the Netherlands, Belgium and France",
         "Contributed to guiding 10,000+ students"
-      ]
+      ],
+      "photo": {
+        "src": "ulster",
+        "w": 1120,
+        "h": 1400,
+        "caption": "Visiting Ulster University, United Kingdom"
+      }
     },
     {
       "id": "partnerships",
@@ -296,7 +306,13 @@
         "Netherlands",
         "Belgium",
         "France"
-      ]
+      ],
+      "photo": {
+        "src": "educationusa",
+        "w": 1050,
+        "h": 1400,
+        "caption": "EducationUSA Middle East and North Africa Regional Forum, Riyadh, October 2025"
+      }
     },
     {
       "id": "business",
@@ -333,6 +349,28 @@
       {
         "title": "Learning",
         "text": "Artificial intelligence and new technologies."
+      }
+    ],
+    "gallery": [
+      {
+        "src": "chef",
+        "caption": "In the training kitchen, Paris"
+      },
+      {
+        "src": "dish-1",
+        "caption": "Culinary arts"
+      },
+      {
+        "src": "dish-2",
+        "caption": "Culinary arts"
+      },
+      {
+        "src": "dish-3",
+        "caption": "Culinary arts"
+      },
+      {
+        "src": "paris",
+        "caption": "Paris"
       }
     ]
   },
