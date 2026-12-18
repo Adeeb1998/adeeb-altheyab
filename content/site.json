@@ -9,5 +9,18 @@
     "linkedin": "https://www.linkedin.com/in/adeebaltheyab/",
     "whatsapp": "+966558161011",
     "x": "https://x.com/Adeebstea"
-  }
+  },
+  "_cvsHelp": "ملفات السيرة الذاتية: ضع ملف PDF في public/cv/ وأضف سطراً هنا. يظهر في أول الصفحة وفي قسم التواصل.",
+  "cvs": [
+    {
+      "file": "Adeeb-Altheyab-CV-Business.pdf",
+      "ar": "الأعمال والشراكات",
+      "en": "Business & Partnerships"
+    },
+    {
+      "file": "Adeeb-Altheyab-CV-Psychology.pdf",
+      "ar": "علم النفس",
+      "en": "Psychology"
+    }
+  ]
 }

@@ -4,6 +4,8 @@
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
   const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  // Phones get the content immediately: word-by-word and scroll-lit text only on wide screens
+  const wide = matchMedia('(min-width: 52rem)').matches;
 
   // ---- Split headings into words so they can rise in one by one
   const split = (el) => {
@@ -23,9 +25,9 @@
     words.forEach((w, i) => w.style.setProperty('--i', i));
     return words;
   };
-  if (!reduce) $$('.hero__headline, .h2, .disc__title, .act__label').forEach((el) => { split(el); el.classList.add('split'); });
+  if (!reduce && wide) $$('.hero__headline, .h2').forEach((el) => { split(el); el.classList.add('split'); });
   const fillEl = $('[data-fill]');
-  const fillWords = fillEl ? (reduce ? [] : split(fillEl)) : [];
+  const fillWords = fillEl ? (reduce || !wide ? [] : split(fillEl)) : [];
   if (fillWords.length) fillEl.classList.add('fill');
 
   // ---- Hero: light that follows the pointer, portrait drifting against it
@@ -265,6 +267,9 @@
     band.addEventListener('pointerenter', () => { bandHover = true; bandRate(); });
     band.addEventListener('pointerleave', () => { bandHover = false; bandRate(); });
   }
+
+  // ---- CV dropdown closes on outside click / Escape
+  $$('.cvmenu').forEach((d) => { addEventListener('click', (e) => { if (d.open && !d.contains(e.target)) d.open = false; }); addEventListener('keydown', (e) => { if (e.key === 'Escape') d.open = false; }); });
 
   // ---- Menu
   const menu = $('#menu'), toggle = $('[data-menu-toggle]'), label = $('[data-menu-label]');

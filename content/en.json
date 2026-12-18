@@ -2,16 +2,14 @@
   "lang": "en",
   "dir": "ltr",
   "meta": {
-    "title": "Adeeb Altheyab — Helping People Become Their Best Selves",
-    "description": "Adeeb Altheyab is an SCFHS-classified Assistant Specialist in Psychology, international academic consultant, and partnerships and business development professional. He established 50+ partnerships and contributed to guiding 10,000+ students.",
-    "jobTitle": "Assistant Specialist in Psychology, International Academic Consultant & Partnerships Specialist",
+    "title": "Adeeb Altheyab — I understand your qualifications, then together we go beyond your potential",
+    "description": "I help individuals choose their academic and career path, and I help organisations build partnerships that grow their business. We start with a free consultation session.",
+    "jobTitle": "International Education Officer and Partnership Specialist",
     "knowsAbout": [
-      "Clinical Psychology",
-      "International Education",
-      "Global Partnerships",
-      "Contracts",
-      "Business Development",
-      "Artificial Intelligence"
+      "Psychology",
+      "Education Consulting",
+      "Partnerships",
+      "Business Development"
     ]
   },
   "ui": {
@@ -44,571 +42,266 @@
     "journeyHint": "Keep scrolling",
     "journeySkip": "Skip the journey",
     "more": "Tap for more",
-    "light": "Light up"
+    "light": "Light up",
+    "cv": "Download CV",
+    "book": "Book your free session",
+    "bookMsg": "Hello Adeeb, I would like to book my free consultation session.",
+    "waContact": "Message me on WhatsApp",
+    "email": "Email",
+    "linkedin": "LinkedIn"
   },
   "nav": {
     "home": "Home",
-    "about": "About Me",
-    "journey": "My Journey",
-    "impact": "My Impact",
-    "psychology": "Psychology",
-    "education": "International Education",
-    "partnerships": "Global Partnerships",
-    "business": "Business Development",
-    "ai": "Innovation & AI",
-    "beyond": "Beyond Work",
-    "philosophy": "My Philosophy",
-    "contact": "Contact",
-    "help": "How I Can Help"
+    "paths": "Choose your path",
+    "how": "How I work",
+    "why": "Why me",
+    "experience": "Experience",
+    "credentials": "Certifications & development",
+    "ambition": "My ambition",
+    "contact": "Contact"
   },
   "hero": {
     "eyebrow": "Adeeb Altheyab",
-    "headline": "Helping people become their <em>best selves.</em>",
-    "sub": "SCFHS-classified Assistant Specialist in Psychology and international academic consultant. I established 50+ partnerships with universities and institutions on four continents, and contributed to guiding 10,000+ students and supporting 150+ patients in clinical settings.",
-    "cta": "Read my story",
-    "cta2": "Get in touch",
-    "roles": [
-      "Assistant Specialist in Psychology",
-      "International Academic Consultant",
-      "Global Partnerships & Contracts",
-      "Business Development",
-      "Problem Solving",
-      "Innovation & AI"
+    "headline": "I understand your qualifications, then <em>together we go beyond your potential.</em>",
+    "sub": "I help individuals choose their academic and career path, and I help organisations build partnerships that grow their business. We start with a free consultation session.",
+    "proof": [
+      "Consulted 10,000+ students",
+      "Established 50+ partnerships in 12 countries",
+      "Classified by the Saudi Commission for Health Specialties"
     ]
   },
-  "about": {
-    "kicker": "About me",
-    "title": "Five fields, <em>one job.</em>",
-    "paragraphs": [
-      "I have worked in a psychology clinic, customer service, hospitality, education advising and international partnerships. The common thread: I work out what the person in front of me needs, then help them get there.",
-      "From 2023 to 2025 I combined my role as international academic consultant and partnerships lead at Qobolak with part-time psychology practice at Barrington Behavioral Health."
-    ],
-    "pillars": [
-      {
-        "title": "Psychologically",
-        "text": "Contributed to supporting 150+ patients in psychological care.",
-        "more": "I worked with children, adolescents, adults and families under professional supervision: psychological assessment, input to treatment plans, and in-person and remote sessions, drawing on CBT."
-      },
-      {
-        "title": "Professionally",
-        "text": "Guided 10,000+ students to the right major and applied for them to universities worldwide.",
-        "more": "I start with the student's interests and abilities, then we choose the major, country and university, and I follow applications, admissions and scholarships until they arrive."
-      },
-      {
-        "title": "Socially",
-        "text": "Established 50+ partnerships with universities and institutions in 12 countries on four continents.",
-        "more": "I sourced the partners, negotiated terms and commissions, coordinated agreements through to signature, then managed the relationship afterwards in Salesforce."
-      },
-      {
-        "title": "Personally",
-        "text": "I lived study abroad and life away from home myself in Paris, and I keep learning.",
-        "more": "I earned the Diploma in Culinary Arts at École Ducasse in France to live the international student experience. I'm now learning AI and preparing for the PMP certification."
-      }
-    ],
-    "photo": {
-      "src": "flag",
-      "alt": "Adeeb Altheyab in Saudi dress beside the Saudi flag"
-    }
-  },
-  "journey": {
-    "kicker": "My journey",
-    "title": "How I started. Who I became. <em>What I can become.</em>",
-    "acts": [
-      {
-        "label": "How I started",
-        "summary": "Study and training, then front-line work with people.",
-        "milestones": [
-          {
-            "tag": "Education",
-            "date": "2022",
-            "title": "BSc Psychology (Clinical), with honours",
-            "place": "Imam Mohammad Ibn Saud Islamic University",
-            "body": "I graduated with a GPA of 4.70 out of 5, with honours.",
-            "gain": "A scientific grounding in behaviour and motivation."
-          },
-          {
-            "tag": "Training",
-            "date": "2022 – 2023",
-            "title": "Eradah Complex for Mental Health",
-            "place": "Clinical Psychology Trainee · Outpatient clinics & addiction services",
-            "body": "I trained at the complex (formerly Al-Amal Hospital) under a senior psychologist: taking part in psychological assessment, case discussions, treatment planning, documentation and follow-up.",
-            "gain": "Hands-on experience of assessment and of working inside a clinical team."
-          },
-          {
-            "tag": "Customer service",
-            "date": "2023",
-            "title": "Saudi Electricity Company",
-            "place": "Customer Service Representative",
-            "body": "I handled customer complaints and requests and followed each case through to resolution in Salesforce.",
-            "gain": "Handling complaints and solving problems under pressure."
-          },
-          {
-            "tag": "Hospitality",
-            "date": "2023",
-            "title": "Reception and assistant to the manager",
-            "place": "Hotel sector",
-            "body": "I worked as receptionist and assistant to the manager: guests and corporate visitors, reservations, invoices and administrative support.",
-            "gain": "Guest service, attention to detail and administrative work."
-          }
-        ]
-      },
-      {
-        "label": "Who I became",
-        "summary": "Education advising, psychology practice and international partnerships.",
-        "milestones": [
-          {
-            "tag": "The shift",
-            "date": "2023 – 2025",
-            "title": "International Academic Consultant",
-            "place": "Qobolak",
-            "body": "I started as Assistant Academic Consultant and was promoted to International Academic Consultant: identifying the right major and destination with each student, then handling applications, admissions and scholarships with universities worldwide.",
-            "gain": "Matching a student's interests and abilities to the right major, university and country."
-          },
-          {
-            "tag": "In parallel",
-            "date": "2023 – 2025",
-            "title": "Assistant Psychologist",
-            "place": "Barrington Behavioral Health · Part-time",
-            "body": "I provided psychological support to children, adolescents, adults and families under the supervision of a consultant and a senior specialist: assessment, input to treatment plans and case follow-up.",
-            "gain": "Continuous clinical practice alongside my advising work."
-          },
-          {
-            "tag": "Travel",
-            "title": "Campus visits: the UK, the Netherlands, Belgium and France",
-            "body": "I travelled to all four to visit universities and build relationships with their teams in person.",
-            "gain": "First-hand knowledge of the universities and personal contacts within them."
-          },
-          {
-            "tag": "50+",
-            "title": "Partnerships on four continents",
-            "body": "I established more than 50 partnerships with universities and institutions in Saudi Arabia, Qatar, Bahrain, Kuwait and the UAE, the United States, the UK, France and Germany, Australia, China and Malaysia: sourcing partners, negotiating commercial terms and commissions, and coordinating agreements through to signature.",
-            "gain": "Commercial negotiation and partner relationship management in Salesforce."
-          },
-          {
-            "tag": "10,000+",
-            "title": "Students supported",
-            "body": "I contributed to choosing the right major and destination for them, and to their applications, admissions and scholarships."
-          },
-          {
-            "tag": "150+",
-            "title": "Patients supported",
-            "body": "I contributed to supporting them in clinical settings, under professional supervision."
-          },
-          {
-            "tag": "Scholarship",
-            "date": "2026",
-            "title": "I lived the international student experience",
-            "place": "Diploma in Culinary Arts · École Ducasse, France",
-            "body": "I went to France on a scholarship, earned the Diploma in Culinary Arts at École Ducasse and completed an internship at the restaurant La Table de Colette. Cooking was never my career goal. I took it on to live what a student abroad lives: being far from home, culture shock, and starting from zero.",
-            "gain": "I advise students going abroad from an experience I lived, not one I heard about."
-          }
-        ]
-      },
-      {
-        "label": "What I can become",
-        "summary": "Three directions I'm working toward.",
-        "milestones": [
-          {
-            "tag": "Business",
-            "title": "Business developer",
-            "body": "I'm building on my experience in partnerships, contracts and direct client work to move into leading business development."
-          },
-          {
-            "tag": "Psychology",
-            "title": "Senior psychologist",
-            "body": "I'm continuing my psychology practice toward the rank of senior psychologist."
-          },
-          {
-            "tag": "Technology",
-            "title": "AI and new technologies",
-            "body": "I'm learning AI and new technologies and keeping up as they evolve, to apply them in my work with people and organisations."
-          }
-        ]
-      }
-    ]
-  },
-  "impact": {
-    "kicker": "My impact",
-    "title": "Impact, <em>in numbers.</em>",
-    "intro": "Select a number to see the work it represents.",
-    "labels": {
-      "nature": "The work",
-      "value": "The value",
-      "note": "A note on integrity"
-    },
-    "stats": [
-      {
-        "value": 150,
-        "label": "Patients supported",
-        "nature": "Psychological support sessions in clinical settings, under the supervision of a consultant and a senior specialist.",
-        "valueText": "Sessions where a patient is heard and their privacy is protected.",
-        "note": "No cases or details are shared here. The figure counts people I contributed to supporting. It is not a claim about treatment outcomes."
-      },
-      {
-        "value": 50,
-        "label": "Partnerships on four continents",
-        "nature": "Establishing partnerships with universities and institutions in Saudi Arabia, Qatar, Bahrain, Kuwait and the UAE, the United States, the UK, France and Germany, Australia, China and Malaysia, including Saudi public and private universities: sourcing partners, negotiating commercial terms and commissions, and coordinating agreements through to signature.",
-        "valueText": "Study options for students in 12 countries, and direct channels of cooperation between institutions.",
-        "note": "Carried out in my role at Qobolak, in coordination with management and the legal team."
-      },
-      {
-        "value": 10000,
-        "label": "Students supported",
-        "nature": "Identifying the right major for each student, applying on their behalf to universities in most countries of the world, and advising on career paths.",
-        "valueText": "A study decision based on the student's interests and abilities, not guesswork.",
-        "note": "The figure counts students I contributed to supporting as part of a team."
-      }
-    ],
-    "achievementsTitle": "Selected achievements",
-    "achievements": [
-      {
-        "title": "A partnership that started with my own outreach",
-        "text": "I initiated contact with Prince Sultan Military College for Health Sciences, coordinated Qobolak's participation in its event, and built a direct relationship with the college director that led to a signed partnership agreement."
-      },
-      {
-        "title": "Promoted at Qobolak",
-        "text": "From Assistant Academic Consultant to International Academic Consultant, responsible for partnerships and business development."
-      },
-      {
-        "title": "Coordinated a team of 10",
-        "text": "I handled task allocation for a ten-member team during a designated period."
-      },
-      {
-        "title": "A full event, under budget",
-        "text": "I organised the National Day employee event on my own, from catering to photography and gifts, below the SAR 3,000 budget."
-      },
-      {
-        "title": "Targets met",
-        "text": "I achieved the daily, monthly, quarterly and annual targets for consultations, recruitment and partnerships."
-      },
-      {
-        "title": "120 volunteer hours",
-        "text": "On the Health Volunteer Platform."
-      }
-    ]
-  },
-  "disciplines": [
-    {
-      "id": "psychology",
-      "title": "Psychology",
-      "lead": "I understand a person before I deal with them. That shapes everything I do.",
-      "points": [
-        "BSc Psychology (Clinical), GPA 4.70/5.00, with honours",
-        "SCFHS professional classification: Assistant Specialist in Psychology",
-        "Trainee at Eradah Complex for Mental Health: outpatient clinics and addiction services (2022 – 2023)",
-        "Part-time Assistant Psychologist at Barrington Behavioral Health (2023 – 2025)",
-        "CBT courses from the Beck Institute",
-        "Contributed to supporting 150+ patients"
-      ],
-      "note": "I work under professional supervision and within my professional classification. This website is a professional profile. It does not offer therapy, diagnosis or medical advice."
-    },
-    {
-      "id": "education",
-      "title": "International Education",
-      "lead": "I don't just pick a university for you. I help you choose a future.",
-      "points": [
-        "A major that fits you: your interests and abilities first",
-        "Applications, admissions and scholarships with universities in most countries",
-        "Advice from someone who lived study abroad and culture shock himself",
-        "Universities I have seen in person in the UK, the Netherlands, Belgium and France",
-        "Experience with 10,000+ students"
-      ],
-      "photo": {
-        "src": "ulster",
-        "w": 1120,
-        "h": 1400,
-        "caption": "Visiting Ulster University, United Kingdom"
-      },
-      "cta": {
-        "label": "Ask me about your studies",
-        "msg": "Hello Adeeb, I have a question about studying abroad."
-      }
-    },
-    {
-      "id": "partnerships",
-      "title": "Global Partnerships",
-      "lead": "50+ signed partnerships in 12 countries. Yours could be next.",
-      "points": [
-        "Established 50+ international and local partnerships",
-        "I negotiate commercial terms and commissions",
-        "I coordinate the agreement from preparation to signature",
-        "Existing relationships with Saudi public and private universities"
-      ],
-      "visitedTitle": "Countries whose universities I visited in person",
-      "visited": [
-        "United Kingdom",
-        "Netherlands",
-        "Belgium",
-        "France"
-      ],
-      "photo": {
-        "src": "educationusa",
-        "w": 1050,
-        "h": 1400,
-        "caption": "EducationUSA Middle East and North Africa Regional Forum, Riyadh, October 2025"
-      },
-      "map": {
-        "title": "Partnership map",
-        "hint": "Select a region",
-        "legendPartner": "Partnerships",
-        "legendVisit": "Campus visit",
-        "regions": [
-          {
-            "id": "sa",
-            "name": "Saudi Arabia",
-            "places": "Public and private universities",
-            "text": "Partnerships with public and private universities, including a signed agreement with Prince Sultan Military College for Health Sciences that began with my own outreach."
-          },
-          {
-            "id": "gulf",
-            "name": "The Gulf",
-            "places": "Qatar · Bahrain · Kuwait · UAE",
-            "text": "Partnerships with universities and education providers in four Gulf countries."
-          },
-          {
-            "id": "europe",
-            "name": "Europe",
-            "places": "United Kingdom · France · Germany",
-            "text": "University partnerships, and campus visits in the UK, the Netherlands, Belgium and France."
-          },
-          {
-            "id": "us",
-            "name": "United States",
-            "places": "United States",
-            "text": "Partnerships with US universities, and attendance at the EducationUSA regional forum in Riyadh in 2025."
-          },
-          {
-            "id": "asia",
-            "name": "Asia",
-            "places": "China · Malaysia",
-            "text": "University partnerships in two Asian destinations."
-          },
-          {
-            "id": "au",
-            "name": "Australia",
-            "places": "Australia",
-            "text": "Partnerships with Australian universities."
-          }
-        ]
-      },
-      "cta": {
-        "label": "Let's discuss a partnership",
-        "msg": "Hello Adeeb, we would like to discuss a partnership."
-      }
-    },
-    {
-      "id": "business",
-      "title": "Business Development",
-      "lead": "I start by understanding the client and finish with a number delivered.",
-      "points": [
-        "I understand the client's need before proposing a solution",
-        "I turn relationships and partnerships into business",
-        "I deliver against daily, monthly and annual targets",
-        "I manage relationships and reporting in Salesforce CRM",
-        "Front-line client experience in utilities, hospitality and education"
-      ],
-      "cta": {
-        "label": "Let's talk about your business",
-        "msg": "Hello Adeeb, we would like to talk about business development."
-      }
-    },
-    {
-      "id": "ai",
-      "title": "Innovation & AI",
-      "lead": "I learn tomorrow's tools today, to put them to work for people.",
-      "points": [
-        "Ongoing study of new technologies",
-        "Interest in AI applications for education and personal development"
-      ]
-    }
-  ],
-  "beyond": {
-    "kicker": "Beyond work",
-    "title": "Beyond <em>work.</em>",
+  "paths": {
+    "title": "Choose your path",
     "items": [
       {
-        "title": "Travel",
-        "text": "I have visited the UK, the Netherlands, Belgium and France."
+        "tab": "Individuals",
+        "who": "A student, graduate, or employee who wants to grow",
+        "listTitle": "What I help you with:",
+        "points": [
+          "Choosing the major, country and university that fit your interests, qualifications and budget.",
+          "Scholarship opportunities, discounts and grants, and alternatives you may not know about.",
+          "Application, admission, accommodation and visa, step by step.",
+          "Preparing for life abroad: I lived the scholarship student experience myself in Paris.",
+          "Career development: defining your direction, your CV, and your interview preparation."
+        ],
+        "startTitle": "How we start:",
+        "start": "A free session where I understand your situation and qualifications. You leave with a clear picture of your options. If you need deeper follow-up, we agree on paid sessions.",
+        "msg": "Hello Adeeb, I would like to book my free consultation session."
       },
       {
-        "title": "Studying abroad",
-        "text": "I earned the Diploma in Culinary Arts at École Ducasse in France, to experience living abroad and culture shock the way a student does."
+        "tab": "Universities & education providers",
+        "listTitle": "What I offer:",
+        "points": [
+          "Entering the Saudi and Gulf market and reaching students.",
+          "Building partnerships with universities, agents and organisations, from finding the partner to signing the contract.",
+          "Negotiating commissions, special programmes and admission priority.",
+          "Representing your institution at exhibitions, forums and visits."
+        ],
+        "startTitle": "How we start:",
+        "start": "A free session where I understand your organisation's situation and needs, then I suggest what I can offer.",
+        "msg": "Hello Adeeb, we represent an education provider and would like to book a free session."
       },
       {
-        "title": "Learning",
-        "text": "Artificial intelligence and new technologies."
-      }
-    ],
-    "gallery": [
-      {
-        "src": "chef",
-        "caption": "In the kitchen at École Ducasse, Paris"
-      },
-      {
-        "src": "dish-1",
-        "caption": "From the course in Paris"
-      },
-      {
-        "src": "dish-2",
-        "caption": "From the course in Paris"
-      },
-      {
-        "src": "dish-3",
-        "caption": "From the course in Paris"
-      },
-      {
-        "src": "paris",
-        "caption": "Paris"
+        "tab": "Companies",
+        "listTitle": "What I offer:",
+        "points": [
+          "Business development, partnership building and client relationship management.",
+          "Organising and simplifying the workflow for the team.",
+          "Training the team to understand and communicate with the client.",
+          "Or joining your team: I am currently looking for an opportunity in Riyadh or the Eastern Province."
+        ],
+        "startTitle": "How we start:",
+        "start": "A free session where I understand your organisation's situation and needs, then I suggest what I can offer.",
+        "msg": "Hello Adeeb, we represent a company and would like to book a free session."
       }
     ]
   },
-  "philosophy": {
-    "kicker": "My philosophy",
-    "statement": "I help people discover their potential, overcome their challenges and become their best selves.",
-    "mission": "I have done it with patients in the clinic, with students in advising, and with institutions in partnerships. I want to keep doing it at a larger scale.",
-    "principlesTitle": "How I work",
-    "principles": [
+  "how": {
+    "title": "How I work",
+    "steps": [
       {
-        "title": "Understand before advising",
-        "text": "I start by asking and listening, then I suggest."
+        "title": "I understand before I suggest",
+        "text": "I start by asking and listening: what do you want, and what is stopping you?"
       },
       {
-        "title": "Turn the goal into a step",
-        "text": "Every big goal needs a clear next step."
+        "title": "I open up options for you",
+        "text": "I organise and analyse your profile, and present the right alternatives, including ones you may not have considered."
       },
       {
-        "title": "Keep learning",
-        "text": "I have worked in five fields and I'm still learning new ones."
+        "title": "I follow up until you get there",
+        "text": "I don't stop at advice. I stay with you until the application is complete, the contract is signed, or your studies begin."
+      }
+    ]
+  },
+  "why": {
+    "kicker": "Why me",
+    "title": "I understand people, <em>and I understand business.</em>",
+    "lead": "I studied psychology and worked in a clinic, then worked in education consulting and international partnerships. This helps me understand what the person in front of me needs before I negotiate with them or advise them.",
+    "points": [
+      {
+        "label": "Psychology",
+        "text": "Bachelor's degree with a GPA of 4.70 out of 5 with honours, and the \"Assistant Specialist in Psychology\" classification from the Saudi Commission for Health Specialties."
+      },
+      {
+        "label": "Business",
+        "text": "Established 50+ partnerships in 12 countries, and led a partnerships team of 10 people for one year."
+      },
+      {
+        "label": "International experience",
+        "text": "Visited universities in the UK, the Netherlands, Belgium and France, and lived the scholarship student experience myself."
       }
     ],
-    "motto": "Stay Positive.",
-    "mottoSub": "Hover the band to speed it up.",
-    "phrases": [
-      "Every day is a new start.",
-      "One step is enough to begin.",
-      "You are stronger than you think.",
-      "Hope is a choice."
-    ],
+    "photoAlt": "Adeeb Altheyab in Saudi dress beside the Saudi flag"
+  },
+  "experience": {
+    "title": "Experience",
+    "items": [
+      {
+        "org": "Qobolak",
+        "date": "2023 – 2025",
+        "role": "Academic Consultant, then International Education Officer and Partnership Specialist",
+        "groups": [
+          {
+            "title": "As an Academic Consultant:",
+            "points": [
+              "Consulted 10,000+ students: some needed advice only, and some I accompanied until they reached their university.",
+              "I sit with the student to understand what they want, then choose with them the major, country, city and university, the right scholarship scheme, and accommodation and visa.",
+              "I follow up with every student until they travel and start their studies.",
+              "Exceeded the annual target several times, and was promoted.",
+              "Employee of the Month (February 2024)."
+            ]
+          },
+          {
+            "title": "As Partnerships Officer:",
+            "points": [
+              "Established 50+ partnerships with universities and organisations in 12 countries across four continents.",
+              "I find the partner, study their needs, present what we offer, and negotiate commissions, special programmes and admission priority.",
+              "I coordinate the contract with the legal department until the CEO signs it.",
+              "After each partnership, I brief the team on the institution's programmes, strengths and application process, and document it for their reference.",
+              "Led a partnerships team of 10 people for one year.",
+              "Proposed a new workflow structure to the Operations Manager, which was approved and implemented.",
+              "Represented the company at the EducationUSA Middle East and North Africa Regional Forum, the Global School Investment Expo and LEAP 2025, and visited Ulster University at its invitation.",
+              "Initiated contact with Prince Sultan Military College for Health Sciences, which led to a signed partnership agreement."
+            ]
+          }
+        ],
+        "tools": "Tools: Salesforce, Respond, Google Workspace, Excel, Adobe e-signature.",
+        "photos": [
+          {
+            "src": "educationusa",
+            "w": 1050,
+            "h": 1400,
+            "caption": "EducationUSA Middle East and North Africa Regional Forum"
+          },
+          {
+            "src": "ulster",
+            "w": 1120,
+            "h": 1400,
+            "caption": "Visit to Ulster University"
+          }
+        ]
+      },
+      {
+        "org": "Barrington Behavioral Health",
+        "date": "2023 – 2025 · Part-time",
+        "role": "Assistant Psychologist",
+        "groups": [
+          {
+            "points": [
+              "Worked with children, adolescents, adults and families, under the supervision of a professor, a consultant and a senior psychologist.",
+              "Case intake, study and assessment, and administering psychological tests and scales.",
+              "Contributing to treatment plans using Cognitive Behavioural Therapy (CBT) and Applied Behaviour Analysis (ABA)."
+            ]
+          }
+        ]
+      },
+      {
+        "org": "Waha Sudair Hotel",
+        "date": "2023",
+        "role": "Assistant to the Manager, Human Resources and Reception",
+        "groups": [
+          {
+            "points": [
+              "Receiving guests and handling check-in and check-out on the Panorama system.",
+              "Organising files with the Human Resources Manager.",
+              "Finding companies that need the hotel's services and marketing to them."
+            ]
+          }
+        ]
+      },
+      {
+        "org": "Saudi Electricity Company",
+        "date": "2023",
+        "role": "Customer Service and Problem-Solving Specialist",
+        "groups": [
+          {
+            "points": [
+              "Served 40 to 90 customers a day.",
+              "Answering enquiries and solving problems through the customer relationship management system and communication channels."
+            ]
+          }
+        ]
+      },
+      {
+        "org": "Eradah Complex for Mental Health",
+        "date": "2021 · Training",
+        "role": "Assistant Psychologist",
+        "groups": [
+          {
+            "points": [
+              "Trained in the outpatient clinics under the supervision of a senior psychologist.",
+              "Receiving patients, case study and administering tests, and handled two cases under supervision."
+            ]
+          }
+        ]
+      },
+      {
+        "org": "France",
+        "date": "2026",
+        "role": "Diploma in Culinary Arts, École Ducasse, then an internship at La Table de Colette restaurant in Paris",
+        "groups": [
+          {
+            "points": [
+              "Theoretical and practical study in management and culinary arts.",
+              "At the restaurant: receiving suppliers, organising the workflow, marketing and customer acquisition, and kitchen work, under the restaurant manager's supervision."
+            ]
+          }
+        ],
+        "photos": [
+          {
+            "src": "chef",
+            "w": 825,
+            "h": 1100,
+            "caption": "École Ducasse"
+          }
+        ]
+      }
+    ]
+  },
+  "credentials": {
+    "title": "Certifications & development",
+    "items": [
+      "Bachelor of Psychology, Imam Mohammad Ibn Saud Islamic University (2022), Excellent with honours.",
+      "Professional classification from the Saudi Commission for Health Specialties: Assistant Specialist in Psychology.",
+      "Diploma in Culinary Arts, École Ducasse (2026).",
+      "Project Management Professional (PMP) certification: in preparation.",
+      "120 volunteer hours in psychiatric clinics (Riyadh Third Health Cluster).",
+      "Accredited courses: Mental Health Conference, Improving Patient Care, Crisis Leadership Strategies in the Health Sector, Quality in Healthcare Systems, Patient-Centred Approach Skills, Anger Management Skills in the Workplace, Patient Safety.",
+      "Languages: Arabic, English, French (beginner)."
+    ]
+  },
+  "ambition": {
+    "title": "My ambition",
+    "text": "My ambition is to be fully capable of helping people in every way: psychologically, socially and professionally. I bring together my interest in psychology, business management, partnerships, relationships and development, because understanding people is the foundation of every successful relationship and every successful business.",
     "lampLabel": "Illustration: a person sitting on the ground, and another who sees him and holds out a lamp."
   },
   "contact": {
-    "kicker": "Contact",
-    "title": "Every new start <em>begins with a message.</em>",
-    "lead": "A role, a partnership, or a question about your studies: write to me and I'll reply personally.",
-    "audiences": [
-      "Organisations & executives",
-      "International partners",
-      "Recruiters",
-      "Personal & professional development"
-    ],
-    "channels": {
-      "email": "Email",
-      "linkedin": "LinkedIn",
-      "whatsapp": "WhatsApp",
-      "x": "X"
-    },
-    "cv": "Download CV",
-    "disclaimer": "For professional enquiries only. This site does not provide clinical services.",
-    "cvs": {
-      "business": "CV: Business & Partnerships",
-      "psychology": "CV: Psychology"
-    },
-    "primary": "Message me on WhatsApp",
-    "primaryMsg": "Hello Adeeb, I found you through your website."
+    "title": "Let's start with a free session.",
+    "lead": "Tell me who you are and what you need, and I'll get back to you.",
+    "disclaimer": "This website is a professional and advisory profile. It does not provide therapy, diagnosis or medical advice."
   },
   "footer": {
     "tagline": "Stay Positive.",
     "rights": "All rights reserved."
-  },
-  "help": {
-    "kicker": "How I can help",
-    "title": "Tell me who you are. <em>I'll tell you how I can help.</em>",
-    "intro": "Pick the one that sounds like you.",
-    "whatsapp": "Message me on WhatsApp",
-    "email": "or by email",
-    "cv": "Download my CV",
-    "stepsTitle": "How do we start?",
-    "steps": [
-      {
-        "title": "Message me",
-        "text": "One WhatsApp message is enough."
-      },
-      {
-        "title": "I understand your situation",
-        "text": "I ask and listen before I suggest anything."
-      },
-      {
-        "title": "We agree the next step",
-        "text": "A clear plan, so you know what to do next."
-      }
-    ],
-    "items": [
-      {
-        "tab": "Student or parent",
-        "title": "Leave the conversation knowing your major and your destination.",
-        "points": [
-          "We find the major that fits your interests and abilities, not someone else's choice.",
-          "We compare the countries and universities that suit your situation.",
-          "I walk you through applications, admissions and scholarships step by step.",
-          "I tell you what living abroad is really like, because I lived it."
-        ],
-        "proof": "10,000+",
-        "proofLabel": "students I contributed to guiding",
-        "msg": "Hello Adeeb, I need help choosing a major and a university."
-      },
-      {
-        "tab": "University or education provider",
-        "title": "The shortest route to Saudi and Gulf students.",
-        "points": [
-          "I know what students and parents look for before they choose.",
-          "I build the partnership from the first meeting to the signed agreement.",
-          "I negotiate terms and commissions that work for both sides.",
-          "I represent you at events and fairs inside the Kingdom."
-        ],
-        "proof": "50+",
-        "proofLabel": "partnerships established in 12 countries",
-        "msg": "Hello Adeeb, we would like to discuss an education partnership."
-      },
-      {
-        "tab": "Company",
-        "title": "I turn relationships into partnerships, and partnerships into numbers.",
-        "points": [
-          "I find the right partners and open the door with them.",
-          "I run the negotiation and coordinate the agreement with management and legal.",
-          "I track partners, targets and reporting in Salesforce.",
-          "I run your events end to end, within budget."
-        ],
-        "proof": "12",
-        "proofLabel": "countries where I built partnerships",
-        "msg": "Hello Adeeb, we would like to discuss a business development collaboration."
-      },
-      {
-        "tab": "Employer",
-        "title": "Someone who understands people, and delivers in numbers.",
-        "points": [
-          "Promoted to International Academic Consultant responsible for partnerships at Qobolak.",
-          "Met daily, monthly, quarterly and annual targets.",
-          "Coordinated a team of 10 and delivered a full event under budget.",
-          "A psychology background that helps me read clients and teams quickly."
-        ],
-        "proof": "4.70",
-        "proofLabel": "out of 5, graduating GPA with honours",
-        "msg": "Hello Adeeb, we have a role we would like to discuss with you.",
-        "cv": true
-      }
-    ]
-  },
-  "story": {
-    "kicker": "Why I do what I do",
-    "label": "An illustrated story: a weary person with tangled thoughts, someone sits and listens, the threads come loose and their world lights up.",
-    "captions": [
-      "Life wore him down. His thoughts tangled until he no longer knew where to go.",
-      "Then someone sat down beside him, and listened.",
-      "Together they loosened the threads, one at a time.",
-      "And his world lit up again."
-    ],
-    "motto": "Stay Positive.",
-    "play": "Play the story",
-    "skip": "Skip"
   }
 }
