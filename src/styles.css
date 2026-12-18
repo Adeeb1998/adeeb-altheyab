@@ -784,3 +784,6 @@ figcaption{margin-top:.6rem;font-size:.8rem;color:var(--muted)}
   .hero__grid{padding-bottom:1.5rem}
   .proof{flex-direction:column;gap:.5rem}
 }
+
+.stats--two{grid-template-columns:repeat(2,1fr)}
+@media (max-width:52rem){.stats--two{grid-template-columns:1fr}}

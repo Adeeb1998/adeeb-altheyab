@@ -124,7 +124,7 @@
       if (!e.isIntersecting) continue;
       cio.unobserve(e.target);
       const el = e.target, end = +el.dataset.count;
-      if (reduce) { el.textContent = fmt(end); continue; }
+      if (reduce || !wide) { el.textContent = fmt(end); continue; }
       const t0 = performance.now(), dur = 1800;
       const tick = (now) => {
         const p = Math.min(1, (now - t0) / dur);
@@ -134,7 +134,7 @@
       requestAnimationFrame(tick);
     }
   }, { threshold: 0.6 });
-  $$('[data-count]').forEach((el) => { if (!reduce) el.textContent = '0'; cio.observe(el); });
+  $$('[data-count]').forEach((el) => { if (!reduce && wide) el.textContent = '0'; cio.observe(el); });
 
   // ---- Impact tabs
   const tabs = $$('.stat[role="tab"]');

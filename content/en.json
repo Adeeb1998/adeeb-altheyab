@@ -58,7 +58,12 @@
     "experience": "Experience",
     "credentials": "Certifications & development",
     "ambition": "My ambition",
-    "contact": "Contact"
+    "contact": "Contact",
+    "story": "Why I do what I do",
+    "impact": "My impact",
+    "journey": "My journey",
+    "ai": "Innovation & AI",
+    "beyond": "Beyond work"
   },
   "hero": {
     "eyebrow": "Adeeb Altheyab",
@@ -303,5 +308,285 @@
   "footer": {
     "tagline": "Stay Positive.",
     "rights": "All rights reserved."
+  },
+  "story": {
+    "kicker": "Why I do what I do",
+    "label": "An illustrated story: a weary person with tangled thoughts, someone sits and listens, the threads come loose and their world lights up.",
+    "captions": [
+      "Life wore him down. His thoughts tangled until he no longer knew where to go.",
+      "Then someone sat down beside him, and listened.",
+      "Together they loosened the threads, one at a time.",
+      "And his world lit up again."
+    ],
+    "motto": "Stay Positive.",
+    "play": "Play the story",
+    "skip": "Skip"
+  },
+  "journey": {
+    "kicker": "My journey",
+    "title": "How I started. Who I became. <em>What I can become.</em>",
+    "acts": [
+      {
+        "label": "How I started",
+        "summary": "Study and training, then front-line work with people.",
+        "milestones": [
+          {
+            "tag": "Training",
+            "date": "2021",
+            "title": "Eradah Complex for Mental Health",
+            "place": "Assistant Psychologist (Clinical Training) · Outpatient clinics",
+            "body": "Trained in the outpatient clinics under the supervision of a senior psychologist: receiving patients, case study and administering tests, and handled two cases under supervision.",
+            "gain": "Hands-on experience of assessment and of working inside a clinical team."
+          },
+          {
+            "tag": "Education",
+            "date": "2022",
+            "title": "Bachelor of Psychology, with honours",
+            "place": "Imam Mohammad Ibn Saud Islamic University",
+            "body": "Graduated with a GPA of 4.70 out of 5, Excellent with honours.",
+            "gain": "A scientific grounding in behaviour and motivation."
+          },
+          {
+            "tag": "Customer service",
+            "date": "2023",
+            "title": "Saudi Electricity Company",
+            "place": "Customer Service & Problem Resolution Specialist",
+            "body": "Served 40 to 90 customers a day, answering enquiries and solving problems through the customer relationship management system and communication channels.",
+            "gain": "Handling complaints and solving problems under pressure."
+          },
+          {
+            "tag": "Hospitality",
+            "date": "2023",
+            "title": "Waha Sudair Hotel Company",
+            "place": "Assistant to the Manager, HR & Front Desk",
+            "body": "Receiving guests and handling check-in and check-out on the Panorama system, organising files with the Human Resources Manager, and finding companies that need the hotel's services and marketing to them.",
+            "gain": "Guest service, attention to detail and administrative work."
+          }
+        ]
+      },
+      {
+        "label": "Who I became",
+        "summary": "Education advising, psychology practice and international partnerships.",
+        "milestones": [
+          {
+            "tag": "The shift",
+            "date": "2023 – 2025",
+            "title": "Qobolak",
+            "place": "Academic Consultant, then International Education Officer and Partnership Specialist",
+            "body": "I sit with the student to understand what they want, then choose with them the major, country and university, and follow up until they travel and start their studies. Exceeded the annual target several times, and was promoted.",
+            "gain": "Matching a student's interests and abilities to the right major, university and country."
+          },
+          {
+            "tag": "In parallel",
+            "date": "2023 – 2025",
+            "title": "Assistant Psychologist",
+            "place": "Barrington Behavioral Health · Part-time",
+            "body": "Worked with children, adolescents, adults and families, under the supervision of a professor, a consultant and a senior psychologist: case intake and assessment, and contributing to treatment plans.",
+            "gain": "Continuous clinical practice alongside my advising work."
+          },
+          {
+            "tag": "Travel",
+            "title": "Campus visits: the UK, the Netherlands, Belgium and France",
+            "body": "I travelled to all four to visit universities and build relationships with their teams in person.",
+            "gain": "First-hand knowledge of the universities and personal contacts within them."
+          },
+          {
+            "tag": "50+",
+            "title": "Partnerships in 12 countries",
+            "body": "Established 50+ partnerships with universities and organisations in 12 countries across four continents: finding the partner, negotiating commissions, special programmes and admission priority, and coordinating the contract until the CEO signs it.",
+            "gain": "Negotiation, and partner relationship management in Salesforce."
+          },
+          {
+            "tag": "10,000+",
+            "title": "Students consulted",
+            "body": "Some needed advice only, and some I accompanied until they reached their university."
+          },
+          {
+            "tag": "Scholarship",
+            "date": "2026",
+            "title": "I lived the international student experience",
+            "place": "Culinary & Restaurant Operations Intern · École Ducasse, then La Table de Colette, Paris",
+            "body": "I went to France on a scholarship, earned the Diploma in Culinary Arts at École Ducasse and completed an internship at the restaurant La Table de Colette. Cooking was never my career goal. I took it on to live what a student abroad lives: being far from home, culture shock, and starting from zero.",
+            "gain": "I advise students going abroad from an experience I lived, not one I heard about."
+          }
+        ]
+      },
+      {
+        "label": "What I can become",
+        "summary": "Three directions I'm working toward.",
+        "milestones": [
+          {
+            "tag": "Business",
+            "title": "Business developer",
+            "body": "I'm building on my experience in partnerships, contracts and direct client work to move into leading business development."
+          },
+          {
+            "tag": "Psychology",
+            "title": "Growing in psychology",
+            "body": "I continue to develop in psychology within the limits of my professional classification."
+          },
+          {
+            "tag": "Technology",
+            "title": "AI and new technologies",
+            "body": "I'm learning AI and new technologies and keeping up as they evolve, to apply them in my work with people and organisations."
+          }
+        ]
+      }
+    ]
+  },
+  "impact": {
+    "kicker": "My impact",
+    "title": "Impact, <em>in numbers.</em>",
+    "intro": "Select a number to see the work it represents.",
+    "labels": {
+      "nature": "The work",
+      "value": "The value",
+      "note": "A note on integrity"
+    },
+    "achievementsTitle": "Selected achievements",
+    "stats": [
+      {
+        "value": 10000,
+        "label": "Students consulted",
+        "nature": "Advice on choosing the major, country, city and university, the scholarship scheme, and accommodation and visa. Some needed advice only, and some I accompanied until they reached their university.",
+        "valueText": "A study decision based on the student's interests and abilities, not guesswork.",
+        "note": "The figure counts students I contributed to supporting as part of a team."
+      },
+      {
+        "value": 50,
+        "label": "Partnerships in 12 countries",
+        "nature": "Establishing partnerships with universities and institutions in Saudi Arabia, Qatar, Bahrain, Kuwait and the UAE, the United States, the UK, France and Germany, Australia, China and Malaysia, including Saudi public and private universities: sourcing partners, negotiating commercial terms and commissions, and coordinating agreements through to signature.",
+        "valueText": "Study options for students in 12 countries, and direct channels of cooperation between institutions.",
+        "note": "Carried out in my role at Qobolak, in coordination with management and the legal team."
+      }
+    ],
+    "achievements": [
+      {
+        "title": "A partnership that started with my own outreach",
+        "text": "I initiated contact with Prince Sultan Military College for Health Sciences, coordinated Qobolak's participation in its event, and built a direct relationship with the college director that led to a signed partnership agreement."
+      },
+      {
+        "title": "Promoted at Qobolak",
+        "text": "From Academic Consultant to International Education Officer and Partnership Specialist."
+      },
+      {
+        "title": "A 10-person partnerships team",
+        "text": "Managed a 10-person partnerships team for one year."
+      },
+      {
+        "title": "A full event, under budget",
+        "text": "I organised the National Day employee event on my own, from catering to photography and gifts, under the set budget."
+      },
+      {
+        "title": "Exceeded the target",
+        "text": "Exceeded the annual target several times, and was Employee of the Month (February 2024)."
+      },
+      {
+        "title": "120 volunteer hours",
+        "text": "In psychiatric clinics (Riyadh Third Health Cluster)."
+      }
+    ]
+  },
+  "map": {
+    "title": "Partnership map",
+    "hint": "Select a region",
+    "legendPartner": "Partnerships",
+    "legendVisit": "Campus visit",
+    "regions": [
+      {
+        "id": "sa",
+        "name": "Saudi Arabia",
+        "places": "Public and private universities",
+        "text": "Partnerships with public and private universities, including a signed agreement with Prince Sultan Military College for Health Sciences that began with my own outreach."
+      },
+      {
+        "id": "gulf",
+        "name": "The Gulf",
+        "places": "Qatar · Bahrain · Kuwait · UAE",
+        "text": "Partnerships with universities and education providers in four Gulf countries."
+      },
+      {
+        "id": "europe",
+        "name": "Europe",
+        "places": "United Kingdom · France · Germany",
+        "text": "University partnerships, and campus visits in the UK, the Netherlands, Belgium and France."
+      },
+      {
+        "id": "us",
+        "name": "United States",
+        "places": "United States",
+        "text": "Partnerships with US universities, and attendance at the EducationUSA regional forum in Riyadh in 2025."
+      },
+      {
+        "id": "asia",
+        "name": "Asia",
+        "places": "China · Malaysia",
+        "text": "University partnerships in two Asian destinations."
+      },
+      {
+        "id": "au",
+        "name": "Australia",
+        "places": "Australia",
+        "text": "Partnerships with Australian universities."
+      }
+    ]
+  },
+  "ai": {
+    "title": "Innovation & AI",
+    "lead": "I learn tomorrow's tools today, to put them to work for people.",
+    "points": [
+      "Ongoing study of new technologies",
+      "Interest in AI applications for education and personal development"
+    ]
+  },
+  "beyond": {
+    "kicker": "Beyond work",
+    "title": "Beyond <em>work.</em>",
+    "items": [
+      {
+        "title": "Travel",
+        "text": "I have visited the UK, the Netherlands, Belgium and France."
+      },
+      {
+        "title": "Studying abroad",
+        "text": "I earned the Diploma in Culinary Arts at École Ducasse in France, to experience living abroad and culture shock the way a student does."
+      },
+      {
+        "title": "Learning",
+        "text": "Artificial intelligence and new technologies."
+      }
+    ],
+    "gallery": [
+      {
+        "src": "chef",
+        "caption": "In the kitchen at École Ducasse, Paris"
+      },
+      {
+        "src": "dish-1",
+        "caption": "From the course in Paris"
+      },
+      {
+        "src": "dish-2",
+        "caption": "From the course in Paris"
+      },
+      {
+        "src": "dish-3",
+        "caption": "From the course in Paris"
+      },
+      {
+        "src": "paris",
+        "caption": "Paris"
+      }
+    ]
+  },
+  "motto": {
+    "motto": "Stay Positive.",
+    "phrases": [
+      "Every day is a new start.",
+      "One step is enough to begin.",
+      "You are stronger than you think.",
+      "Hope is a choice."
+    ],
+    "mottoSub": "Hover the band to speed it up."
   }
 }
