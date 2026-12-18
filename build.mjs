@@ -46,7 +46,7 @@ function page(lang) {
   };
   const NAV = ['home', 'paths', 'how', 'why', 'experience', 'credentials', 'ambition', 'contact'];
   const navItems = NAV.map((id, i) => `<li><a href="#${id}"><span class="num">${pad(i + 1)}</span><span>${t.nav[id]}</span></a></li>`).join('');
-  const cvs = (site.cvs || []).filter((c) => has('./public/cv/' + c.file));
+  const cvs = site.cvs || [];
   const cvLinks = (cls) => cvs.map((c) => `<a class="${cls}" data-cursor="${attr(t.ui.cursor.download)}" href="${base}cv/${c.file}" download><span>${c[lang]}</span><small>PDF</small></a>`).join('');
   const cvMenu = (extra = '') => !cvs.length ? '' : cvs.length === 1
     ? `<a class="btn btn--ghost ${extra}" href="${base}cv/${cvs[0].file}" download>${t.ui.cv}${arrow}</a>`
@@ -271,5 +271,10 @@ const warn = [];
 if (site.draft) warn.push('draft=true → الموقع محجوب عن محركات البحث (noindex)');
 if (SITE_URL.includes('example.com')) warn.push('url ما زال example.com — حدّثه في content/site.json');
 if (!portrait) warn.push('لا توجد صورة: ضع public/assets/portrait.jpg (نسبة 3:4)');
-for (const c of site.cvs || []) if (!has('./public/cv/' + c.file)) warn.push(`ملف السيرة غير موجود: public/cv/${c.file}`);
+const missingCvs = (site.cvs || []).filter((c) => !has('./public/cv/' + c.file));
+for (const c of missingCvs) warn.push(`ملف السيرة غير موجود: public/cv/${c.file}`);
+if (missingCvs.length && !process.env.PREVIEW) {
+  console.error('✗ لن يُبنى الموقع للنشر وملفات السيرة ناقصة. للمعاينة فقط: PREVIEW=1 node build.mjs');
+  process.exit(1);
+}
 console.log('✓ built dist/' + (warn.length ? '\n! ' + warn.join('\n! ') : ''));

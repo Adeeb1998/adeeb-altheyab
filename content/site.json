@@ -13,9 +13,14 @@
   "_cvsHelp": "ملفات السيرة الذاتية: ضع ملف PDF في public/cv/ وأضف سطراً هنا. يظهر في أول الصفحة وفي قسم التواصل.",
   "cvs": [
     {
-      "file": "Adeeb-Altheyab-CV-Business.pdf",
+      "file": "Adeeb-Altheyab-CV-Business-Partnerships.pdf",
       "ar": "الأعمال والشراكات",
       "en": "Business & Partnerships"
+    },
+    {
+      "file": "Adeeb-Altheyab-CV-Administration.pdf",
+      "ar": "الإدارة",
+      "en": "Administration"
     },
     {
       "file": "Adeeb-Altheyab-CV-Psychology.pdf",
