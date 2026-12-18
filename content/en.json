@@ -70,7 +70,7 @@
     "headline": "I understand your qualifications, then <em>together we go beyond your potential.</em>",
     "sub": "I help individuals choose their academic and career path, and I help organisations build partnerships that grow their business. We start with a free consultation session.",
     "proof": [
-      "Consulted 10,000+ students",
+      "Advised 10,000+ students",
       "Established 50+ partnerships in 12 countries",
       "Classified by the Saudi Commission for Health Specialties"
     ]
@@ -169,7 +169,7 @@
           {
             "title": "As an Academic Consultant:",
             "points": [
-              "Consulted 10,000+ students: some needed advice only, and some I accompanied until they reached their university.",
+              "Advised more than 10,000 students: some needed advice only, and some I accompanied until they reached their university.",
               "I sit with the student to understand what they want, then choose with them the major, country, city and university, the right scholarship scheme, and accommodation and visa.",
               "I follow up with every student until they travel and start their studies.",
               "Exceeded the annual target several times, and was promoted.",
@@ -179,7 +179,7 @@
           {
             "title": "As Partnership Specialist:",
             "points": [
-              "Established 50+ partnerships with universities and organisations in 12 countries across four continents.",
+              "Established 50+ partnerships with universities and institutions in 12 countries on four continents.",
               "I find the partner, study their needs, present what we offer, and negotiate commissions, special programmes and admission priority.",
               "I coordinate the contract with the legal department until the CEO signs it.",
               "After each partnership, I brief the team on the institution's programmes, strengths and application process, and document it for their reference.",
@@ -213,7 +213,7 @@
         "groups": [
           {
             "points": [
-              "Worked with children, adolescents, adults and families, under the supervision of a professor, a consultant and a senior psychologist.",
+              "Worked with children, adolescents, adults and families, under the supervision of a professor, a consultant and a senior specialist in psychology.",
               "Case intake, study and assessment, and administering psychological tests and scales.",
               "Contributing to treatment plans using Cognitive Behavioural Therapy (CBT) and Applied Behaviour Analysis (ABA)."
             ]
@@ -286,12 +286,12 @@
   "credentials": {
     "title": "Certifications & development",
     "items": [
-      "Bachelor of Psychology, Imam Mohammad Ibn Saud Islamic University (2022), Excellent with honours.",
+      "Bachelor of Psychology, Imam Mohammad Ibn Saud Islamic University (2022), Excellent with Honours.",
       "Professional classification from the Saudi Commission for Health Specialties: Assistant Specialist in Psychology.",
       "Diploma in Culinary Arts, École Ducasse (2026).",
       "Project Management Professional (PMP) certification: in preparation.",
       "120 volunteer hours in psychiatric clinics (Riyadh Third Health Cluster).",
-      "Accredited courses: Mental Health Conference, Improving Patient Care, Crisis Leadership Strategies in the Health Sector, Quality in Healthcare Systems, Patient-Centred Approach Skills, Anger Management Skills in the Workplace, Patient Safety.",
+      "Accredited courses: Mental Health Conference, Improving Patient Care, Crisis Leadership Strategies in the Health Sector, Quality in Healthcare Systems, Patient-Centered Approach Skills, Anger Management Skills in the Work Environment, Patient Safety Principles for Healthcare Workers.",
       "Languages: Arabic, English, French (beginner)."
     ]
   },
@@ -343,7 +343,7 @@
             "date": "2022",
             "title": "Bachelor of Psychology, with honours",
             "place": "Imam Mohammad Ibn Saud Islamic University",
-            "body": "Graduated with a GPA of 4.70 out of 5, Excellent with honours.",
+            "body": "Graduated with a GPA of 4.70 out of 5, Excellent with Honours.",
             "gain": "A scientific grounding in behaviour and motivation."
           },
           {
@@ -381,7 +381,7 @@
             "date": "2023 – 2025",
             "title": "Assistant Psychologist",
             "place": "Barrington Behavioral Health · Part-time",
-            "body": "Worked with children, adolescents, adults and families, under the supervision of a professor, a consultant and a senior psychologist: case intake and assessment, and contributing to treatment plans.",
+            "body": "Worked with children, adolescents, adults and families, under the supervision of a professor, a consultant and a senior specialist in psychology: case intake and assessment, and contributing to treatment plans.",
             "gain": "Continuous clinical practice alongside my advising work."
           },
           {
@@ -393,12 +393,12 @@
           {
             "tag": "50+",
             "title": "Partnerships in 12 countries",
-            "body": "Established 50+ partnerships with universities and organisations in 12 countries across four continents: finding the partner, negotiating commissions, special programmes and admission priority, and coordinating the contract until the CEO signs it.",
+            "body": "Established 50+ partnerships with universities and institutions in 12 countries on four continents: finding the partner, negotiating commissions, special programmes and admission priority, and coordinating the contract until the CEO signs it.",
             "gain": "Negotiation, and partner relationship management in Salesforce."
           },
           {
             "tag": "10,000+",
-            "title": "Students consulted",
+            "title": "Students advised",
             "body": "Some needed advice only, and some I accompanied until they reached their university."
           },
           {
@@ -447,7 +447,7 @@
     "stats": [
       {
         "value": 10000,
-        "label": "Students consulted",
+        "label": "Students advised",
         "nature": "Advice on choosing the major, country, city and university, the scholarship scheme, and accommodation and visa. Some needed advice only, and some I accompanied until they reached their university.",
         "valueText": "A study decision based on the student's interests and abilities, not guesswork.",
         "note": "The figure counts students I contributed to supporting as part of a team."
